@@ -1,6 +1,6 @@
 // What each plan after the Build includes (Mark, November 23, 2026: everyone starts with the Build, and
 // Fractional never includes it). The homepage price table and the Fractional page both read these.
-export const managedIncludes = [
+export const supportIncludes = [
   "Updates and security patches",
   "Monitoring, so I usually know something broke before you do",
   "Fixes within one business day",

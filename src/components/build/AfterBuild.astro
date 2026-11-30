@@ -2,7 +2,7 @@
 // The three plans after the Build, as a price table (Mark, November 23, 2026: everyone starts with the
 // Build; Fractional never includes it). Each column repeats nothing from the one before it.
 import { pricing, usd } from "../../lib/pricing";
-import { managedIncludes, fractionalIncludes } from "../../lib/plans";
+import { supportIncludes, fractionalIncludes } from "../../lib/plans";
 
 const day = usd(pricing.onboardingDay.rate);
 const care = usd(pricing.care.team);
@@ -12,7 +12,7 @@ const plans = [
   {
     name: "On your own",
     price: "$0",
-    per: "to me",
+    per: "paid to Motive11",
     note: "You pay only the services, about $200 to $300/month, straight to them.",
     lead: "",
     items: [
@@ -20,25 +20,23 @@ const plans = [
       "Change it yourself with the AI tools you were trained on",
       `Need something? Book a day of my time for ${day}`,
     ],
-    foot: "It's software your business runs on now. Nobody is updating or watching it, so keeping it working is on you.",
+    caveat: "It's software your business runs on now. Nobody is updating or watching it, so keeping it working is on you.",
   },
   {
-    name: "Managed",
+    name: "Support",
     price: care,
     per: "/month",
     note: "Month to month. Cancel any time, and you keep everything.",
     lead: "Everything in On your own, plus:",
-    items: managedIncludes,
-    foot: `Anything new is a day of building, ${day}.`,
+    items: supportIncludes,
   },
   {
     name: "Fractional AI & Systems Lead",
     price: fractional,
     per: "/month",
     note: "Three-month minimum, then month to month.",
-    lead: "Everything in Managed, plus:",
+    lead: "Everything in Support, plus:",
     items: fractionalIncludes,
-    foot: "",
     link: { href: "/fractional", label: "What Fractional is like" },
     featured: true,
   },
@@ -47,7 +45,7 @@ const plans = [
 <section class="block after-sec">
   <div class="wrap">
     <span class="label">After the Build</span>
-    <h2>Then you choose how it keeps going.</h2>
+    <h2>Then you choose how to continue.</h2>
     <div class="plans">
       {plans.map((p) => (
         <div class:list={["plan reveal", { featured: p.featured }]}>
@@ -57,7 +55,7 @@ const plans = [
           <p class="note">{p.note}</p>
           {p.lead && <p class="lead-in">{p.lead}</p>}
           <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
-          {p.foot && <p class="foot">{p.foot}</p>}
+          {p.caveat && <p class="caveat">{p.caveat}</p>}
           {p.link && <a class="text-link plan-link" href={p.link.href}>{p.link.label} <svg class="arrow"><use href="#arrow" /></svg></a>}
         </div>
       ))}
@@ -80,7 +78,7 @@ const plans = [
   .plan:not(:has(.lead-in)) ul { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
   li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.45; }
   li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent-text); }
-  .foot { margin-top: auto; padding-top: 20px; color: var(--faint); font-size: 14px; line-height: 1.5; }
+  .caveat { margin-top: 22px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent-text); border-radius: 10px; font-size: 15px; line-height: 1.5; }
   @media (min-width: 1024px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .plan-link { margin-top: 22px; }
 </style>
