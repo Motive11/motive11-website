@@ -4,7 +4,6 @@
 import { pricing, usd } from "../../lib/pricing";
 import { supportIncludes, fractionalIncludes } from "../../lib/plans";
 
-const day = usd(pricing.onboardingDay.rate);
 const care = usd(pricing.care.team);
 const fractional = usd(pricing.fractional.monthly);
 
@@ -18,7 +17,7 @@ const plans = [
     items: [
       "You own everything: the accounts, the code, and the data",
       "Change it yourself with the AI tools you were trained on",
-      `Need something? Book a day of my time for ${day}`,
+      "Need something later? I'm around. I'll look at where things stand and quote it as its own project.",
     ],
     caveat: "It's software your business runs on now. Nobody is updating or watching it, so keeping it working is on you.",
   },
@@ -29,6 +28,7 @@ const plans = [
     note: "Month to month. Cancel any time, and you keep everything.",
     lead: "Everything in On your own, plus:",
     items: supportIncludes,
+    caveat: "Support keeps what you have running. Nothing new gets built. When you want it actively getting better, that's Fractional.",
   },
   {
     name: "Fractional AI & Systems Lead",
