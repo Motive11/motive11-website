@@ -3,7 +3,8 @@
 export const supportIncludes = [
   "Updates and security patches",
   "Monitoring, so I usually know something broke before you do",
-  "Fixes within one business day",
+  "On call when something breaks, and I fix it",
+  "Redundant backups on my end, on top of yours",
   "Small tweaks to what it already does",
   "A monthly check-in on what ran, what broke, and what it cost you",
 ];
