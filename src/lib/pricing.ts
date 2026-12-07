@@ -5,8 +5,24 @@ export const pricing = {
   onboardingDay: {
     rate: 3500,
   },
+  // Mark, December 6, 2026: the Build is "starting at" this floor, priced per business in a written plan.
   build: {
     rate: 15000,
+  },
+  // The way in for an owner not ready to commit. Credited in full against the Build within creditDays,
+  // the window Mark holds a start date for (the reason has to be his calendar, never "your business changes").
+  planningDay: {
+    rate: 5000,
+    creditDays: 14,
+  },
+  buildDay: {
+    rate: 5000,
+  },
+  monitoring: {
+    monthly: 1000,
+  },
+  quarterly: {
+    monthly: 4000,
   },
   care: {
     small: 500,

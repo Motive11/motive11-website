@@ -1,43 +1,32 @@
 ---
-// The three plans after the Build, as a price table (Mark, November 23, 2026: everyone starts with the
-// Build; Fractional never includes it). Each column repeats nothing from the one before it.
+// The plans after the Build (Mark, December 6, 2026): Monitoring, Build Days, and Quarterly. No $0 column,
+// because owning it is the message, not a tier; Fractional is off this table until its contents are written.
 import { pricing, usd } from "../../lib/pricing";
-import { supportIncludes, fractionalIncludes } from "../../lib/plans";
-
-const care = usd(pricing.care.team);
-const fractional = usd(pricing.fractional.monthly);
+import { monitoringIncludes, buildDayIncludes, quarterlyIncludes, broken } from "../../lib/plans";
 
 const plans = [
   {
-    name: "On your own",
-    price: "$0",
-    per: "paid to Motive11",
-    note: "You pay only the services, about $200 to $300/month, straight to them.",
-    lead: "",
-    items: [
-      "You own everything: the accounts, the code, and the data",
-      "Change it yourself with the AI tools you were trained on",
-      "Need something later? I'm around. I'll look at where things stand and quote it as its own project.",
-    ],
-    caveat: "It's software your business runs on now. Nobody is updating or watching it, so keeping it working is on you.",
+    name: "Monitoring",
+    price: usd(pricing.monitoring.monthly),
+    per: "/month",
+    note: "Month to month. Cancel any time.",
+    items: monitoringIncludes,
+    caveat: `Monitoring builds nothing new. It keeps what you have working. ${broken}`,
   },
   {
-    name: "Support",
-    price: care,
-    per: "/month",
-    note: "Month to month. Cancel any time, and you keep everything.",
-    lead: "Everything in On your own, plus:",
-    items: supportIncludes,
-    caveat: "Support keeps what you have running. Nothing new gets built. When you want it actively getting better, that's Fractional.",
+    name: "Build Days",
+    price: usd(pricing.buildDay.rate),
+    per: "/day",
+    note: "One at a time, whenever you have a list.",
+    items: buildDayIncludes,
   },
   {
-    name: "Fractional AI & Systems Lead",
-    price: fractional,
+    name: "Quarterly",
+    price: usd(pricing.quarterly.monthly),
     per: "/month",
-    note: "Three-month minimum, then month to month.",
-    lead: "Everything in Support, plus:",
-    items: fractionalIncludes,
-    link: { href: "/fractional", label: "What Fractional is like" },
+    note: "Three months at a time, billed at the start of each month.",
+    items: quarterlyIncludes,
+    caveat: `Three build days a quarter for ${usd(pricing.quarterly.monthly * 3)}, against ${usd(pricing.buildDay.rate * 3)} bought one at a time.`,
     featured: true,
   },
 ];
@@ -45,18 +34,17 @@ const plans = [
 <section class="block after-sec">
   <div class="wrap">
     <span class="label">After the Build</span>
-    <h2>Then you choose how to continue.</h2>
+    <h2>I already know your business, so let's keep going.</h2>
+    <p class="after-lead">It's all in your name, so you never have to pay me again. Most owners don't stop at version 1, though. Here's how we keep working together.</p>
     <div class="plans">
       {plans.map((p) => (
         <div class:list={["plan reveal", { featured: p.featured }]}>
-          {p.featured && <span class="tag">Limited spots</span>}
+          {p.featured && <span class="tag">Best value</span>}
           <h3>{p.name}</h3>
           <p class="price"><b>{p.price}</b><span>{p.per}</span></p>
           <p class="note">{p.note}</p>
-          {p.lead && <p class="lead-in">{p.lead}</p>}
           <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
           {p.caveat && <p class="caveat">{p.caveat}</p>}
-          {p.link && <a class="text-link plan-link" href={p.link.href}>{p.link.label} <svg class="arrow"><use href="#arrow" /></svg></a>}
         </div>
       ))}
     </div>
@@ -64,21 +52,21 @@ const plans = [
 </section>
 
 <style>
+  .after-sec h2 { max-width: 18em; }
+  .after-lead { margin-top: 18px; max-width: 36em; color: var(--muted); font-size: 18px; line-height: 1.55; }
   .plans { display: grid; gap: 16px; margin-top: clamp(32px, 4vw, 48px); align-items: stretch; }
   .plan { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px; }
   .plan.featured { border-color: rgba(255, 106, 26, 0.55); background: linear-gradient(160deg, rgba(255, 106, 26, 0.12), var(--surface) 60%); }
-  .tag { position: absolute; top: -13px; left: 26px; padding: 4px 10px; border-radius: 999px; background: var(--orange); color: #1E1E1F; font-size: 13px; font-weight: 600; }
+  .tag { position: absolute; top: -13px; left: 26px; padding: 4px 10px; border-radius: 8px; background: var(--orange); color: #1E1E1F; font-size: 13px; font-weight: 600; }
   .plan h3 { font-weight: 500; font-size: 22px; letter-spacing: -0.02em; }
   .price { margin-top: 14px; display: flex; align-items: baseline; gap: 6px; }
   .price b { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
   .price span { color: var(--muted); }
   .note { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
-  .lead-in { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-weight: 500; font-size: 15px; }
-  ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-  .plan:not(:has(.lead-in)) ul { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  ul { list-style: none; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
   li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.45; }
   li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent-text); }
-  .caveat { margin-top: 22px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent-text); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+  .caveat { margin-top: auto; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent-text); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+  ul + .caveat { margin-top: 22px; }
   @media (min-width: 1024px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .plan-link { margin-top: 22px; }
 </style>

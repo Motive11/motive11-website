@@ -11,7 +11,7 @@ work: "Custom software and website"
 metric:
   value: "Half the time"
   label: "on a routine survey proposal: about 15 minutes, down from 20 to 30"
-cover: "../../assets/case-studies/sheffler-and-company/portal-leads-queue.webp"
+cover: "../../assets/case-studies/sheffler-and-company/portal-leads-queue-v2.webp"
 coverAlt: "The lead queue in the Sheffler & Company portal, shown with demo data."
 coverBg: "orange"
 logo: "/images/clients/sheffler-on-light.png"
@@ -51,13 +51,13 @@ I brought a clickable prototype of the whole thing to their office in Sewickley 
 
 **Site research that cites its sources.** An address goes in, and the portal checks the property against live public data: parcels, flood zones, protected streams, wetlands, slope, soils, underground mines, landslide areas, state highway frontage, and oil and gas wells. Every finding says where it came from and links to it, so the person quoting the job can check it in one click. It also builds the aerial exhibit with the parcel marked.
 
-![Site research for a demo property: drive time from the office, then each finding with its source.](../../assets/case-studies/sheffler-and-company/portal-site-research-findings.webp)
+![Site research for a demo property: drive time from the office, then each finding with its source.](../../assets/case-studies/sheffler-and-company/portal-site-research-findings-v2.webp)
 
 **A playbook built from their own proposals.** I went through 1,568 proposals they had actually sent over two years and turned them into a playbook: their services, the scope lines they really use, the rules that decide what a job needs, and their fee rules. The company owns it and edits it.
 
 **A proposal generator on top.** Pick the services, tick the scope, and the proposal assembles itself in their format, with their language, ready to download as Word or PDF.
 
-![The proposal editor in the Sheffler portal, shown with demo data.](../../assets/case-studies/sheffler-and-company/portal-proposal-editor.webp)
+![The proposal editor in the Sheffler portal, shown with demo data.](../../assets/case-studies/sheffler-and-company/portal-proposal-editor-v2.webp)
 
 **A lead pipeline that replaces the spreadsheet.** Requests from their website land in the portal on their own, and every lead carries its research and its proposal with it.
 

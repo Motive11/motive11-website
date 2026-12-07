@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import { clients } from "../lib/clients";
+import { breadcrumb } from "../lib/schema";
+import { site } from "../lib/site";
+
+// Same visual weight for every logo: a wide wordmark and a square badge get about the same ink area.
+const size = (w: number, h: number) => {
+  const r = w / h;
+  let ht = Math.min(64, Math.max(22, Math.sqrt(4600 / r)));
+  if (ht * r > 210) ht = 210 / r;
+  return { w: Math.round(ht * r), h: Math.round(ht) };
+};
+const logos = clients.filter((c) => c.src).map((c) => ({ ...c, ...size(c.w!, c.h!) }));
+const names = clients.filter((c) => !c.src);
+
+const title = "Clients - Motive11";
+const description = `${clients.length} businesses I've worked with: websites, software, AI systems, and advice on building them.`;
+---
+
+<BaseLayout title={title} description={description} schema={[breadcrumb([{ name: "Home", url: site.url }, { name: "Clients", url: `${site.url}/clients` }])]}>
+  <section class="intro">
+    <div class="wrap">
+      <span class="label">Clients</span>
+      <h1>Businesses I've worked with.</h1>
+      <p class="lead">I've built something for every brand on this list: a website, software, an AI system, or advice on how to build one. Some go back to FindIT Tech, the name I worked under before Motive11. Some of the more recent ones have <a href="/case-studies">a case study with the results</a>.</p>
+    </div>
+  </section>
+
+  <section class="list">
+    <div class="wrap">
+      <ul class="grid" role="list">
+        {logos.map((c) => (
+          <li class="tile" style={`--w:${c.w}px;--h:${c.h}px`}>
+            {c.gray ? (
+              <img class="img gray" src={c.src} alt={c.name} loading="lazy" />
+            ) : (
+              <>
+                <span class="mask" role="img" aria-label={c.name} style={`--src:url('${c.src}')`}></span>
+                <img class="img ink" src={c.srcDark ?? c.src} alt={c.name} loading="lazy" />
+              </>
+            )}
+          </li>
+        ))}
+        {names.map((c) => (
+          <li class="tile"><span class="name">{c.name}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<style>
+  .intro { padding-block: clamp(64px, 9vw, 112px) clamp(40px, 5vw, 64px); }
+  .intro h1 { max-width: 12em; }
+  .lead { max-width: 36em; }
+  .lead a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+  .list { padding-bottom: clamp(56px, 7vw, 96px); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; height: 124px; display: grid; place-items: center; padding: 16px; }
+  .mask, .img { display: block; width: var(--w); max-width: 100%; height: var(--h); }
+  .mask {
+    background: var(--fg); opacity: 0.86;
+    -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat;
+  }
+  .img { object-fit: contain; }
+  .ink { display: none; }
+  :global(.dark) .ink { display: block; }
+  :global(.dark) .mask { display: none; }
+  :global(.dark) .gray { filter: brightness(1.35); }
+  .ink { opacity: 1; }
+  .name { color: var(--muted); font-weight: 500; font-size: 17px; letter-spacing: -0.01em; text-align: center; line-height: 1.25; }
+  @media (max-width: 560px) {
+    .tile { height: 104px; }
+    .mask, .img { width: calc(var(--w) * 0.8); height: calc(var(--h) * 0.8); }
+  }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

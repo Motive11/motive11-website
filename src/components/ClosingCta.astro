@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  heading = "Own your business data.",
-  body = "Twenty minutes on a call about your business. If it's a fit, your AIOS and HQ are live 10 business days after setup.",
+  heading = "See it built around your business.",
+  body = "Twenty minutes on a call about how your business runs. If it's a fit, you get a written plan with the price and the date your team will be working in it.",
   href = "/book-a-call",
   label = "Book a Call",
   demo = true,
@@ -22,7 +22,7 @@ const {
     <p>{body}</p>
     <div class="actions">
       <a class="btn" href={href}>{label} <svg class="arrow"><use href="#arrow" /></svg></a>
-      {demo && <a class="text-link" href="/demo">Or see a demo with your business in it first <svg class="arrow"><use href="#arrow" /></svg></a>}
+      {demo && <a class="text-link" href="/demo">Or get an instant demo for your company <svg class="arrow"><use href="#arrow" /></svg></a>}
     </div>
   </div>
 </section>

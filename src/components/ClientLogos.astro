@@ -3,6 +3,8 @@ interface Props {
   caption?: string;
 }
 
+import { clients } from "../lib/clients";
+
 const { caption = "Businesses running on something I built" } = Astro.props;
 
 const logos = [
@@ -27,9 +29,13 @@ const logos = [
       </span>
     ))}
   </div>
+  <a class="all" href="/clients">See all {clients.length} clients <svg class="arrow"><use href="#arrow" /></svg></a>
 </div>
 
 <style>
+  .all { display: inline-flex; align-items: center; gap: 6px; margin-top: 28px; color: var(--muted); font-size: 15px; text-decoration: none; }
+  .all:hover { color: var(--fg); }
+  .all .arrow { width: 13px; height: 13px; }
   .logos { text-align: center; }
   p { color: var(--faint); font-size: 15px; }
   .row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 28px clamp(36px, 5vw, 64px); margin-top: 26px; }
