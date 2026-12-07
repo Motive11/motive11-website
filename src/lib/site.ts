@@ -18,6 +18,7 @@ export const site = {
   nav: [
     { label: "How it works", href: "/process" },
     { label: "See a demo", href: "/demo" },
+    { label: "Case studies", href: "/case-studies" },
     { label: "About", href: "/about" },
   ],
 };
