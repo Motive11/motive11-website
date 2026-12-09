@@ -14,6 +14,10 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
 
 <BaseLayout title="Build Your HQ - Motive11" description="Pick what your business needs and see the price as you go." noindex>
   <section class="v2" data-cfg>
+    <div class="mtop">
+      <h1>Your HQ</h1>
+      <p>Starts at {usd(BASE.price)}. Tap around in it, then pick what you need below and watch it show up.</p>
+    </div>
     <div class="stage">
       <div class="switch" role="group" aria-label="Preview size">
         <button type="button" class="cur" data-mode="desk" aria-label="Desktop view" title="Desktop"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
@@ -158,7 +162,7 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
   .v2 .frame .win::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--fg) 18%, transparent); border-top-color: var(--orange); animation: hq-spin .8s linear infinite; pointer-events: none; }
   .v2 .frame .win:has(iframe.shown)::after { display: none; }
   @keyframes hq-spin { to { transform: rotate(360deg); } }
-  .v2 .peekbtn, .v2 .peekx, .v2 .stage-space { display: none; }
+  .v2 .peekbtn, .v2 .peekx, .v2 .stage-space, .v2 .mtop { display: none; }
   .v2 .cap { margin: 0; font-size: 13px; color: var(--faint); text-align: center; max-width: 620px; flex: none; }
   .v2 .toast { position: absolute; bottom: 64px; left: 50%; transform: translate(-50%, 8px); z-index: 2; padding: 8px 14px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
   .v2 .toast.on { opacity: 1; transform: translate(-50%, 0); }
@@ -264,6 +268,14 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
   @media (max-width: 1000px) {
     .v2, .v2.is-book { --bar: 72px; grid-template-columns: 1fr; }
     .v2 .stage { position: relative; top: 0; height: 78vh; padding: 16px 12px 12px; }
+    /* A phone lands on a whole working app, so the title and what to do with it come first, above it. */
+    .v2 .mtop { display: block; padding: 22px 18px 2px; text-align: center; }
+    .v2 .mtop p { margin: 0 auto; max-width: 30em; color: var(--muted); font-size: 15.5px; }
+    .v2 .col > div > h1, .v2 .col > div > .from { display: none; }
+    .v2 .col > [data-cfgcol] > .as { margin-top: 0; }
+    /* No price or booking button before they've started building. */
+    .v2:has([data-gate]:not([hidden])) { --bar: 0px; }
+    .v2:has([data-gate]:not([hidden])) .bar { display: none; }
     /* A tall footer under the end section reads as the page carrying on past the offer. */
     body:has(.v2) .site-footer { display: none; }
     /* Once the preview has scrolled away, a button opens it full screen, so picks can be seen landing
