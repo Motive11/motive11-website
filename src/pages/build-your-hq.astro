@@ -151,16 +151,17 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
   .v2 .switch button { display: grid; place-items: center; border: 0; background: none; color: var(--muted); padding: 6px 14px; border-radius: 7px; cursor: pointer; }
   .v2 .switch button.cur { background: var(--fg); color: var(--bg); }
   .v2 .frame { flex: 1; min-height: 0; width: 100%; display: grid; place-items: start center; }
-  .v2 .frame .win { overflow: hidden; border-radius: 12px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.55), 0 0 0 1px var(--line); background: #fff; position: relative; }
+  .v2 .frame .win { overflow: hidden; border-radius: 12px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.55), 0 0 0 1px var(--line); background: #1E1E1F; position: relative; }
   .v2 .frame.phone .win { border-radius: 34px; border: 10px solid #0E0F11; }
   /* Hidden while a sample loads: a fresh page paints white for a moment before its own colors. */
   .v2 .frame iframe { border: 0; display: block; transform-origin: top left; background: transparent; opacity: 0; transition: opacity .25s; }
   .v2 .frame iframe.shown { opacity: 1; }
   .v2 .frame .win.swap iframe { opacity: 0; transition: none; }
-  .v2 .frame .win { background: var(--surface); }
-  .v2 .frame .win:has(iframe.shown) { background: #fff; }
-  .v2 .frame .win::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--fg) 18%, transparent); border-top-color: var(--orange); animation: hq-spin .8s linear infinite; pointer-events: none; }
-  .v2 .frame .win:has(iframe.shown)::after { display: none; }
+  /* Whatever sits behind the app while it loads or resizes is always dark, in either theme: a white
+     flash on a dark screen is the one thing that must never happen (Mark, December 9, 2026). */
+  .v2 .frame .load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: #A9A9AD; font-size: 14px; pointer-events: none; }
+  .v2 .frame .load i { width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255,255,255,.14); border-top-color: var(--orange); animation: hq-spin .8s linear infinite; }
+  .v2 .frame .win:has(iframe.shown) .load { display: none; }
   @keyframes hq-spin { to { transform: rotate(360deg); } }
   .v2 .peekbtn, .v2 .peekx, .v2 .stage-space, .v2 .mtop { display: none; }
   .v2 .cap { margin: 0; font-size: 13px; color: var(--faint); text-align: center; max-width: 620px; flex: none; }
@@ -367,6 +368,7 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
   win.className = "win";
   iframe.replaceWith(win);
   win.appendChild(iframe);
+  win.insertAdjacentHTML("afterbegin", '<div class="load"><i></i><span>Loading your HQ preview</span></div>');
   iframe.addEventListener("load", () => setTimeout(() => iframe.classList.add("shown"), 150));
   iframe.src = `${DEMO}/${slug}`;
 
