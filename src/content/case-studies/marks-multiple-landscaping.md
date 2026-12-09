@@ -43,6 +43,8 @@ He'd already started writing up what he wanted in ChatGPT. He knew exactly what 
 
 He texted me on Monday, November 23, 2026. We spent two days at his shop, with him in the room the whole time, and I built through the nights in between. By 11 AM on the first day his portal was live at his own address, and by lunch it showed his own job categories on his real customers.
 
+![Mark Szymanski leaning over to point at Mark Bergamasco's laptop in his office, on the first day of the build.](../../assets/case-studies/marks-multiple-landscaping/onsite-pointing-at-his-screen.webp)
+
 **Everything in his name.** His email, code, hosting, database, Stripe account, and business phone number are all accounts in his name.
 
 **Jobs the way he sorts them.** Every job sits in its division with his stages, from request to assessment, quote, approval, and done. The waiting list is one list, grouped by zip code and showing how long each customer has waited. Mowing runs as recurring visits.
