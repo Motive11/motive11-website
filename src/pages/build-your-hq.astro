@@ -91,14 +91,14 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
           <p class="gl">It's yours either way. Pick how much of me you want after.</p>
           {AFTER.map((a, i) => (
             <label class={`opt after${i === 0 ? " on" : ""}`}>
-              <div class="txt"><b>{a.name}</b><span>{a.line}</span>{a.includes && <ul class="inc after-inc">{a.includes.map((x) => <li>{x}</li>)}</ul>}{a.more && <a class="more" href={a.more}>Learn more about Fractional</a>}</div>
+              <div class="txt"><b>{a.name}</b><span>{a.line}</span>{a.includes && <ul class="inc after-inc">{a.includes.map((x) => <li>{x}</li>)}</ul>}{a.more && <a class="more" href={a.more} target="_blank" rel="noopener">Learn more about Fractional</a>}</div>
               <div class="ctl"><span class="p">{a.monthly ? <>{usd(a.monthly)}<small>per month</small></> : "$0"}</span><input type="radio" name="after" value={a.id} data-after={a.monthly} checked={i === 0} /></div>
             </label>
           ))}
         </div>
 
         <p class="guar"><b>Included</b> {GUARANTEE}</p>
-        <p class="note">Prices are a draft. Running costs are estimates, paid straight to each service in your name.</p>
+        <p class="note">The build price is a close estimate for what you picked, not a quote. Your exact price comes after we talk it through. Running costs are estimates, paid straight to each service in your name.</p>
         <div class="endbar" data-endbar>
           <span class="eb-l">Your HQ</span>
           <p class="eb-total" data-e-build>{usd(BASE.price)}</p>
