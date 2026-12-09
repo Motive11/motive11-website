@@ -126,9 +126,13 @@ const schema = [
   .next span { color: var(--faint); }
   .next a { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.03em; }
   .next a:hover { color: var(--accent-text); }
+  /* The capability list runs long; above the story on a phone it would bury the story. */
+  @media (max-width: 1023px) {
+    .facts { display: contents; }
+    .services { order: 1; margin-top: 0; }
+  }
   @media (min-width: 1024px) {
     .body { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); align-items: start; }
-    .facts { position: sticky; top: 100px; }
     .qgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   }
 </style>

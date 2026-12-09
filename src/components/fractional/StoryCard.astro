@@ -20,7 +20,7 @@ const href = `/case-studies/${entry.id}`;
     <span class="title">{d.title}</span>
     <span class="summary">{d.summary}</span>
     <span class="tags">
-      {d.services.map((s) => <span>{s}</span>)}
+      {d.services.slice(0, 5).map((s) => <span>{s}</span>)}
     </span>
   </span>
 </a>

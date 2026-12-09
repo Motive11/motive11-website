@@ -15,18 +15,25 @@ cover: "../../assets/case-studies/my-own-aios/work-hq-pipelines.webp"
 coverAlt: "The Pipelines screen in my own HQ: 43 live pipelines, 18 of them starting without me."
 coverBg: "charcoal"
 services:
-  - "AI Operating System (AIOS)"
-  - "Custom HQ"
-  - "Data connections"
-  - "Automations"
-  - "Bookkeeping"
-  - "Sales pipeline"
+  - "The business, written down"
+  - "Every account in one database"
+  - "Leads and deals"
+  - "Books that replaced QuickBooks"
+  - "Automations with approvals"
+  - "Projects and monthly clients"
+  - "Booking pages that replaced Calendly"
+  - "A task list that replaced Google Tasks"
+  - "Site traffic"
+  - "Video ideas"
+  - "Short videos that post themselves"
+  - "Daily outreach list"
+  - "Nightly backups"
 order: 2
 ---
 
 ## The business
 
-I run two companies by myself. Motive11 builds custom software and AI systems for businesses, and nine of those clients are on monthly plans. Szymanski Media is the content side: a YouTube channel, a podcast, two weekly newsletters, short videos every day on two brands, and a paid community for people who build things for clients.
+I run two companies by myself. Motive11 builds businesses their own AI-enabled HQ, and nine of those clients are on monthly plans. Szymanski Media is the content side: a YouTube channel, a podcast, two weekly newsletters, short videos every day on two brands, and a paid community for people who build things for clients.
 
 That's the output of a small team. I don't have one.
 
