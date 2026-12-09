@@ -49,6 +49,9 @@ const answers = defineCollection({
     cost: z.object({ value: z.string(), label: z.string() }).optional(),
     caseStudy: z.string().optional(),
     video: z.string().url().optional(),
+    // The operator answer videos are filmed for phones (Mark, December 9, 2026), so vertical is the default.
+    videoShape: z.enum(["vertical", "wide"]).default("vertical"),
+    transcript: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

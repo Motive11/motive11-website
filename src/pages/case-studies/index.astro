@@ -8,7 +8,7 @@ import { site } from "../../lib/site";
 
 const cases = (await getCollection("case-studies", (c) => !c.data.hidden)).sort((a, b) => a.data.order - b.data.order);
 const title = "Case Studies - Motive11";
-const description = "Custom software, AI systems, and websites I've built for engineering firms, law firms, agencies, and local businesses.";
+const description = "The HQs and other systems I've built for businesses, and what each one changed for them.";
 ---
 
 <BaseLayout title={title} description={description} schema={[breadcrumb([{ name: "Home", url: site.url }, { name: "Case studies", url: `${site.url}/case-studies` }])]}>

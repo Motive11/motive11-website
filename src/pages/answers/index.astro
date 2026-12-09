@@ -27,9 +27,15 @@ const faq = {
       <span class="label">Answers</span>
       <h1>What business owners ask me before they hire anyone.</h1>
       <p class="lead">Every question here came up on a real call with a business owner. The answers are plain, they say what things cost, and most of them point to a client who had the same problem.</p>
-      <nav class="jump" aria-label="Jump to a topic">
-        {groups.filter((g) => all.some((a) => a.data.group === g.slug)).map((g) => <a href={`#${g.slug}`}>{g.title}</a>)}
-      </nav>
+      <div class="finder">
+        <label class="sr" for="answers-search">Search the questions</label>
+        <input id="answers-search" type="search" placeholder="Search the questions" autocomplete="off" />
+        <div class="chips" role="group" aria-label="Filter by topic">
+          <button type="button" class="chip" data-topic="" aria-pressed="true">All</button>
+          {groups.filter((g) => all.some((a) => a.data.group === g.slug)).map((g) => <button type="button" class="chip" data-topic={g.slug} aria-pressed="false">{g.title}</button>)}
+          {all.some((a) => a.data.video && !a.data.draft) && <button type="button" class="chip" data-topic="video" aria-pressed="false">Has a video</button>}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -37,7 +43,7 @@ const faq = {
     const items = all.filter((a) => a.data.group === g.slug);
     if (items.length === 0) return null;
     return (
-      <section class="group" id={g.slug}>
+      <section class="group" id={g.slug} data-group={g.slug}>
         <div class="wrap grid">
           <header class="ghead">
             <h2>{g.title}</h2>
@@ -46,12 +52,12 @@ const faq = {
           <ol class="qs">
             {items.map((a) =>
               a.data.draft ? (
-                <li class="q draft">
+                <li class="q draft" data-text={`${a.data.question}`.toLowerCase()}>
                   <span class="qtext">{a.data.question}</span>
                   <span class="pill">Not answered yet</span>
                 </li>
               ) : (
-                <li class="q">
+                <li class="q" data-text={`${a.data.question} ${a.data.short}`.toLowerCase()} data-video={a.data.video ? "1" : undefined}>
                   <a href={`/answers/${a.id}`}>
                     <span class="qtext">{a.data.question}</span>
                     <span class="short">{a.data.short}</span>
@@ -71,15 +77,66 @@ const faq = {
     );
   })}
 
+  <p class="none wrap" hidden>No questions match that yet. Ask yours on a call and it may end up here.</p>
+
   <ClosingCta href="/book-a-call" label="Book a Call" heading="Don't see your question?" body="Ask it on a 20-minute call. If I've answered it for someone else, you'll get the same straight answer, and if it's a fit, we'll talk about what's next." />
 </BaseLayout>
+
+<script>
+  // Live from two characters (Mark's rule for every list search); one character matches nearly everything.
+  const input = document.getElementById("answers-search") as HTMLInputElement;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>(".chip")];
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+  const none = document.querySelector<HTMLElement>(".none")!;
+  let topic = "";
+
+  function apply() {
+    const q = input.value.trim().toLowerCase();
+    const words = q.length >= 2 ? q.split(/\s+/) : [];
+    let shown = 0;
+    for (const sec of sections) {
+      let inSec = 0;
+      const topicOk = !topic || topic === "video" || sec.dataset.group === topic;
+      for (const li of sec.querySelectorAll<HTMLElement>(".q")) {
+        const ok = topicOk && (topic !== "video" || li.dataset.video === "1") && words.every((w) => (li.dataset.text || "").includes(w));
+        li.hidden = !ok;
+        if (ok) inSec++;
+      }
+      sec.hidden = inSec === 0;
+      shown += inSec;
+    }
+    none.hidden = shown > 0;
+  }
+
+  function pick(t: string) {
+    topic = t;
+    for (const c of chips) c.setAttribute("aria-pressed", String(c.dataset.topic === t));
+    apply();
+  }
+
+  input.addEventListener("input", apply);
+  for (const c of chips) c.addEventListener("click", () => pick(c.dataset.topic || ""));
+  // Answer pages link back to /answers#<group>, so that topic arrives already picked.
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  if (chips.some((c) => c.dataset.topic === fromHash && fromHash)) pick(fromHash);
+</script>
 
 <style>
   .intro { padding-block: clamp(64px, 9vw, 112px) clamp(40px, 5vw, 64px); }
   .intro h1 { max-width: 13em; }
-  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
-  .jump a { font-size: 15px; font-weight: 500; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; }
-  .jump a:hover { color: var(--fg); border-color: var(--orange); }
+  .finder { margin-top: 36px; display: grid; gap: 16px; }
+  .finder input { width: 100%; max-width: 36rem; font: inherit; font-size: 17px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .finder input::placeholder { color: var(--faint); }
+  .finder input:focus { outline: none; border-color: var(--orange); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font: inherit; font-size: 15px; font-weight: 500; padding: 8px 14px; background: none; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); cursor: pointer; }
+  .chip:hover { color: var(--fg); border-color: var(--orange); }
+  .chip[aria-pressed="true"] { color: var(--fg); border-color: var(--orange); background: var(--surface); }
+  .none { color: var(--muted); padding-block: 48px; }
+  /* Nine topics wrap to half a phone screen; one swipeable row keeps the questions in view. */
+  @media (max-width: 639px) { .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding-inline: clamp(16px, 4vw, 40px); scrollbar-width: none; } .chip { white-space: nowrap; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
   .group { border-top: 1px solid var(--line); padding-block: clamp(48px, 6vw, 80px); scroll-margin-top: 80px; }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .ghead h2 { font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.03em; line-height: 1.15; max-width: 14em; }

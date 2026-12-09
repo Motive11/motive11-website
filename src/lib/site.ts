@@ -7,7 +7,7 @@ export const site = {
   region: "PA",
   email: "hello@motive11.com",
   description:
-    "Motive11 is Mark Szymanski's company. He finds the expensive, repetitive work inside established businesses and builds the systems that do it instead.",
+    "Motive11 is Mark Szymanski's company. He builds businesses their own AI-enabled HQ: one place the team runs the business from, with AI working from everything it knows, in accounts the business owns.",
   founder: {
     name: "Mark Szymanski",
     url: "https://markszymanski.co",
