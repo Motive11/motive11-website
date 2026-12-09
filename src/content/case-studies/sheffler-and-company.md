@@ -20,7 +20,7 @@ services:
   - "Site research with sources"
   - "Proposal generator"
   - "Lead pipeline"
-  - "Website leads into the portal"
+  - "Website leads into the HQ"
   - "A playbook from 1,568 proposals"
   - "Word and PDF proposals"
   - "Aerial exhibits"
@@ -69,7 +69,7 @@ I brought a clickable prototype of the whole thing to their office in Sewickley 
 
 **A lead pipeline that replaces the spreadsheet.** Requests from their website land in the portal on their own, and every lead carries its research and its proposal with it.
 
-*Every portal screenshot here comes from a demo copy running on invented data. None of the leads, people, or properties are Sheffler's.*
+*Every HQ screenshot here comes from a demo copy running on invented data. None of the leads, people, or properties are Sheffler's.*
 
 ## What changed
 

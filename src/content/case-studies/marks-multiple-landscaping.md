@@ -21,7 +21,7 @@ services:
   - "Two-way texting"
   - "Card payments"
   - "Customer logins"
-  - "Website requests into the portal"
+  - "Website requests into the HQ"
   - "Assessment calendar"
   - "Waiting list by zip code"
   - "Drag-and-drop schedule"
@@ -89,7 +89,7 @@ He texted me on Monday, November 23, 2026. We spent two days at his shop, with h
 
 His old website ran through Jobber, so I set him up with a simple one he owns that sends requests straight into the portal.
 
-*Every portal screenshot here comes from a demo copy running on made-up data. None of the customers, people, or prices are his.*
+*Every HQ screenshot here comes from a demo copy running on made-up data. None of the customers, people, or prices are his.*
 
 ## What changed
 
