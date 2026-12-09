@@ -60,7 +60,7 @@ export const industries: Industry[] = [
     midQuoteId: "a85e6793-5b63-4dc5-99d5-f6c18eadd6d6",
     industryFaq: {
       q: "Have you worked with engineering firms?",
-      a: "Yes. Sheffler & Company, a civil engineering and surveying firm, writes its proposals in software I built from 1,568 of their own past proposals, and a routine survey proposal now takes about half the time it used to. The full story is on this page. Every firm prices and scopes its work differently, which is why the Build starts with how yours does it.",
+      a: "Yes. Sheffler & Company, a civil engineering and surveying firm, writes its proposals in software I built from 1,568 of their own past proposals, and a routine survey proposal now takes about half the time it used to. The full story is on this page. Every firm prices and scopes its work differently, which is why the HQ Build starts with how yours does it.",
     },
     formTag: "Engineering firms page",
   },
@@ -89,7 +89,7 @@ export const industries: Industry[] = [
       "He has been a steady presence since launch, managing the site, pushing updates, and giving me his honest read whenever I ask him about next steps. That's exactly what I need.",
     industryFaq: {
       q: "Have you worked with law firms?",
-      a: "Yes. I built Polverini & Wiater's website when the firm launched under its new name, and I've run it since. That's one firm, not fifty, and I'd rather tell you that than pretend otherwise. What carries over is the work itself: intake that never drops anyone, paperwork that files itself, and a site that brings in the cases you want. The Build is where I learn how your firm runs.",
+      a: "Yes. I built Polverini & Wiater's website when the firm launched under its new name, and I've run it since. That's one firm, not fifty, and I'd rather tell you that than pretend otherwise. What carries over is the work itself: intake that never drops anyone, paperwork that files itself, and a site that brings in the cases you want. The HQ Build is where I learn how your firm runs.",
     },
     formTag: "Law firms page",
   },
@@ -121,7 +121,7 @@ export const industries: Industry[] = [
       "If you are a small business owner looking for someone who actually thinks about your business and not just the thing you hired him for, talk to Mark.",
     industryFaq: {
       q: "Have you worked with contractors?",
-      a: "Yes. Quality Choice Landscaping, from their first real website through their move into hardscaping and design-build, plus a roofing company and a renovation business. The trades differ, but the problems repeat: estimate requests that sit, a website that doesn't show the work you want more of, and an office buried in scheduling. The Build is where I learn how your jobs run.",
+      a: "Yes. Quality Choice Landscaping, from their first real website through their move into hardscaping and design-build, plus a roofing company and a renovation business. The trades differ, but the problems repeat: estimate requests that sit, a website that doesn't show the work you want more of, and an office buried in scheduling. The HQ Build is where I learn how your jobs run.",
     },
     formTag: "Home services page",
   },

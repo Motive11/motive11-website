@@ -1,0 +1,392 @@
+---
+// The HQ Build's landing page (December 9, 2026, replacing /process, which redirects here). Laid out like
+// /ai-onboarding-day and /blueprint-day: the homepage explains everything, and each offer gets a page that
+// sells it. The steps mirror AIOS entities/motive11/context/process/aios-build-runbook.md (the client's side).
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClientLogos from "../components/ClientLogos.astro";
+import Testimonial from "../components/Testimonial.astro";
+import VideoStage from "../components/onboarding/VideoStage.astro";
+import Costs from "../components/build/Costs.astro";
+import AfterBuild from "../components/build/AfterBuild.astro";
+import AiosScreens from "../components/build/AiosScreens.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import { fetchTestimonial } from "../lib/testimonials";
+import { pricing, usd } from "../lib/pricing";
+import { breadcrumb } from "../lib/schema";
+import { site } from "../lib/site";
+import portrait from "../assets/mark/portrait.webp";
+
+const build = usd(pricing.build.rate);
+const day = usd(pricing.blueprintDay.rate);
+const credit = pricing.blueprintDay.creditDays;
+
+// Mark's video, once it's on Bunny Stream: the same four pieces /ai-onboarding-day uses. Until then the
+// placeholder shows where it goes, and it must not launch that way.
+const vsl: { embed: string; loop: string; poster: string; duration: string } | null = null;
+
+const title = "The HQ Build - Motive11";
+const description = `One place your team runs the business from and your customers log in to, with AI working from everything your business knows, built around how you work and in your own accounts. Starting at ${build}.`;
+
+// Same verbatim trim of the published Sheffler testimonial as /ai-onboarding-day. Never paraphrase it.
+const sheffler = await fetchTestimonial("8b67a481-a547-4d8f-a6e1-c4554bb6f0fe");
+const quoteExcerpt =
+  "When my team finds something that needs to change, Mark fixes it fast, often the same day. At this point he knows how our business runs as well as anyone in the building.";
+const quote = sheffler ? { ...sheffler, title: null, text: quoteExcerpt } : null;
+
+const steps = [
+  { when: "First", who: "You", time: "20 min", title: "A call", body: "I ask how the business runs, where the information lives, and what you'd want to be different. If it's a fit, I tell you so before we hang up." },
+  { when: "After the call", who: "Me", time: "", title: "Your plan, your price, and your date", body: "I write down exactly what I'll build, what it costs, and the date your team will be working in it. You sign it and pay, and that's the whole job. Anything you think of along the way goes on a list for later, so nothing grows without your say." },
+  { when: "Kickoff", who: "You and me", time: "60 to 90 min", title: "Setup call", body: "Every account is created in your company's name, on your card, under a company email that isn't one person's. Every login goes in your company's password manager, and you add me. This is the one step where I need the owner." },
+  { when: "First week", who: "You, then your people", time: "A long interview, then 30 min each", title: "I learn your business", body: "I read your real data before I ask a single question. Then how you sell, deliver, price, and decide, and thirty minutes with each person who matters about how their job really gets done. In person if you're within driving distance of Pittsburgh." },
+  { when: "While it's built", who: "Me, with you", time: "", title: "Your business written down, and your HQ built on it", body: "Everything from the interviews and your data goes into files your company owns, and the AI works from them. Your HQ gets shaped around your work: your stages, your fields, your words. You see it and use it as it comes together." },
+  { when: "Go-live date", who: "You, then your team", time: "30 min, then 60 min", title: "Read-back and training", body: "You read what I wrote and tell me what's wrong. Then your team learns your HQ, your customers get their logins, and you learn how to change it yourself." },
+  { when: "After go-live", who: "Me", time: "", title: "Fixes", body: "Anything that breaks in the first 30 days, I fix at no charge. Then you choose what happens next." },
+];
+
+const included = [
+  "Every step above",
+  "Your accounts, set up in your company's name",
+  "Your business, written down in files you own",
+  "Your HQ, for your team and your customers, with as many users as you want",
+  "The AI assistant, working from everything in it",
+  "Everything in your plan, live by the date in it",
+  "Training for your team, and for whoever will own it",
+];
+const notIncluded = [
+  "Anything that isn't in your plan. It goes on the list for later.",
+  "Moving you off the systems you already use, unless your plan says so",
+  "Automations that send or post on their own",
+  "Your website",
+];
+
+const forYou = [
+  "You own a business that already makes money, and it runs on a pile of tools, spreadsheets, and people's memories",
+  "You want one place your team works from and your customers log in to, not another app to check",
+  "You'll give it real time up front, because it only fits if it's built from how you actually work",
+];
+const notForYou = [
+  "A website. I don't build those as part of this.",
+  "Software off the shelf, set up by someone else. This is built around your business.",
+  "A project that grows forever. What's in your plan is what gets built, by the date in it.",
+];
+
+const faqs = [
+  ["Why \"starting at\"?", `Because it's built around your business, and a crew of eight and a 40-person firm don't need the same thing. ${build} is the floor. Build your HQ on this site to see your price, and after our call I write down exactly what I'll build and what it costs. That's the number, and it only changes if you add to it.`],
+  ["What if I'm not ready to commit to the whole thing?", `Start with a <a href="/blueprint-day">Blueprint Day</a>. I spend one day inside your business, and at the end of it you see your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost. It's ${day}, and if you start the HQ Build within ${credit} days, all ${day} comes off it.`],
+  ["Do I really own it?", "Yes. Every account is in your company's name and on your card, and every login is in your password manager. If you ever stop working with me, I remove myself and you keep everything."],
+  ["Can't I just do this myself with AI?", "You could try. AI writes code in minutes now. The hard part is knowing what to build: how your business prices, decides, and hands work off, and what your team will actually use. I build with AI too, and I've done this for businesses like yours. Me with AI gets you further than you with AI, and you get to keep running your business. If you'd still rather build it yourself, <a href=\"/consulting\">book a consulting call</a> and I'll help you get it right."],
+  ["Why not just use ChatGPT or Claude?", "Keep using them if you like. Just don't make a chat the single source of truth for your business. A chat is one person's, in their account. Five people means five chats and five versions of how the business runs, and your customers can't log in to any of them. This is the business's system, and the AI works from it."],
+  ["Is this just a CRM?", "It has one in it, but that's one screen. A CRM holds contacts and deals. This holds how the business works: what your people know, the work in flight, the money, what your customers see, and an AI that reads all of it."],
+  ["What if my software has no way to connect?", "Then it comes in from a regular export. Most industry software can export, even when it can't connect."],
+  ["What does it need from my team?", "A short interview for each person who matters, and training. You give it the most time, because it fits only if you're in the room while it's built."],
+  ["Do you come to us?", "Within driving distance of Pittsburgh, yes, for the interviews and training. Further away, we do it over video, or I come to you with travel billed at cost."],
+  ["What happens after it's live?", "You choose: I keep an eye on it, I keep building it, or you run it yourself. The options and prices are above. All of them keep everything in your accounts."],
+];
+
+const schema = [
+  breadcrumb([{ name: "Home", url: site.url }, { name: "The HQ Build", url: `${site.url}/hq-build` }]),
+  {
+    "@type": "Service",
+    name: "The HQ Build",
+    description,
+    provider: { "@id": `${site.url}/#organization` },
+    offers: { "@type": "Offer", price: pricing.build.rate, priceCurrency: "USD" },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <div class="wrap col">
+      <span class="label">The HQ Build</span>
+      <h1>One place to run your business. <span class="em">Built around how yours works.</span></h1>
+      <div class="video">
+        {vsl ? (
+          <VideoStage
+            embed={vsl.embed}
+            loop={vsl.loop}
+            poster={vsl.poster}
+            duration={vsl.duration}
+            title="The HQ Build"
+            playLabel="Play the HQ Build video with sound"
+            trackAs="HQ build video played"
+          />
+        ) : null}
+      </div>
+      <p class="lead intro">
+        Your team logs in to do the work, your customers log in to see theirs, and AI works from everything your business knows. I learn how your business runs, build your HQ around it, and set it up in your own accounts, so it's yours.
+      </p>
+      <div class="price-row">
+        <span class="price"><span class="from">Starting at</span> {build}</span>
+        <span class="price-for">your price and go-live date in a written plan, before any work starts</span>
+      </div>
+      <p class="cap">Anything that breaks in the first 30 days after go-live, I fix at no charge.</p>
+      <div class="actions">
+        <a class="btn" href="/build-your-hq">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
+        <a class="btn ghost" href="#steps" data-scroll-to="steps">See how it works</a>
+      </div>
+      <p class="gate">Not ready to go all in? <a href="/blueprint-day">Start with a Blueprint Day</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap logos-wrap"><ClientLogos caption="Businesses I've worked with" /></div>
+
+  {quote && (
+    <section class="quote">
+      <div class="wrap reveal">
+        <Testimonial q={quote} variant="feature" />
+        <a class="text-link story" href="/case-studies/sheffler-and-company">Read the full story <svg class="arrow"><use href="#arrow" /></svg></a>
+      </div>
+    </section>
+  )}
+
+  <section class="block tint">
+    <div class="wrap col reveal">
+      <span class="label">Why build one</span>
+      <h2>Your business runs on a dozen tools and a few people's memories.</h2>
+      <div class="prose-m11 body">
+        <p>The quotes live in one app, the schedule in another, the numbers in a spreadsheet somebody updates on Fridays, and the rest in your head and your office manager's. Every tool you add knows its own corner, and none of them knows your business.</p>
+        <p>AI doesn't fix that on its own. It can only work from what it can see, and right now that's scattered across chats and inboxes. An HQ puts the work, the customers, the money, and what your people know in one place your business owns, and the AI works from all of it.</p>
+        <p>And it's built around how you already work, not the other way around: your stages, your fields, your words.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <span class="label">What you get</span>
+      <h2>Two things, both yours.</h2>
+      <AiosScreens />
+    </div>
+  </section>
+
+  <section id="steps" class="block tint anchor">
+    <div class="wrap col reveal">
+      <span class="label">How it works</span>
+      <h2>Here's every step, and how much of your time it takes.</h2>
+      <div class="callout">
+        <p class="callout-label">You see it before you pay for it</p>
+        <p>Build your HQ on this site and click around a sample of it, with the screens you picked and the price beside it. The call is to check it fits your business.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="n">0{i + 1}</span>
+            <div class="sbody">
+              <div class="meta"><span>{s.when}</span><span>{s.who}</span>{s.time && <span>{s.time}</span>}</div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a class="btn steps-cta" href="/build-your-hq">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap col two">
+      <div class="box">
+        <span class="label">What it takes from you</span>
+        <p class="takes">Real time, up front. Software only fits when it's built from how your business actually works, and nobody knows that better than you and your team.</p>
+        <ul class="ticks">
+          <li>You: the setup call, a long interview, and time with me while it's built, so you see it and test it as it takes shape</li>
+          <li>Each person who matters: a short interview about how their job really gets done, then training</li>
+          <li>Everyone else: training, and a feedback button for anything that isn't right</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="label">Every HQ Build includes</span>
+        <ul class="ticks">{included.map((i) => <li>{i}</li>)}</ul>
+        <span class="label sub">Not included</span>
+        <ul class="dashes">{notIncluded.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+    <div class="wrap col">
+      <div class="fit">
+        <div>
+          <h3 class="sub-h">This is for you if</h3>
+          <ul class="checks muted">{forYou.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="sub-h">It isn't</h3>
+          <ul class="crosses">{notForYou.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Costs />
+  <AfterBuild />
+
+  <section class="block tint">
+    <div class="wrap who reveal">
+      <figure class="portrait">
+        <Image src={portrait} alt="Mark Szymanski" widths={[480, 800]} sizes="(min-width: 1024px) 300px, 260px" loading="lazy" />
+      </figure>
+      <div>
+        <span class="label">Who does the work</span>
+        <h2>The person who learns your business is the one who builds it.</h2>
+        <p class="who-lead">I'm Mark. I learn your business, design your HQ, build it, and set it up myself, with AI doing the heavy lifting.</p>
+        <p class="who-body">No account managers, and nothing lost in a handoff. And I built one for myself first: my own two businesses run on the same kind of system every day.</p>
+        <a class="text-link accent" href="/how-i-work">How I work <svg class="arrow"><use href="#arrow" /></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap col reveal">
+      <span class="label">FAQ</span>
+      <h2>What business owners ask before they say yes.</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => (
+          <details>
+            <summary>
+              <span>{q}</span>
+              <svg class="plus" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m7-7H5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <p set:html={a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+
+  <section class="longer">
+    <div class="wrap col reveal">
+      <h2>Not ready to go all in?</h2>
+      <p class="longer-lead">Spend a day with me first, and see what I'd build before you commit to it.</p>
+      <a class="pcard" href="/blueprint-day">
+        <span class="pcard-name">Blueprint Day</span>
+        <span class="pcard-price">{day}, credited toward your HQ Build</span>
+        <span class="pcard-body">One day inside your business. You leave with your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost.</span>
+      </a>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-scroll-to]");
+      if (!el) return;
+      var target = document.getElementById(el.dataset.scrollTo);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .col { max-width: 880px; }
+  .anchor { scroll-margin-top: 84px; }
+
+  .hero { padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 72px); }
+  .hero h1 { max-width: 15em; }
+  .em {
+    text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.14em; text-decoration-skip-ink: none;
+  }
+  .video { margin-top: clamp(32px, 4vw, 48px); }
+  .intro { margin-top: clamp(32px, 4vw, 44px); max-width: 38em; }
+  .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 32px; }
+  .price { font-weight: 500; font-size: clamp(38px, 4vw, 48px); letter-spacing: -0.04em; line-height: 1; }
+  .price .from { font-size: 17px; letter-spacing: 0; color: var(--muted); margin-right: 4px; }
+  .price-for { color: var(--muted); }
+  .cap { color: var(--faint); font-size: 15px; margin-top: 10px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-top: 34px; }
+  .gate { margin-top: 18px; color: var(--muted); font-size: 15px; }
+  .gate a { color: var(--accent-text); }
+
+  .logos-wrap { padding-block: clamp(24px, 4vw, 40px) clamp(64px, 8vw, 96px); }
+  .quote { background: var(--surface); border-block: 1px solid var(--line); text-align: center; padding-block: clamp(80px, 10vw, 120px); }
+  .story { margin-top: 26px; color: var(--accent-text); font-size: 15px; }
+
+  .tint { background: var(--surface); border-block: 1px solid var(--line); }
+  .tint + .tint { border-top: 0; }
+  h2 { max-width: 18em; }
+  .body { margin-top: 30px; }
+
+  .callout { margin-top: 36px; padding: 22px 24px; border: 1px solid rgba(255, 106, 26, 0.45); background: rgba(255, 106, 26, 0.1); border-radius: 14px; }
+  .callout-label { color: var(--accent-text); font-weight: 500; font-size: 15px; margin-bottom: 8px; }
+  .steps { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .step { display: grid; grid-template-columns: 52px 1fr; gap: 6px 10px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+  .step .n { color: var(--accent-text); font-weight: 500; font-size: 22px; line-height: 1.25; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--faint); }
+  .meta span:first-child { color: var(--accent-text); font-weight: 500; }
+  .sbody h3 { margin-top: 4px; font-weight: 500; font-size: 22px; letter-spacing: -0.025em; line-height: 1.3; }
+  .sbody p { margin-top: 6px; color: var(--muted); }
+  .steps-cta { margin-top: 36px; }
+
+  .two { display: grid; gap: 16px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(24px, 3vw, 32px); }
+  .box ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  .takes { margin-top: 14px; color: var(--muted); line-height: 1.55; }
+  .ticks li, .dashes li { position: relative; padding-left: 26px; line-height: 1.5; }
+  .ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent-text); }
+  .dashes li { color: var(--muted); }
+  .dashes li::before { content: "\2013"; position: absolute; left: 4px; color: var(--faint); }
+  .label.sub { display: block; margin-top: 26px; }
+
+  .checks, .crosses { list-style: none; padding: 0; margin: 0; }
+  .checks { margin-top: 20px; border-top: 1px solid var(--line); }
+  .checks li { position: relative; padding: 16px 0 16px 30px; border-bottom: 1px solid var(--line); line-height: 1.55; color: var(--muted); }
+  .checks li::before {
+    content: ""; position: absolute; left: 2px; top: 24px; width: 12px; height: 7px;
+    border-left: 2px solid var(--orange); border-bottom: 2px solid var(--orange); transform: rotate(-45deg);
+  }
+  .crosses { margin-top: 20px; border-top: 1px solid var(--line); }
+  .crosses li { position: relative; padding: 14px 0 14px 30px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .crosses li::before { content: "\00d7"; position: absolute; left: 2px; top: 11px; color: var(--faint); font-size: 22px; line-height: 1; }
+  .sub-h { font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.03em; line-height: 1.15; }
+  .fit { display: grid; gap: 0 48px; }
+  .fit .sub-h { margin-top: clamp(56px, 7vw, 72px); }
+
+  .who { display: grid; gap: 40px; align-items: center; max-width: 1000px; }
+  .portrait { margin: 0; width: 260px; max-width: 100%; justify-self: center; background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 10px; }
+  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 1591 / 1989; object-fit: cover; border-radius: 12px; }
+  .who-lead { font-size: 20px; letter-spacing: -0.015em; line-height: 1.45; margin-top: 26px; }
+  .who-body { color: var(--muted); margin-top: 14px; max-width: 34em; }
+  .who .text-link { margin-top: 24px; }
+  .text-link.accent { color: var(--accent-text); }
+
+  .faq { margin-top: 40px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; padding-block: 22px; font-weight: 500; font-size: 19px; letter-spacing: -0.015em; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--accent-text); }
+  .plus { width: 18px; height: 18px; flex: none; color: var(--accent-text); transition: transform 0.2s ease; }
+  .faq details[open] .plus { transform: rotate(45deg); }
+  .faq details p { color: var(--muted); padding-bottom: 24px; max-width: 40em; }
+  .faq details p :global(a) { color: var(--accent-text); }
+
+  .longer { padding-block: 0 clamp(100px, 12vw, 140px); }
+  .longer h2 { font-size: clamp(28px, 3vw, 38px); }
+  .longer-lead { color: var(--muted); margin-top: 14px; }
+  .pcard {
+    display: flex; flex-direction: column; max-width: 440px; margin-top: 32px; text-decoration: none;
+    border: 1px solid rgba(255, 106, 26, 0.45); border-radius: 16px; padding: 28px;
+    background: linear-gradient(160deg, rgba(255, 106, 26, 0.12), var(--surface) 60%);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .pcard:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .pcard-name { font-weight: 500; font-size: 24px; letter-spacing: -0.025em; }
+  .pcard-price { color: var(--accent-text); font-weight: 500; margin-top: 4px; }
+  .pcard-body { color: var(--muted); margin-top: 10px; font-size: 16px; line-height: 1.6; }
+
+  @media (min-width: 860px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .who { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(48px, 6vw, 80px); }
+    .portrait { width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .actions { flex-direction: column; align-items: stretch; }
+    .actions .btn { justify-content: center; }
+    .who-lead { font-size: 18px; }
+    .faq summary { font-size: 17px; }
+    .step { grid-template-columns: 40px 1fr; }
+  }
+</style>

@@ -2,8 +2,9 @@
 /**
  * The Fractional AI & Systems Lead page, /fractional and its industry versions /fractional/<slug>. Started as
  * a copy of markszymanski.co's /work-with-me (November 6, 2026) and diverged on November 23, 2026, when
- * Fractional became the plan that starts after the Build and never includes it. The video is still the
- * markszymanski.co one. Prices come from src/lib/pricing.ts, the monthly list from src/lib/plans.ts,
+ * Fractional became the plan that starts after the HQ Build and never includes it. Since December 9, 2026 it
+ * reads as what you stay on after the HQ is live, never a way in (the one exception is Mark's to make on a
+ * call). Prices come from src/lib/pricing.ts, the monthly list from src/lib/plans.ts,
  * industry wording from src/lib/industries.ts.
  */
 import { Image } from "astro:assets";
@@ -56,10 +57,10 @@ const recentWork = [
 
 const p = pricing.fractional;
 const build = usd(pricing.build.rate);
-const managed = usd(pricing.care.team);
+const managed = usd(pricing.monitoring.monthly);
 
 const takeover = [
-  { name: "Your AIOS", text: "Your data and how the business runs, in one place your team and every AI work from, kept true as the business changes." },
+  { name: "Your HQ", text: "Your data and how the business runs, in one place your team and every AI work from, kept true as the business changes." },
   { name: "Winning work", text: "Lead tracking that replaces the spreadsheet, follow-up that doesn't depend on someone remembering, and a pipeline you can see at a glance." },
   { name: "Quotes and proposals", text: "Proposals that draft themselves from your own past work, in your format, with the exhibits and fee rules built in." },
   { name: "Research before you quote", text: "The digging someone does on every job, like property records, zoning, or a client's background, done in one report with every source cited." },
@@ -115,6 +116,9 @@ const hidden = [
 // Our own silent 12-second clip on top (no Bunny chrome before the click), Bunny's iframe primed
 // underneath, handed over through Player.js on click. Why each piece is the way it is:
 // AIOS pipelines/web-build/video-on-a-page.md. Same video and files as markszymanski.co/work-with-me.
+// Off until a video made for the after-the-HQ positioning replaces it (December 9, 2026): this one is
+// markszymanski.co's work-with-me pitch, which sells Fractional as the way in.
+const showVideo = false;
 const videoBase = "https://iframe.mediadelivery.net/embed/572643/6c6ea7ee-887c-4a68-98f3-f3336250a73c";
 const videoBaseParams = "preload=true&responsive=true&rememberPosition=false&showSpeed=true";
 const videoPreviewSrc = `${videoBase}?autoplay=true&muted=true&loop=false&${videoBaseParams}`;
@@ -149,16 +153,12 @@ const tracks = [
 
 const steps = [
   {
-    title: "A 20-minute intro call",
-    body: "Tell me what's going on and I'll tell you straight whether I can move it. If not, I'll say so.",
-  },
-  {
-    title: "The Build",
-    body: `Ten business days, ${build}, fixed. I talk with you and the people who actually do the work, connect your systems, write down how the business runs, and put your AIOS live in your own accounts. It's also how I learn your business, so there's no paid audit and no report that sits on a shelf.`,
+    title: "Your HQ goes live",
+    body: `The HQ Build, starting at ${build}, live on the date in your written plan. I talk with you and the people who actually do the work, connect your systems, write down how the business runs, and put your HQ live in your own accounts. It's also how I learn your business, so there's no paid audit and no report that sits on a shelf. If I've already built yours, we start at kickoff.`,
   },
   {
     title: "Kickoff",
-    body: "The day your AIOS is live, I tell you what I'd fix first and why, pick the number that proves it, measure where it is today, and write the plan for your first three months.",
+    body: "The day your HQ is live, I tell you what I'd fix first and why, pick the number that proves it, measure where it is today, and write the plan for your first three months.",
   },
   {
     title: "The first three months",
@@ -166,7 +166,7 @@ const steps = [
   },
   {
     title: "After that",
-    body: `Keep going month to month and I bring you the next number to go after. Or step down to Support, ${managed}/month to keep it all running, or run it on your own.`,
+    body: `Keep going month to month and I bring you the next number to go after. Or step down to me keeping an eye on it, ${managed}/month, or run it on your own.`,
   },
 ];
 
@@ -178,12 +178,12 @@ const included = [
 ];
 
 const excluded = [
-  `The Build. Everyone starts there, at ${build}, and Fractional picks up when it's live.`,
+  `The HQ Build. Everyone starts there, at ${build}, and Fractional picks up when it's live.`,
   "Ad spend. If we run ads, the budget is yours.",
   "Usage costs: AI credits, paid software, and anything billed by usage. You pay the provider directly.",
   "General IT: email accounts, laptops, printers, other vendors' software.",
   "Nights and weekends, unless something I built is down.",
-  "Big builds, like a client portal. Quoted separately, or covered by extending your minimum.",
+  "Big builds, like a new website. Quoted separately, or covered by extending your minimum.",
 ];
 
 const faqs = [
@@ -200,8 +200,8 @@ const faqs = [
     a: "Something new ships every week. The number takes longer to move, which is why there's a three-month minimum: that's enough time to show it.",
   },
   {
-    q: "Why does everyone start with the Build?",
-    a: "Because everything I do after it runs on it: your business written down, your systems connected, and your HQ, the app your team works in. Without it, the first months of Fractional would go to building that anyway, slower and without a fixed price. If I've already built your AIOS, Fractional starts whenever you're ready.",
+    q: "Why does everyone start with the HQ Build?",
+    a: "Because everything I do after it runs on it: your business written down, your systems connected, and your HQ, the app your team works in. Without it, the first months of Fractional would go to building that anyway, slower and without a fixed price. If I've already built your HQ, Fractional starts whenever you're ready.",
   },
   {
     q: "What if nothing happens?",
@@ -244,7 +244,7 @@ const faqs = [
     a: `Then I quote it on the call. More people means more departments, more to build, and more people to train, so it's more work. Everything else stays the same: the kickoff, the number we go after, the guarantee, and the terms. The price on this page is for teams of up to ${p.teamSize}.`,
   },
   {
-    q: "What if I need something bigger, like a client portal?",
+    q: "What if I need something bigger, like a new website?",
     a: "Bigger builds are quoted on their own. Or, instead of paying for the build up front, you can extend your minimum to cover it.",
   },
   {
@@ -253,7 +253,7 @@ const faqs = [
   },
   {
     q: "What happens after three months?",
-    a: `You keep going month to month and I bring you the next number to go after. Or you step down to Support at ${managed}/month, which keeps everything running, or you run it on your own and come back to me when you need something.`,
+    a: `You keep going month to month and I bring you the next number to go after. Or you step down to me keeping an eye on it at ${managed}/month, or you run it on your own and come back to me when you need something.`,
   },
   {
     q: "What if we want to run it ourselves someday?",
@@ -274,20 +274,21 @@ const schema = [
 
 <BaseLayout
   title={industry?.metaTitle ?? "Fractional AI & Systems Lead - Motive11"}
-  description={industry?.metaDescription ?? "The AI and systems person your business is missing, without the full-time hire. After your AIOS is built, I run it and your systems, and every month I work on more revenue or less busywork for your team."}
+  description={industry?.metaDescription ?? "After your HQ is built, keep building it with me. I run it and your systems, and every month I work on more revenue or less busywork for your team, without the full-time hire."}
   schema={schema}
 >
   <section class="hero">
     <div class="wrap">
       <div class="col">
-        <span class="label">{industry?.eyebrow ?? "Fractional AI & Systems Lead"}</span>
+        <span class="label">{industry?.eyebrow ?? "Fractional, after the HQ Build"}</span>
         <!-- The emphasis is a weight step plus the orange underline, not a color: dimming the setup
              failed contrast in light mode on markszymanski.co. -->
-        <h1>{industry?.h1Setup ?? "The AI and systems person your business is missing,"} <span class="payoff">without the full-time hire.</span></h1>
+        <h1>{industry ? industry.h1Setup : "Your HQ is live."} <span class="payoff">{industry ? "without the full-time hire." : "Now keep building it with me."}</span></h1>
         <p class="lead">
-          {industry?.intro ?? "I figure out what's holding your business back, then build the custom software and AI systems that fix it, keep them running, and improve them every month: more revenue, or less busywork for your team."}
+          {industry?.intro ?? "After the HQ Build, I stay on as your AI and systems lead. Every month I build the next thing into your HQ that brings in more revenue or takes work off your team, keep all of it running, and show you the number."}
         </p>
 
+        {showVideo && (
         <figure class="stage" data-stage data-play-src={videoPlaySrc}>
           <iframe
             src={videoPreviewSrc}
@@ -309,13 +310,16 @@ const schema = [
             </span>
           </button>
         </figure>
+        )}
 
         <p class="body-lg">
-          {industry?.audience ?? "This is for established businesses that need someone to own their systems and their AI, and don't want to hire for it. One person, one monthly fee, working on whatever moves your business most."}
+          {industry?.audience ?? "This is for businesses with a live HQ that want someone to own their systems and their AI, and don't want to hire for it. One person, one monthly fee, working on whatever moves your business most."}
         </p>
-        <p class="body-lg">
-          I find what's costing you the most, measure where it is today, fix it one thing at a time, and show you the number every month.
-        </p>
+        {industry && (
+          <p class="body-lg">
+            I find what's costing you the most, measure where it is today, fix it one thing at a time, and show you the number every month.
+          </p>
+        )}
         {p.earlySpotsLeft > 0 && (
           <div class="spots">
             <span class="pulse" aria-hidden="true"><i></i><i></i></span>
@@ -327,16 +331,16 @@ const schema = [
         )}
         {p.earlySpotsLeft === 0 && (
           <div class="hero-price">
-            <p class="hero-price-row"><span class="hero-amount">${p.monthly}<span>/month</span></span><span class="hero-for">one person on your AIOS, your systems, and your AI</span></p>
-            <p class="hero-cap">It starts after the Build, and I work with {inWords(p.totalSpots)} businesses at a time.</p>
+            <p class="hero-price-row"><span class="hero-amount">${p.monthly}<span>/month</span></span><span class="hero-for">one person on your HQ, your systems, and your AI</span></p>
+            <p class="hero-cap">It starts after the HQ Build, and I work with {inWords(p.totalSpots)} businesses at a time.</p>
           </div>
         )}
         <div class="actions">
-          <a class="btn" href="#start" data-scroll-to="start" data-cta="top">Book a Call <svg class="arrow"><use href="#arrow" /></svg></a>
-          <a class="btn ghost" href="#details" data-scroll-to="details">See the details</a>
+          <a class="btn" href="/build-your-hq" data-track="Fractional build clicked (top)">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
+          <a class="btn ghost" href="#start" data-scroll-to="start" data-cta="top">Already have an HQ? Book a Call</a>
         </div>
         <p class="note">
-          Everyone starts with the Build: {build}, live in 10 business days. <a class="inline" href="/process" data-track="Fractional build clicked (top)">How the Build works</a>.
+          Fractional starts the day your HQ is live. The HQ Build starts at {build}. <a class="inline" href="/hq-build" data-track="Fractional how it works clicked (top)">How the HQ Build works</a>.
         </p>
       </div>
     </div>
@@ -551,9 +555,9 @@ const schema = [
             <li>{build} Build, then ${p.monthly}/month</li>
             <li>No benefits or payroll taxes</li>
             <li>No recruiter</li>
-            <li>Live in 10 business days</li>
+            <li>Live on the date in your written plan</li>
           </ul>
-          <p class="hire-note">Deciding what's worth building, then building it and running it: your AIOS, your systems, and your AI. Month to month after three months.</p>
+          <p class="hire-note">Deciding what's worth building, then building it and running it: your HQ, your systems, and your AI. Month to month after three months.</p>
         </div>
       </div>
       <div class="col">
@@ -586,7 +590,7 @@ const schema = [
         ) : (
           <p class="price">${p.monthly}<span>/month</span></p>
         )}
-        <p class="price-l strong">After the Build: {build}, live in 10 business days.</p>
+        <p class="price-l strong">After the HQ Build, starting at {build}.</p>
         <p class="muted terms">For teams of up to {p.teamSize} people. Larger teams are quoted on the call. Three-month minimum, then month to month with 30 days' notice. Every month is paid up front, starting at kickoff.</p>
         <div class="guarantee">
           <span class="label">My guarantee</span>
@@ -638,7 +642,7 @@ const schema = [
       <div class="col reveal">
         <span class="label">FAQ</span>
         <h2>You probably still have questions.</h2>
-        <p class="lead">These are the ones owners ask me most, answered straight.</p>
+        <p class="lead">These are the ones business owners ask me most, answered straight.</p>
         <div class="faqs">
           {faqs.map((f) => (
             <details>
@@ -658,7 +662,7 @@ const schema = [
     <div class="wrap">
       <div class="start-head reveal">
         <h2>Tell me what's going on.</h2>
-        <p class="lead">Pick a time, then tell me who you are and what's going on. If you've read this far, you know what it costs and how it works, so the call is about whether I can move your number.</p>
+        <p class="lead">Pick a time, then tell me who you are and what's going on. If you've read this far, you know what it costs and how it works, so the call is about whether I can move your number. If your HQ isn't built yet, that's where we'd start.</p>
       </div>
     </div>
     <!-- The form is the shared copy the AIOS booking Worker serves (state/booking-worker/public/widget.js),
@@ -682,18 +686,18 @@ const schema = [
     <div class="wrap">
       <div class="col reveal">
         <h2 class="smaller-h">Not ready for a monthly commitment?</h2>
-        <p class="lead">No problem. The Build stands on its own.</p>
-        <a class="day" href="/process">
-          <span class="day-name">The Build</span>
-          <span class="day-price">{build}, 10 business days</span>
-          <span class="day-body">Your AIOS and your HQ, live in your own accounts. Run them yourself after, or have me keep it running for {managed}/month.</span>
+        <p class="lead">No problem. The HQ Build stands on its own.</p>
+        <a class="day" href="/hq-build">
+          <span class="day-name">The HQ Build</span>
+          <span class="day-price">Starting at {build}</span>
+          <span class="day-body">Your HQ, live in your own accounts. Run it yourself after, or have me keep an eye on it for {managed}/month.</span>
         </a>
       </div>
     </div>
   </section>
 
   <script is:inline src="https://book.motive11.com/widget.js" defer></script>
-  <script is:inline src="https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js"></script>
+  {showVideo && <script is:inline src="https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js"></script>}
   <script is:inline>
     (function () {
       var track = function (name) {
@@ -800,7 +804,7 @@ const schema = [
   .payoff { font-weight: 500; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 5px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
   .hero .lead { margin-top: 24px; }
   .body-lg { color: var(--muted); font-size: 19px; line-height: 1.6; max-width: 36em; }
-  .body-lg + .body-lg { margin-top: 16px; }
+  .body-lg + .body-lg, .lead + .body-lg { margin-top: 16px; }
 
   .stage { position: relative; isolation: isolate; aspect-ratio: 16 / 9; margin: 40px 0 44px; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: 0 40px 90px -30px var(--shadow); }
   .frame, .loop, .play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

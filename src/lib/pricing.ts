@@ -5,24 +5,26 @@ export const pricing = {
   onboardingDay: {
     rate: 3500,
   },
-  // Mark, December 6, 2026: the Build is "starting at" this floor, priced per business in a written plan.
+  // Mark, December 8, 2026: $10,000 "for now", the /build-your-hq base; the configurator reads it from here.
   build: {
-    rate: 15000,
+    rate: 10000,
   },
-  // The way in for an owner not ready to commit. Credited in full against the Build within creditDays,
+  // Blueprint Day, the way in for a business owner not ready to commit ($3,500, Mark, December 8, 2026). Credited in full against the HQ Build within creditDays,
   // the window Mark holds a start date for (the reason has to be his calendar, never "your business changes").
-  planningDay: {
-    rate: 5000,
+  blueprintDay: {
+    rate: 3500,
     creditDays: 14,
+  },
+  // The Consulting Call, the last stop for a DIY operator (Mark, December 9, 2026). Kept equal to Szymanski
+  // Media's builder hour on purpose: same hour, different audience. The booking type `consulting` holds the charge.
+  consulting: {
+    rate: 299,
   },
   buildDay: {
     rate: 5000,
   },
   monitoring: {
     monthly: 1000,
-  },
-  quarterly: {
-    monthly: 4000,
   },
   care: {
     small: 500,

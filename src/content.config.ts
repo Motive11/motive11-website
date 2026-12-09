@@ -30,9 +30,27 @@ const caseStudies = defineCollection({
       testimonialIds: z.array(z.string()).default([]),
       order: z.number(),
       // Hidden ones build no page and show nowhere (Mark, November 23, 2026: the website-only stories come off
-      // the site while it sells the Build). public/_redirects sends their old addresses to /case-studies.
+      // the site while it sells the HQ Build). public/_redirects sends their old addresses to /case-studies.
       hidden: z.boolean().default(false),
     }),
 });
 
-export const collections = { "case-studies": caseStudies };
+// Answers to questions owners actually asked Mark on calls, in their words (the question) and his (the
+// answer). Groups live in src/lib/answers.ts. A draft is a question not answered yet: it shows greyed on
+// the index so the library's shape is visible, and builds no page.
+const answers = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/answers" }),
+  schema: z.object({
+    question: z.string(),
+    short: z.string().default(""),
+    group: z.string(),
+    order: z.number().default(100),
+    askedBy: z.string().optional(),
+    cost: z.object({ value: z.string(), label: z.string() }).optional(),
+    caseStudy: z.string().optional(),
+    video: z.string().url().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { "case-studies": caseStudies, answers };

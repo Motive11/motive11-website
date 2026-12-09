@@ -1,8 +1,8 @@
 ---
-// The plans after the Build (Mark, December 6, 2026): Monitoring, Build Days, and Quarterly. No $0 column,
-// because owning it is the message, not a tier; Fractional is off this table until its contents are written.
+// The plans after the HQ Build (Mark, December 8, 2026): Monitoring, Build Days, and Fractional; the $4,000
+// Quarterly plan is retired. No $0 column, because owning it is the message, not a tier.
 import { pricing, usd } from "../../lib/pricing";
-import { monitoringIncludes, buildDayIncludes, quarterlyIncludes, broken } from "../../lib/plans";
+import { monitoringIncludes, buildDayIncludes, fractionalIncludes, broken } from "../../lib/plans";
 
 const plans = [
   {
@@ -21,21 +21,20 @@ const plans = [
     items: buildDayIncludes,
   },
   {
-    name: "Quarterly",
-    price: usd(pricing.quarterly.monthly),
+    name: "Fractional",
+    price: usd(pricing.fractional.monthly),
     per: "/month",
-    note: "Three months at a time, billed at the start of each month.",
-    items: quarterlyIncludes,
-    caveat: `Three build days a quarter for ${usd(pricing.quarterly.monthly * 3)}, against ${usd(pricing.buildDay.rate * 3)} bought one at a time.`,
-    featured: true,
+    note: "I'm your AI and systems lead, three months at a time.",
+    items: fractionalIncludes,
+    more: "/fractional",
   },
 ];
 ---
 <section class="block after-sec">
   <div class="wrap">
-    <span class="label">After the Build</span>
+    <span class="label">After the HQ Build</span>
     <h2>I already know your business, so let's keep going.</h2>
-    <p class="after-lead">It's all in your name, so you never have to pay me again. Most owners don't stop at version 1, though. Here's how we keep working together.</p>
+    <p class="after-lead">It's all in your name, so you never have to pay me again. Most business owners don't stop at version 1, though. Here's how we keep working together.</p>
     <div class="plans">
       {plans.map((p) => (
         <div class:list={["plan reveal", { featured: p.featured }]}>
@@ -45,6 +44,7 @@ const plans = [
           <p class="note">{p.note}</p>
           <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
           {p.caveat && <p class="caveat">{p.caveat}</p>}
+          {p.more && <a class="text-link" href={p.more}>Learn more <svg class="arrow"><use href="#arrow" /></svg></a>}
         </div>
       ))}
     </div>
@@ -56,6 +56,7 @@ const plans = [
   .after-lead { margin-top: 18px; max-width: 36em; color: var(--muted); font-size: 18px; line-height: 1.55; }
   .plans { display: grid; gap: 16px; margin-top: clamp(32px, 4vw, 48px); align-items: stretch; }
   .plan { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px; }
+  .plan .text-link { margin-top: 20px; }
   .plan.featured { border-color: rgba(255, 106, 26, 0.55); background: linear-gradient(160deg, rgba(255, 106, 26, 0.12), var(--surface) 60%); }
   .tag { position: absolute; top: -13px; left: 26px; padding: 4px 10px; border-radius: 8px; background: var(--orange); color: #1E1E1F; font-size: 13px; font-weight: 600; }
   .plan h3 { font-weight: 500; font-size: 22px; letter-spacing: -0.02em; }

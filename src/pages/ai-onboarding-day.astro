@@ -10,7 +10,7 @@ import { breadcrumb } from "../lib/schema";
 import { site } from "../lib/site";
 import portrait from "../assets/mark/portrait.webp";
 
-// Off the menu since November 23, 2026 (the Build replaced it): kept as a page Mark can send by link,
+// Off the menu since November 23, 2026 (the HQ Build replaced it): kept as a page Mark can send by link,
 // so it's noindex and left out of the sitemap. Started as a mirror of markszymanski.co/ai-onboarding-day.
 const rate = usd(pricing.onboardingDay.rate);
 
@@ -66,7 +66,7 @@ const notForYou = [
   "Custom software built for your team (that's a bigger project, and this is a good place to start it)",
   "An army of AI agents talking to each other (you probably don't need one, and I'll tell you why)",
   "Everything fixed in one day (nobody can do that, and I won't pretend to)",
-  "Your own AIOS, built and connected to your systems (that's the Build)",
+  "Your own AIOS, built and connected to your systems (that's the HQ Build)",
 ];
 
 const faqs = [
@@ -92,7 +92,7 @@ const faqs = [
   },
   {
     q: "What happens after the day?",
-    a: "It's yours and it runs without me. Nothing is included after the day, so a question later is an advisory call. If you want your own AIOS built and connected to your systems, that's the Build.",
+    a: "It's yours and it runs without me. Nothing is included after the day, so a question later is an advisory call. If you want your own AIOS built and connected to your systems, that's the HQ Build.",
   },
 ];
 
@@ -163,7 +163,7 @@ const schema = [
       <h2>It can search the internet. It can't search your business.</h2>
       <div class="prose-m11 body">
         <p>Nothing it can look up tells it how you price a job, who your customers are, or how work actually gets done at your place. So it fills the gaps with what's typical for businesses in general, and says it with the same confidence either way. That's why it nails something on Monday and makes something up on Tuesday, and why you end up explaining your business again every time you open it.</p>
-        <p>Every app you use is adding its own AI, and each one only knows its own corner of your business. What you actually need is the whole thing in one place, written down, where any AI can read it. Most owners have never had that, not even as a binder of procedures.</p>
+        <p>Every app you use is adding its own AI, and each one only knows its own corner of your business. What you actually need is the whole thing in one place, written down, where any AI can read it. Most business owners have never had that, not even as a binder of procedures.</p>
         <p>The fix isn't a better app. It's giving it your business, in one place you control. Writing that down feels like busywork, and nobody's asking you the right questions. Asking those questions is the part I do.</p>
       </div>
     </div>
@@ -257,7 +257,7 @@ const schema = [
       <h2>One day won't fix everything. Anyone who tells you it will is selling you something.</h2>
       <div class="prose-m11 body">
         <p>You've run your business for years, and how it really works lives in your head and across a dozen apps. One day gets it out, written down, and working on a couple of real jobs. That's a head start, not the finish line.</p>
-        <p>After that, somebody has to keep it going: adding to it, putting it to work on the next thing, and making sure your team actually uses it. That's either someone on your team who champions it (I'll train them on the day), or it's the <a href="/process">Build</a>: your own AIOS, built in 10 business days, which I can keep running for you after.</p>
+        <p>After that, somebody has to keep it going: adding to it, putting it to work on the next thing, and making sure your team actually uses it. That's either someone on your team who champions it (I'll train them on the day), or it's the <a href="/hq-build">Build</a>: your own HQ, built around how your business runs, which I can keep running for you after.</p>
       </div>
     </div>
   </section>
@@ -327,10 +327,10 @@ const schema = [
   <section class="longer">
     <div class="wrap col reveal">
       <h2>Looking for something longer term?</h2>
-      <p class="longer-lead">One day is the start. The Build is the whole thing: your own AIOS, live in 10 business days.</p>
-      <a class="pcard" href="/process">
-        <span class="pcard-name">The Build</span>
-        <span class="pcard-price">{usd(pricing.build.rate)}, 10 business days</span>
+      <p class="longer-lead">One day is the start. The HQ Build is the whole thing: your own AIOS, built around how your business runs.</p>
+      <a class="pcard" href="/hq-build">
+        <span class="pcard-name">The HQ Build</span>
+        <span class="pcard-price">Starting at {usd(pricing.build.rate)}</span>
         <span class="pcard-body">Your business written down, your systems connected, and your HQ, the app your team runs on, all in your own accounts.</span>
       </a>
     </div>

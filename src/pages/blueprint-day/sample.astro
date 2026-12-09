@@ -1,0 +1,370 @@
+---
+// A sample of the four things a Blueprint Day leaves behind (Mark, December 9, 2026: "What do I get for
+// the money?" is the objection he hears most, so the day's deliverables have to be seen, not described).
+// Built for Halden Roofing & Exteriors, the made-up showcase company (AIOS entities/motive11/showcase/
+// halden-demo-pack), so its facts come from that pack. The quote is computed from src/lib/hq-menu.ts the
+// way /build-your-hq computes it, so a price change there shows here. noindex: the business is invented.
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { BASE, GROUPS, PACE, AFTER } from "../../lib/hq-menu";
+import { pricing, usd } from "../../lib/pricing";
+import logo from "../../assets/showcase/halden-logo.png";
+import today from "../../assets/showcase/hq/today.webp";
+import leads from "../../assets/showcase/hq/leads.webp";
+import jobs from "../../assets/showcase/hq/jobs.webp";
+
+const dayDate = "December 1, 2026";
+const goodUntil = "December 15, 2026";
+
+const options = Object.fromEntries(GROUPS.flatMap((g) => g.options).map((o) => [o.id, o]));
+const picks: [string, number, string][] = [
+  ["leads", 1, "Opportunity 1"],
+  ["forms", 1, "Opportunities 1 and 3"],
+  ["followup", 1, "Opportunity 2"],
+  ["approve", 1, "Opportunity 2"],
+  ["texting", 1, "Opportunity 4"],
+  ["crew", 1, "Opportunity 5"],
+  ["import", 1, "Your 600 jobs a year, brought in"],
+  ["session", 1, "Two offices and a storm team to map"],
+];
+const lines = picks.map(([id, n, why]) => {
+  const o = options[id];
+  if (!o) throw new Error(`blueprint-day sample: no menu option "${id}"`);
+  return { name: o.name + (n > 1 ? ` x${n}` : ""), why, price: o.price * n, days: o.days * n, monthly: (o.monthly ?? 0) * n };
+});
+const build = BASE.price + lines.reduce((s, l) => s + l.price, 0);
+const days = BASE.days + lines.reduce((s, l) => s + l.days, 0);
+const running = BASE.monthly + lines.reduce((s, l) => s + l.monthly, 0);
+const lo = Math.max(2, Math.ceil(days / PACE.daysPerWeek));
+const hi = Math.ceil((days * PACE.slack) / PACE.daysPerWeek);
+const eyes = AFTER.find((a) => a.id === "eyes");
+const credit = pricing.blueprintDay.rate;
+
+const stages = [
+  ["New lead", "Call Center"],
+  ["Estimate scheduled", "Scheduler"],
+  ["Estimate sent", "Estimator"],
+  ["Signed, deposit in", "Estimator"],
+  ["Material ordered", "Production admin"],
+  ["On the schedule", "Scheduler"],
+  ["In progress", "Project manager"],
+  ["Punch list", "Project manager"],
+  ["Paid", "Production admin"],
+];
+
+const opportunities = [
+  {
+    title: "Leads wait 7 to 10 days for an estimate visit.",
+    cost: "Homeowners getting three or four quotes sign with whoever shows up first. You marked 8 lost leads last month \"someone came out sooner.\" If 3 of them had signed, that's about $63,000 of work a month.",
+    fix: "Every lead lands in one inbox the minute it comes in, gets a call back inside the hour, and gets a visit inside five days.",
+  },
+  {
+    title: "Estimates go out days after the visit, and follow-up runs on memory.",
+    cost: "About 70 estimates go out a month. Chris guessed 1 in 5 never gets a second touch, and every day after the visit the homeowner cools off.",
+    fix: "The estimate is drafted the night of the visit from the notes, measurements, and photos, follow-ups go out on day 2, 5, and 10 after the estimator approves them, and homeowners say yes from their phone.",
+  },
+  {
+    title: "You can't tell which ads sign jobs.",
+    cost: "Three ways to ask for a quote sit on one contact page, each with its own follow-up. The same homeowner can become two leads, and nobody records where a signed job came from.",
+    fix: "One lead per homeowner, with its source, so the ad spend is judged by signed jobs instead of clicks.",
+  },
+  {
+    title: "Storm claims live in the project managers' heads.",
+    cost: "Homeowners call to ask where their claim is, and a supplement depends on someone remembering the drip edge and the ice and water shield.",
+    fix: "Every open claim on one board, a Friday update drafted for each homeowner, and the adjuster's estimate checked line by line against yours.",
+  },
+  {
+    title: "Crews get tomorrow's job by phone call.",
+    cost: "The scheduler spends the end of every day calling crew leads, and a change after 5 PM gets missed.",
+    fix: "Each crew lead signs in on their phone and sees their day.",
+  },
+];
+
+const thisWeek = [
+  "BBB, Yelp, Angi, and the Enhancify link still say Halden Construction. Update them.",
+  "A link on the contact page shows one number and dials another. Fix the link.",
+  "The website scores 42 for speed on phones, and most homeowners look on a phone. Ask whoever hosts it to fix the speed first.",
+];
+---
+
+<BaseLayout title="A Sample Blueprint Day - Motive11" description="What a Blueprint Day leaves you with: your business laid out, the opportunities, a look at your HQ, and what building it would cost." noindex>
+  <section class="intro no-print">
+    <div class="wrap col">
+      <a class="back" href="/blueprint-day"><svg class="arrow flip"><use href="#arrow" /></svg> Blueprint Day</a>
+      <span class="label">A sample Blueprint Day</span>
+      <h1>Here's exactly what you'd leave with.</h1>
+      <p class="lead">Four things, built during the day and walked through with you before I leave. This sample is for Halden Roofing &amp; Exteriors, a made-up roofing company. The business, the people, and every number in it are invented. Yours is built from your business.</p>
+      <div class="actions">
+        <a class="btn" href="/blueprint-day#book">Book a Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
+        <button class="btn ghost" type="button" data-print>Print the sample</button>
+      </div>
+      <ol class="toc">
+        <li><a href="#sheet-1"><span>1</span>Your business, laid out</a></li>
+        <li><a href="#sheet-2"><span>2</span>The opportunities</a></li>
+        <li><a href="#sheet-3"><span>3</span>A look at your HQ</a></li>
+        <li><a href="#sheet-4"><span>4</span>What your HQ Build would cost</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="sheets">
+    <article id="sheet-1" class="sheet">
+      <header class="sh-head">
+        <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
+        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>1 of 4</span></div>
+      </header>
+      <h2 class="sh-title">Your business, laid out</h2>
+      <p class="sh-sub">What I heard today, in your words. Tell me what's wrong.</p>
+
+      <div class="grid2">
+        <section class="blk">
+          <h3>What you sell</h3>
+          <p>Roofing, siding, windows, and doors, plus decks and outdoor living designed in house. A Repair Division takes leaks and small jobs.</p>
+        </section>
+        <section class="blk">
+          <h3>Who buys</h3>
+          <p>Homeowners across Western Pennsylvania, mostly from referrals and Google. About 1 in 4 roof and siding jobs is an insurance claim, and bigger jobs often finance through Service Finance or Enhancify.</p>
+        </section>
+      </div>
+
+      <section class="blk">
+        <h3>How a job moves</h3>
+        <ol class="flow">
+          {stages.map(([s, who]) => <li><b>{s}</b><span>{who}</span></li>)}
+        </ol>
+        <p class="note">The two waits that cost the most: first call to the estimate visit, and the visit to the estimate in the homeowner's hands.</p>
+      </section>
+
+      <div class="grid2">
+        <section class="blk">
+          <h3>Who does what</h3>
+          <ul class="kv">
+            <li><b>Matt</b><span>Sales, marketing, hiring, and the final say on price</span></li>
+            <li><b>Ryan</b><span>Design, the big outdoor jobs, and the crews</span></li>
+            <li><b>Call Center</b><span>Every call, form, and message</span></li>
+            <li><b>Scheduler</b><span>Estimate visits and every crew's calendar</span></li>
+            <li><b>Estimators</b><span>Visits, estimates, follow-up, and signing</span></li>
+            <li><b>Project managers</b><span>Signing to the final walk, and storm claims</span></li>
+            <li><b>Production admin</b><span>Material, permits, and invoices</span></li>
+          </ul>
+        </section>
+        <section class="blk">
+          <h3>Who decides</h3>
+          <ul class="kv">
+            <li><b>Below the price sheet</b><span>Matt</span></li>
+            <li><b>Change order over $1,000</b><span>Matt</span></li>
+            <li><b>A design change</b><span>Ryan</span></li>
+            <li><b>Moving a start date</b><span>Scheduler and project manager</span></li>
+            <li><b>A claim over $25,000</b><span>The project manager, and Matt hears</span></li>
+          </ul>
+          <h3 class="mt">Where the information lives</h3>
+          <p>ServiceTitan (the web scheduler), CallRail (calls), Roofle (instant quotes), QuickBooks (the books), Google Workspace (email and calendars), a spreadsheet for storm claims, and Matt's head for every price exception.</p>
+        </section>
+      </div>
+
+      <section class="blk">
+        <h3>The numbers you gave me</h3>
+        <ul class="nums">
+          <li><b>~30</b><span>people, plus sub crews</span></li>
+          <li><b>~600</b><span>jobs a year</span></li>
+          <li><b>~110</b><span>leads a month</span></li>
+          <li><b>~$21,000</b><span>average job</span></li>
+          <li><b>7 to 10 days</b><span>first call to estimate visit</span></li>
+          <li><b>4.8</b><span>stars from 412 reviews</span></li>
+        </ul>
+      </section>
+
+      <blockquote class="said">"We grew on referrals. The work never got harder. Keeping track of it did." <cite>Matt Halden</cite></blockquote>
+    </article>
+
+    <article id="sheet-2" class="sheet">
+      <header class="sh-head">
+        <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
+        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>2 of 4</span></div>
+      </header>
+      <h2 class="sh-title">The opportunities, most valuable first</h2>
+      <p class="sh-sub">Written so you could act on every one of these without me.</p>
+      <ol class="opps">
+        {opportunities.map((o, i) => (
+          <li>
+            <span class="on">{i + 1}</span>
+            <div>
+              <h3>{o.title}</h3>
+              <p><b>What it's costing:</b> {o.cost}</p>
+              <p><b>What fixing it looks like:</b> {o.fix}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <section class="blk quick">
+        <h3>Fix these this week, no build needed</h3>
+        <ul class="ticks">{thisWeek.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </article>
+
+    <article id="sheet-3" class="sheet">
+      <header class="sh-head">
+        <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
+        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>3 of 4</span></div>
+      </header>
+      <h2 class="sh-title">A look at your HQ</h2>
+      <p class="sh-sub">A preview built from your website before the day, with what I learned today folded in. Nothing is connected to your systems yet.</p>
+      <figure class="shot big">
+        <Image src={today} alt="The Today screen of Halden's HQ preview: what needs attention, the jobs in flight, and the money." widths={[900, 1400]} sizes="(min-width: 900px) 760px, 100vw" loading="lazy" />
+        <figcaption><b>Today.</b> What needs attention, the jobs in flight, and the money, in your stages and your words.</figcaption>
+      </figure>
+      <div class="grid2">
+        <figure class="shot">
+          <Image src={leads} alt="The Leads screen of Halden's HQ preview." widths={[600, 900]} sizes="(min-width: 900px) 370px, 100vw" loading="lazy" />
+          <figcaption><b>Leads.</b> Every call, form, and quote request in one place, with where it came from. Opportunities 1 and 3.</figcaption>
+        </figure>
+        <figure class="shot">
+          <Image src={jobs} alt="The Jobs screen of Halden's HQ preview." widths={[600, 900]} sizes="(min-width: 900px) 370px, 100vw" loading="lazy" />
+          <figcaption><b>Jobs.</b> Every job by stage, flagged when it sits too long. Opportunities 2 and 4.</figcaption>
+        </figure>
+      </div>
+      <p class="note screen-only">Halden's preview is live. <a href="https://demo.motive11.com/halden-roofing" target="_blank" rel="noopener">Click around it</a>.</p>
+    </article>
+
+    <article id="sheet-4" class="sheet">
+      <header class="sh-head">
+        <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
+        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>4 of 4</span></div>
+      </header>
+      <h2 class="sh-title">Where your HQ Build would land</h2>
+      <p class="sh-sub">What I'd build for you, priced on motive11.com/build-your-hq. It's yours to change.</p>
+      <table class="quote">
+        <thead><tr><th>What</th><th>Why</th><th class="r">Price</th></tr></thead>
+        <tbody>
+          <tr><td>The base HQ</td><td>Your jobs, homeowners, quotes, books, customer logins, and the AI assistant</td><td class="r">{usd(BASE.price)}</td></tr>
+          {lines.map((l) => <tr><td>{l.name}</td><td>{l.why}</td><td class="r">{usd(l.price)}</td></tr>)}
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">Your HQ Build</td><td class="r">{usd(build)}</td></tr>
+          <tr class="credit"><td colspan="2">Blueprint Day credit, if we kick off by {goodUntil}</td><td class="r">-{usd(credit)}</td></tr>
+          <tr class="due"><td colspan="2">You'd pay</td><td class="r">{usd(build - credit)}</td></tr>
+        </tfoot>
+      </table>
+      <ul class="facts">
+        <li><b>Live in about {lo} to {hi} weeks</b> from the start date in your written plan.</li>
+        <li><b>About {usd(running)}/month to run,</b> paid to the services directly, in your company's name.</li>
+        {eyes && <li><b>After go-live, your choice.</b> You run it, or I keep an eye on it for {usd(eyes.monthly)}/month, or I keep building it with you.</li>}
+        <li><b>This price is good until {goodUntil}.</b></li>
+        <li>I write up every build as a case study by default. Keeping it confidential doubles the price.</li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="outro no-print">
+    <div class="wrap col">
+      <h2>Yours would be built from your business.</h2>
+      <p class="lead">One day, at your office or over video. You leave with all four, and if you start the HQ Build within {pricing.blueprintDay.creditDays} days, the {usd(credit)} comes off it.</p>
+      <a class="btn" href="/blueprint-day#book">Book a Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelector("[data-print]")?.addEventListener("click", function () { window.print(); });
+  </script>
+</BaseLayout>
+
+<style>
+  .col { max-width: 880px; }
+  .intro { padding-block: clamp(48px, 7vw, 88px) clamp(32px, 4vw, 48px); }
+  .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; text-decoration: none; margin-bottom: 28px; }
+  .back:hover { color: var(--fg); }
+  .flip { transform: rotate(180deg); }
+  .intro .label { display: block; }
+  .lead { margin-top: 22px; color: var(--muted); font-size: 19px; line-height: 1.55; max-width: 38em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px 16px; margin-top: 30px; }
+  .toc { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 10px; }
+  .toc a { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; font-size: 17px; }
+  .toc a:hover { color: var(--accent-text); }
+  .toc span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--orange); color: var(--accent-text); font-size: 13px; flex: none; }
+
+  /* The sheets are paper on purpose: this is the packet they hold at the end of the day. */
+  .sheets { display: grid; gap: 40px; padding: 0 16px clamp(64px, 8vw, 96px); }
+  .sheet {
+    --ink: #1e1e1f; --soft: #5c5c60; --rule: #e3e0d9; --tint: #f3f1ec; --mark: #d9540f;
+    width: 100%; max-width: 860px; margin: 0 auto; background: #fbfaf7; color: var(--ink);
+    border-radius: 6px; padding: clamp(28px, 5vw, 56px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    scroll-margin-top: 90px; font-size: 15px; line-height: 1.55;
+  }
+  .sh-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .sh-head :global(.sh-logo) { height: 34px; width: auto; }
+  .sh-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; font-size: 13px; color: var(--soft); }
+  .sh-meta b { color: var(--ink); font-weight: 600; }
+  .sh-title { margin-top: 26px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); max-width: none; }
+  .sh-sub { margin-top: 6px; color: var(--soft); }
+  .blk { margin-top: 26px; }
+  .blk h3, .opps h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mark); }
+  .opps h3 { text-transform: none; letter-spacing: -0.01em; font-size: 18px; color: var(--ink); line-height: 1.35; }
+  .blk p { margin-top: 8px; }
+  .blk .mt { margin-top: 22px; }
+  .grid2 { display: grid; gap: 0 36px; }
+  .flow { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; counter-reset: st; }
+  .flow li { counter-increment: st; background: var(--tint); border-radius: 6px; padding: 10px 12px; display: grid; gap: 2px; }
+  .flow b { font-weight: 600; font-size: 14px; }
+  .flow b::before { content: counter(st) ". "; color: var(--mark); }
+  .flow span { font-size: 13px; color: var(--soft); }
+  .note { margin-top: 12px; color: var(--soft); font-size: 14px; }
+  .note a { color: var(--mark); }
+  .kv { list-style: none; padding: 0; margin: 10px 0 0; }
+  .kv li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .kv b { font-weight: 600; }
+  .kv span { color: var(--soft); }
+  .nums { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .nums li { border: 1px solid var(--rule); border-radius: 6px; padding: 12px; display: grid; gap: 2px; }
+  .nums b { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .nums span { font-size: 13px; color: var(--soft); }
+  .said { margin: 30px 0 0; padding: 16px 20px; border-left: 3px solid var(--mark); background: var(--tint); font-size: 17px; line-height: 1.5; }
+  .said cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; color: var(--soft); }
+
+  .opps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 0; }
+  .opps li { display: grid; grid-template-columns: 36px 1fr; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .opps li:first-child { border-top: 1px solid var(--rule); }
+  .on { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fbfaf7; font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .opps p { margin-top: 6px; color: var(--soft); }
+  .opps p b { color: var(--ink); font-weight: 600; }
+  .quick { background: var(--tint); border-radius: 6px; padding: 16px 20px; }
+  .ticks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+  .ticks li { position: relative; padding-left: 24px; }
+  .ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--mark); font-weight: 600; }
+
+  .shot { margin: 22px 0 0; }
+  .shot :global(img) { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); display: block; }
+  .shot figcaption { margin-top: 8px; font-size: 14px; color: var(--soft); }
+  .shot figcaption b { color: var(--ink); font-weight: 600; }
+
+  .quote { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+  .quote th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); padding: 0 8px 8px 0; border-bottom: 2px solid var(--ink); }
+  .quote td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .quote td:nth-child(2) { color: var(--soft); }
+  .quote .r { text-align: right; white-space: nowrap; padding-right: 0; }
+  .quote tfoot td { font-weight: 600; border-bottom: 0; padding-top: 12px; }
+  .quote tfoot tr:first-child td { border-top: 2px solid var(--ink); }
+  .quote .credit td { color: var(--soft); font-weight: 500; padding-top: 4px; }
+  .quote .due td { font-size: 18px; color: var(--ink); }
+  .facts { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; color: var(--soft); }
+  .facts b { color: var(--ink); font-weight: 600; }
+
+  .outro { padding-block: 0 clamp(100px, 12vw, 140px); text-align: left; }
+  .outro .btn { margin-top: 28px; }
+
+  @media (min-width: 760px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .sheets { padding-inline: 8px; }
+    .flow, .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sh-head :global(.sh-logo) { height: 26px; }
+    .quote td:nth-child(2) { font-size: 13px; }
+  }
+
+  @media print {
+    :global(header.site), :global(footer), :global(.site-header), :global(.site-footer), :global(nav) { display: none !important; }
+    :global(body) { background: #fff !important; }
+    .no-print, .screen-only { display: none !important; }
+    .sheets { padding: 0; gap: 0; }
+    .sheet { box-shadow: none; border-radius: 0; max-width: none; padding: 0; break-after: page; font-size: 12.5px; }
+    .sheet:last-child { break-after: auto; }
+  }
+</style>

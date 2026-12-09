@@ -11,10 +11,21 @@ his content, and builders; this site links there and never copies its prices.
 - Cloudflare Pages, git-connected (`Motive11/motive11-website` → Pages project `motive11-website`, which holds motive11.com and www)
 - One form of its own: the operator newsletter signup (`src/components/NewsletterForm.astro`, on
   `/newsletter` and in the footer). Booking is the shared widget from the AIOS booking Worker
-- Two Pages Functions: `functions/api/v.ts`, the visitor ledger (below), and
-  `functions/api/newsletter.ts`, which checks Turnstile (the `motive11.com` widget) and subscribes the
-  person in Szymanski Media's Bento with `audience:operator`, never asking. `functions/_shared/bento.ts`
-  is a copy of markszymanski.co's; fix a Bento quirk in both
+- Pages Functions in `functions/api/`: `v.ts`, the visitor ledger (below); `newsletter.ts`, which checks
+  Turnstile (the `motive11.com` widget) and subscribes the person in Szymanski Media's Bento with
+  `audience:operator`, never asking (`functions/_shared/bento.ts` is a copy of markszymanski.co's; fix a
+  Bento quirk in both); `demo-request.ts`, which queues a demo for the AIOS Demo Builder; `roadmap.ts`,
+  which saves a finished `/roadmap` quiz; and `hq-build.ts`, which saves a `/build-your-hq` build and
+  returns the code its booking carries. The last two write D1 tables (`roadmaps`, `hq_builds`) defined
+  in AIOS `state/schema.sql`
+- **The price menu is `src/lib/hq-menu.ts`.** `/build-your-hq` renders it and `hq-build.ts`
+  recomputes totals from it, so a price lives there and nowhere else. The page frames the real demo
+  HQ (the aios-starter repo in demo mode, one made-up company per industry) and tells it the picked
+  screens, the visitor's names, and the logo and color `functions/api/site-look.ts` found on their
+  website; the starter side is its `lib/demo/embed.ts`. Locally it points at the starter running in
+  demo mode on port 3011 (`AIOS_EMBED_ORIGINS` must list this site's local address). `astro dev` runs
+  no Functions, so test the logo lookup on a build served by `wrangler pages dev`, with the local demo
+  address added to that copy's `frame-src`
 
 ## Pages
 

@@ -7,8 +7,11 @@ live screen capture judders. Writes <work dir>/aios.mp4, the phone copy aios-m.m
 aios.png for the still.
 
     C:/Users/marks/AIOS/.venv/Scripts/python.exe scripts/showcase/aios_demo.py <work dir>
+
+AIOS_DEMO_BASE=http://localhost:3011 records the local starter instead, for a change the live demo doesn't have yet.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 D = Path(sys.argv[1])
 D.mkdir(parents=True, exist_ok=True)
-BASE = "https://demo.motive11.com/halden-roofing"
+BASE = os.environ.get("AIOS_DEMO_BASE", "https://demo.motive11.com").rstrip("/") + "/halden-roofing"
 CUSTOMER = "Katie Fitzgerald"
 # The demo's assistant is scripted (memory: demos never run live AI); this is one of the phrasings it
 # answers with a Confirm card. Re-check it still does before re-recording.

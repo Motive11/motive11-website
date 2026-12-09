@@ -16,14 +16,14 @@ const logos = clients.filter((c) => c.src).map((c) => ({ ...c, ...size(c.w!, c.h
 const names = clients.filter((c) => !c.src);
 
 const title = "Clients - Motive11";
-const description = `${clients.length} businesses I've worked with: websites, software, AI systems, and advice on building them.`;
+const description = `${clients.length} businesses I've impacted: websites, software, AI systems, and advice on building them.`;
 ---
 
 <BaseLayout title={title} description={description} schema={[breadcrumb([{ name: "Home", url: site.url }, { name: "Clients", url: `${site.url}/clients` }])]}>
   <section class="intro">
     <div class="wrap">
       <span class="label">Clients</span>
-      <h1>Businesses I've worked with.</h1>
+      <h1>Businesses I've impacted.</h1>
       <p class="lead">I've built something for every brand on this list: a website, software, an AI system, or advice on how to build one. Some go back to FindIT Tech, the name I worked under before Motive11. Some of the more recent ones have <a href="/case-studies">a case study with the results</a>.</p>
     </div>
   </section>

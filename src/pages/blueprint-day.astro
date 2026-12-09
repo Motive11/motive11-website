@@ -1,0 +1,474 @@
+---
+// The back-pocket offer for a business owner who is on the edge about the HQ Build because they don't know
+// Mark yet (Mark, December 8, 2026). A consultative day with a sales conversation at the end, never a
+// project: everything they leave with comes out of that day. Reached from the footer and the How It Works
+// FAQ, never pitched first. It must never set anyone up on ChatGPT or Claude, because the HQ Build sells a
+// business written down somewhere the business owns. Laid out like /ai-onboarding-day, the strongest
+// sales page on the site (Mark, December 9, 2026).
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClientLogos from "../components/ClientLogos.astro";
+import Testimonial from "../components/Testimonial.astro";
+import VideoStage from "../components/onboarding/VideoStage.astro";
+import { fetchTestimonial } from "../lib/testimonials";
+import { pricing, usd } from "../lib/pricing";
+import { breadcrumb } from "../lib/schema";
+import { site } from "../lib/site";
+import portrait from "../assets/mark/portrait.webp";
+import sheet1 from "../assets/showcase/blueprint-sample/sheet-1.webp";
+import sheet2 from "../assets/showcase/blueprint-sample/sheet-2.webp";
+import sheet3 from "../assets/showcase/blueprint-sample/sheet-3.webp";
+import sheet4 from "../assets/showcase/blueprint-sample/sheet-4.webp";
+// Pictures of /blueprint-day/sample; retake them with scripts/showcase/blueprint_sample.py when it changes.
+const sheets = [[sheet1, "Your business, laid out"], [sheet2, "The opportunities"], [sheet3, "A look at your HQ"], [sheet4, "What your HQ Build would cost"]] as const;
+
+const rate = usd(pricing.blueprintDay.rate);
+const credit = pricing.blueprintDay.creditDays;
+
+// Mark's video, once it's on Bunny Stream: the same four pieces /ai-onboarding-day uses. Until then the
+// placeholder shows where it goes, and it must not launch that way.
+const vsl: { embed: string; loop: string; poster: string; duration: string } | null = null;
+
+const title = "Blueprint Day - Motive11";
+const description = `One day with me inside your business, and you leave with your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost. ${rate}, credited toward the HQ Build.`;
+
+// Same verbatim trim of the published Sheffler testimonial as /ai-onboarding-day. Never paraphrase it.
+const sheffler = await fetchTestimonial("8b67a481-a547-4d8f-a6e1-c4554bb6f0fe");
+const quoteExcerpt =
+  "When my team finds something that needs to change, Mark fixes it fast, often the same day. At this point he knows how our business runs as well as anyone in the building.";
+const quote = sheffler ? { ...sheffler, title: null, text: quoteExcerpt } : null;
+
+const leaveWith = [
+  ["Your business, laid out.", "How it runs, who does what, and where the information lives, drawn so clearly you'll recognize your own business in it."],
+  ["The opportunities I see.", "What's costing you time and money, and what I'd fix first. Take them on yourself, or with me."],
+  ["A look at your HQ.", "A preview of what yours could look like, with your business in it. Nothing connected, and nothing set up."],
+  ["What your HQ Build would cost.", "What I'd build for you and the price, configured for your business, and yours to change."],
+];
+
+const day = [
+  {
+    title: "Book it",
+    body: "Pick two times below: a 30-minute planning call, and the day itself, at least a week out. Tell me whether the day is at your office or over video, and pay once.",
+  },
+  {
+    title: "The planning call",
+    body: "Thirty minutes over video, before your day. I explain how the day works, and we pick who I talk to: you, and the people who know how the work really gets done. You give me read-only access to what you already have, like price sheets, exports, and the tools you use.",
+  },
+  {
+    title: "The day",
+    body: "9 to 4, and it's yours start to finish. I interview you and each key person on the record, with the questions you're too close to the business to ask yourself: how you sell, price, deliver, and decide, and where the hours go.",
+  },
+  {
+    title: "The end of the day",
+    body: "I sit down with you and whoever makes the decisions and walk you through all four things you leave with. Then we talk about what's next, if anything.",
+  },
+];
+
+const forYou = [
+  "You own a business that already makes money, and too much of how it runs lives in people's heads",
+  "You like the idea of the HQ Build, but you want to see how I work before you commit to it",
+  "You can get the people who do the work in a room, or on a call, for a day",
+];
+
+const notForYou = [
+  "A long-term project. It's one day of my time, and you leave with what came out of that day.",
+  "Setting you up on ChatGPT or Claude. The point is your business written down somewhere you own.",
+  "Building your HQ. That's <a href=\"/hq-build\">the HQ Build</a>.",
+];
+
+const faqs = [
+  {
+    q: "Why not go straight to the HQ Build?",
+    a: "You can, and most business owners do. This is for when you want to see how I work, and what I'd build for you, before you commit to the whole thing.",
+  },
+  {
+    q: "What if I don't do the HQ Build?",
+    a: "You keep everything from the day, including the opportunities. Take them on yourself or with anyone.",
+  },
+  {
+    q: "How does the credit work?",
+    a: `Start an HQ Build within ${credit} days of the day and the full ${rate} comes off its price. I only run a couple of builds at a time, so that's how long I can hold your start date.`,
+  },
+  {
+    q: "Who should be there?",
+    a: "You, and whoever knows how the work really gets done: the person who quotes, the person who schedules, the person who sends the invoices. We pick them together on the planning call.",
+  },
+  {
+    q: "Do you come to our office?",
+    a: "Yes, if you're within about an hour of Pittsburgh. Further away, it's a day of video meetings, or I come to you with travel billed at cost.",
+  },
+  {
+    q: "Do we need to prepare anything?",
+    a: "No homework. On the planning call we decide what read-only access helps, like price sheets, exports, or a login to the tools you use. Everything else comes out of the conversations.",
+  },
+  {
+    q: "Can we talk before I book?",
+    a: "Yes. Book a 20-minute call and ask me anything first.",
+  },
+];
+
+const notes = [
+  `Paid when you book: ${rate}, once, for the planning call and the day.`,
+  "Need to move it? Reschedule online, up to 24 hours before, to any open day at least a week out. To cancel, reply to your confirmation email: 14 or more days ahead is a full refund; after that it can be rescheduled, not refunded.",
+  "I write up every project as a case study (no private numbers or customer data). If you need yours kept confidential, that option is available and the price doubles.",
+];
+
+const schema = [
+  breadcrumb([{ name: "Home", url: site.url }, { name: "Blueprint Day", url: `${site.url}/blueprint-day` }]),
+  {
+    "@type": "Service",
+    name: "Blueprint Day",
+    description,
+    provider: { "@id": `${site.url}/#organization` },
+    offers: { "@type": "Offer", price: pricing.blueprintDay.rate, priceCurrency: "USD" },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <div class="wrap col">
+      <span class="label">Blueprint Day</span>
+      <h1>Not sure yet? <span class="em">Spend a day with me first.</span></h1>
+      <div class="video">
+        {vsl ? (
+          <VideoStage
+            embed={vsl.embed}
+            loop={vsl.loop}
+            poster={vsl.poster}
+            duration={vsl.duration}
+            title="Blueprint Day"
+            playLabel="Play the Blueprint Day video with sound"
+            trackAs="Blueprint day video played"
+          />
+        ) : null}
+      </div>
+      <p class="lead intro">
+        I spend one day inside your business, at your office or over video, asking the questions you're too close to ask yourself. At the end of it, you see your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost.
+      </p>
+      <div class="price-row">
+        <span class="price">{rate}</span>
+        <span class="price-for">one day, at your office near Pittsburgh or over video</span>
+      </div>
+      <p class="cap">Credited in full if your HQ Build starts within {credit} days. I take two of these a month.</p>
+      <div class="actions">
+        <a class="btn" href="#book" data-scroll-to="book" data-cta="top">Book Your Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
+        <a class="btn ghost" href="#day" data-scroll-to="day">See how the day goes</a>
+      </div>
+      <a class="text-link small call" href="/book-a-call">Questions first? Book a 20-minute call</a>
+    </div>
+  </section>
+
+  <div class="wrap logos-wrap"><ClientLogos caption="Businesses I've worked with" /></div>
+
+  {quote && (
+    <section class="quote">
+      <div class="wrap reveal">
+        <Testimonial q={quote} variant="feature" />
+        <a class="text-link story" href="/case-studies/sheffler-and-company">Read the full story <svg class="arrow"><use href="#arrow" /></svg></a>
+      </div>
+    </section>
+  )}
+
+  <section class="block tint">
+    <div class="wrap col reveal">
+      <span class="label">Why a day first</span>
+      <h2>You shouldn't have to buy the whole thing to find out if I'm any good.</h2>
+      <div class="prose-m11 body">
+        <p>The HQ Build is a real commitment: your business written down, your systems connected, and an app your team runs on every day. Most people who sell that kind of work hand you a proposal after a 30-minute call. They're guessing about your business, and you're guessing about them.</p>
+        <p>A Blueprint Day takes the guessing out for both of us. I spend the day with you and the people who know how the work really gets done, and you watch how I think about your business before you spend anything more.</p>
+        <p>If you go ahead within {credit} days, the day costs you nothing extra: all {rate} comes off your HQ Build.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap col reveal">
+      <span class="label">What you leave with</span>
+      <h2>Four things, before I leave.</h2>
+      <ul class="checks">
+        {leaveWith.map(([t, b]) => <li><b>{t}</b> {b}</li>)}
+      </ul>
+    </div>
+    <div class="wrap col sample reveal">
+      <p class="sample-h">Here's a real one, for a made-up roofing company.</p>
+      <div class="sheets">
+        {sheets.map(([img, name], i) => (
+          <a class="sheet" href={`/blueprint-day/sample#sheet-${i + 1}`} data-track="Blueprint day sample clicked">
+            <Image src={img} alt={`Sample Blueprint Day, page ${i + 1}: ${name}`} widths={[300, 600]} sizes="(min-width: 1024px) 260px, 45vw" loading="lazy" />
+            <span>{i + 1}. {name}</span>
+          </a>
+        ))}
+      </div>
+      <a class="text-link accent" href="/blueprint-day/sample">See the whole sample <svg class="arrow"><use href="#arrow" /></svg></a>
+    </div>
+  </section>
+
+  <section id="day" class="block tint anchor">
+    <div class="wrap col reveal">
+      <span class="label">How it goes</span>
+      <h2>Here's exactly what happens.</h2>
+      <div class="callout">
+        <p class="callout-label">It ends with your business on the screen</p>
+        <p>The last hour of the day, I walk you and whoever makes the decisions through what I found, with your business in it. You'll know what you'd get before you decide anything.</p>
+      </div>
+      <div class="steps">
+        {day.map((step, i) => (
+          <div class="step">
+            <span class="n">0{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        ))}
+      </div>
+      <a class="btn steps-cta" href="#book" data-scroll-to="book" data-cta="steps">Book Your Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
+
+      <div class="fit">
+        <div>
+          <h3 class="sub-h">This is for you if</h3>
+          <ul class="checks muted">
+            {forYou.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub-h">It isn't</h3>
+          <ul class="crosses">
+            {notForYou.map((item) => <li set:html={item} />)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap who reveal">
+      <figure class="portrait">
+        <Image src={portrait} alt="Mark Szymanski" widths={[480, 800]} sizes="(min-width: 1024px) 300px, 260px" loading="lazy" />
+      </figure>
+      <div>
+        <span class="label">Who shows up</span>
+        <h2>Me, the whole day.</h2>
+        <p class="who-lead">I'm Mark. I run my own business on the same kind of system I'd build for yours, and I use it every day.</p>
+        <p class="who-body">No sales team, and no junior consultant taking notes. I ask the questions, I build what you see at the end of the day, and I'm the one who'd build your HQ. Read how I work before you book. If it sounds right to you, we'll get along.</p>
+        <a class="text-link accent" href="/how-i-work">How I work <svg class="arrow"><use href="#arrow" /></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap col reveal">
+      <span class="label">FAQ</span>
+      <h2>You probably still have questions.</h2>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>
+              <span>{f.q}</span>
+              <svg class="plus" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m7-7H5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book anchor">
+    <div class="wrap col center">
+      <span class="label">Start here</span>
+      <h2>Book your Blueprint Day.</h2>
+      <p class="book-lead">Pick a time for our 30-minute planning call, then your day. You pay {rate} once, here.</p>
+    </div>
+    <div class="wrap booking">
+      <div data-booking data-slug="blueprint-day" data-variant="minimal" data-entity-only="motive11"
+           data-photo="/images/mark-szymanski.webp" data-title-suffix="Motive11"></div>
+    </div>
+    <div class="wrap col">
+      <h3 class="notes-h">Good to know</h3>
+      <ul class="notes">
+        {notes.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <script is:inline src="https://book.motive11.com/widget.js" defer></script>
+    <script is:inline>
+      // Delegated so CTAs that come after this script in the DOM still scroll instead of snapping,
+      // and preventDefault keeps #book out of the address bar.
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest("[data-scroll-to]");
+        if (!el) return;
+        if (el.dataset.cta && window.mjsTrack) {
+          window.mjsTrack("Blueprint day book clicked");
+          window.mjsTrack("Blueprint day book clicked (" + el.dataset.cta + ")");
+        }
+        var target = document.getElementById(el.dataset.scrollTo);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      var book = document.getElementById("book");
+      if (book && "IntersectionObserver" in window && window.mjsTrack) {
+        var io = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (en) { return en.isIntersecting; })) return;
+          window.mjsTrack("Blueprint day saw form");
+          io.disconnect();
+        }, { threshold: 0.4 });
+        io.observe(book);
+      }
+    </script>
+  </section>
+
+  <section class="longer">
+    <div class="wrap col reveal">
+      <h2>Already sure?</h2>
+      <p class="longer-lead">Skip the day and go straight to the HQ Build.</p>
+      <a class="pcard" href="/build-your-hq">
+        <span class="pcard-name">The HQ Build</span>
+        <span class="pcard-price">Starting at {usd(pricing.build.rate)}</span>
+        <span class="pcard-body">Your business written down, your systems connected, and your HQ, the app your team runs on, all in your own accounts.</span>
+      </a>
+      <p class="diy">Building it yourself? <a href="/consulting">Book a consulting call</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  /* On :root, not the wrapper: the widget reads these from the document root for Stripe's card form. */
+  :root {
+    --color-ink: var(--fg);
+    --color-paper: var(--bg);
+    --color-surface: var(--surface);
+    --color-border: var(--line);
+    --color-muted: var(--muted);
+    --color-accent: var(--orange);
+    --color-accent-hover: var(--orange-hover);
+    --radius-sm: 6px;
+  }
+  /* Reserves the form's height until it loads, so the notes below don't jump. */
+  .booking [data-booking]:not([data-bk-ready]) { display: block; min-height: 34rem; }
+  /* Motive11's orange is light, so text on it is the dark ground in both themes, not the page color. */
+  .booking .bk .bk-d.is-sel, .booking .bk .bk-next, .booking .bk .bk-btn { color: #1E1E1F; }
+</style>
+
+<style>
+  .col { max-width: 880px; }
+  .center { text-align: center; }
+  .anchor { scroll-margin-top: 84px; }
+
+  .hero { padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 72px); }
+  .hero h1 { max-width: 15em; }
+  .em {
+    text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.14em; text-decoration-skip-ink: none;
+  }
+  .video { margin-top: clamp(32px, 4vw, 48px); }
+  .intro { margin-top: clamp(32px, 4vw, 44px); max-width: 38em; }
+  .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 32px; }
+  .price { font-weight: 500; font-size: clamp(38px, 4vw, 48px); letter-spacing: -0.04em; line-height: 1; }
+  .price-for { color: var(--muted); }
+  .cap { color: var(--faint); font-size: 15px; margin-top: 10px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-top: 34px; }
+  .call { margin-top: 18px; }
+  .small { font-size: 15px; color: var(--muted); }
+
+  .logos-wrap { padding-block: clamp(24px, 4vw, 40px) clamp(64px, 8vw, 96px); }
+
+  .quote { background: var(--surface); border-block: 1px solid var(--line); text-align: center; padding-block: clamp(80px, 10vw, 120px); }
+  .story { margin-top: 26px; color: var(--accent-text); font-size: 15px; }
+
+  .tint { background: var(--surface); border-block: 1px solid var(--line); }
+  .tint + .tint { border-top: 0; }
+  h2 { max-width: 18em; }
+  .body { margin-top: 30px; }
+
+  .checks, .crosses, .notes { list-style: none; padding: 0; margin: 0; }
+  .checks { margin-top: 36px; border-top: 1px solid var(--line); }
+  .checks li { position: relative; padding: 16px 0 16px 30px; border-bottom: 1px solid var(--line); line-height: 1.55; color: var(--muted); }
+  .checks li b { color: var(--fg); font-weight: 500; }
+  .checks li::before {
+    content: ""; position: absolute; left: 2px; top: 24px; width: 12px; height: 7px;
+    border-left: 2px solid var(--orange); border-bottom: 2px solid var(--orange); transform: rotate(-45deg);
+  }
+  .crosses { margin-top: 20px; border-top: 1px solid var(--line); }
+  .crosses li { position: relative; padding: 14px 0 14px 30px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .crosses li::before { content: "\00d7"; position: absolute; left: 2px; top: 11px; color: var(--faint); font-size: 22px; line-height: 1; }
+  .crosses :global(a) { color: var(--fg); }
+
+  .callout { margin-top: 36px; padding: 22px 24px; border: 1px solid rgba(255, 106, 26, 0.45); background: rgba(255, 106, 26, 0.1); border-radius: 14px; }
+  .callout-label { color: var(--accent-text); font-weight: 500; font-size: 15px; margin-bottom: 8px; }
+  .steps { margin-top: 40px; border-top: 1px solid var(--line); }
+  .step { display: grid; grid-template-columns: 52px 1fr; gap: 6px 10px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+  .step .n { color: var(--accent-text); font-weight: 500; font-size: 22px; line-height: 1.25; }
+  .step h3 { font-weight: 500; font-size: 22px; letter-spacing: -0.025em; line-height: 1.3; }
+  .step p { grid-column: 2; color: var(--muted); }
+  .steps-cta { margin-top: 36px; }
+
+  .sub-h { font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.03em; line-height: 1.15; }
+  .fit { display: grid; gap: 0 48px; }
+  .fit .sub-h { margin-top: clamp(56px, 7vw, 72px); }
+  .fit .checks { margin-top: 20px; }
+
+  .who { display: grid; gap: 40px; align-items: center; max-width: 1000px; }
+  .portrait { margin: 0; width: 260px; max-width: 100%; justify-self: center; background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 10px; }
+  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 1591 / 1989; object-fit: cover; border-radius: 12px; }
+  .who-lead { font-size: 20px; letter-spacing: -0.015em; line-height: 1.45; margin-top: 26px; }
+  .who-body { color: var(--muted); margin-top: 14px; max-width: 34em; }
+  .who .text-link { margin-top: 24px; }
+  .text-link.accent { color: var(--accent-text); }
+
+  .faq { margin-top: 40px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; cursor: pointer; padding-block: 22px; font-weight: 500; font-size: 19px; letter-spacing: -0.015em; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--accent-text); }
+  .plus { width: 18px; height: 18px; flex: none; color: var(--accent-text); transition: transform 0.2s ease; }
+  .faq details[open] .plus { transform: rotate(45deg); }
+  .faq details p { color: var(--muted); padding-bottom: 24px; max-width: 40em; }
+
+  .book { padding-block: clamp(88px, 11vw, 120px) clamp(24px, 4vw, 40px); }
+  .book h2 { margin-inline: auto; }
+  .book-lead { color: var(--muted); font-size: 19px; margin: 20px auto 0; max-width: 30em; text-wrap: pretty; }
+  .booking { max-width: 960px; padding-block: clamp(32px, 4vw, 48px); }
+  .notes-h { color: var(--faint); font-weight: 500; font-size: 15px; margin-bottom: 14px; }
+  .notes li { position: relative; padding-left: 22px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .notes li + li { margin-top: 10px; }
+  .notes li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+  .longer { padding-block: clamp(56px, 7vw, 88px) clamp(100px, 12vw, 140px); }
+  .longer h2 { font-size: clamp(28px, 3vw, 38px); }
+  .longer-lead { color: var(--muted); margin-top: 14px; }
+  .pcard {
+    display: flex; flex-direction: column; max-width: 440px; margin-top: 32px; text-decoration: none;
+    border: 1px solid rgba(255, 106, 26, 0.45); border-radius: 16px; padding: 28px;
+    background: linear-gradient(160deg, rgba(255, 106, 26, 0.12), var(--surface) 60%);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .pcard:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .pcard-name { font-weight: 500; font-size: 24px; letter-spacing: -0.025em; }
+  .pcard-price { color: var(--accent-text); font-weight: 500; margin-top: 4px; }
+  .diy { margin-top: 28px; color: var(--muted); font-size: 15px; }
+  .diy a { color: var(--accent-text); }
+  .sample { margin-top: clamp(40px, 5vw, 56px); }
+  .sample-h { color: var(--muted); font-size: 17px; }
+  .sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .sheet { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--muted); font-size: 14px; }
+  .sheet :global(img) { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); transition: transform 0.15s ease; aspect-ratio: 1 / 1.294; object-fit: cover; object-position: top; background: #fbfaf7; }
+  .sheet:hover :global(img) { transform: translateY(-3px); }
+  .sheet:hover { color: var(--fg); }
+  .sample .text-link { margin-top: 24px; }
+  @media (min-width: 1024px) { .sheets { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .pcard-body { color: var(--muted); margin-top: 10px; font-size: 16px; line-height: 1.6; }
+
+  @media (min-width: 1024px) {
+    .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .who { grid-template-columns: 300px minmax(0, 1fr); gap: clamp(48px, 6vw, 80px); }
+    .portrait { width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .actions { flex-direction: column; align-items: stretch; }
+    .actions .btn { justify-content: center; }
+    .who-lead { font-size: 18px; }
+    .book-lead { font-size: 17px; }
+    .faq summary { font-size: 17px; }
+    .step { grid-template-columns: 40px 1fr; }
+  }
+</style>

@@ -5,6 +5,8 @@ import ClientLogos from "../components/ClientLogos.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import { site } from "../lib/site";
 import { pricing, usd } from "../lib/pricing";
+import { BASE } from "../lib/hq-menu";
+const running = usd(BASE.monthly);
 const build = usd(pricing.build.rate);
 import Testimonial from "../components/Testimonial.astro";
 import { fetchTestimonial } from "../lib/testimonials";
@@ -15,7 +17,7 @@ import teamImg from "../assets/showcase/hq/today.webp";
 import aiImg from "../assets/showcase/hq/knowledge.webp";
 // The still is frame one of its recording, so the video takes over without a jump. scripts/showcase/aios_demo.py
 // records the fictional Halden demo; bump -vN on a re-record, since the files are cached as immutable.
-import aiosDemo from "../assets/showcase/aios-v3.webp";
+import aiosDemo from "../assets/showcase/aios-v4.webp";
 import customerImg from "../assets/showcase/hq/customer.webp";
 import phoneImg from "../assets/showcase/hq/today-phone.webp";
 
@@ -24,7 +26,7 @@ const bud = await fetchTestimonial("8b67a481-a547-4d8f-a6e1-c4554bb6f0fe");
 const quote = bud && { ...bud, text: "When my team finds something that needs to change, Mark fixes it fast, often the same day. At this point he knows how our business runs as well as anyone in the building." };
 
 const showcase = [
-  { img: aiosDemo, video: "/showcase/aios-v3.mp4", addr: "demo.motive11.com/halden-roofing", alt: "Clicking through a demo for a made-up roofing company: today's numbers, the jobs board, one job, what a homeowner sees when she logs in, the assistant scheduling a job, and the business written down", caption: "A demo for a fictional company, Halden Roofing", href: "https://demo.motive11.com/halden-roofing" },
+  { img: aiosDemo, video: "/showcase/aios-v4.mp4", addr: "demo.motive11.com/halden-roofing", alt: "Clicking through a demo for a made-up roofing company: today's numbers, the jobs board, one job, what a homeowner sees when she logs in, the assistant scheduling a job, and the business written down", caption: "An HQ for a made-up company, Halden Roofing", href: "https://demo.motive11.com/halden-roofing" },
 ];
 const lockIcon = "M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z";
 
@@ -48,12 +50,17 @@ const notChat = [
 ];
 
 const wins = [
-  ["Makes money", "Quotes go out the same day.", "Every day a quote sits is a day they call someone else. Sheffler's team writes a routine proposal in half the time."],
+  ["Makes money", "Quotes go out the same day.", "Every day a quote sits is a day they call someone else. The HQ drafts it from what it already knows, and a person sends it."],
   ["Makes money", "No lead slips through.", "Every call, form, and text lands in one list, with a next step and a name on it."],
   ["Makes money", "Customers pay faster.", "Quotes they approve and invoices they pay by card from one link, without anyone chasing them."],
   ["Saves money", "Hours back every week.", "The copying between tools, the same question answered five times, the report someone builds by hand. The AI drafts it, and a person approves it."],
-  ["Saves money", "Stop paying for what you don't use.", "Drop the software you only half use. Hosting and the AI run about $200 to $300/month, paid straight to them."],
+  ["Saves money", "Stop paying for what you don't use.", `Drop the software you only half use. Hosting and the AI start around ${running}/month, paid straight to them.`],
   ["Saves money", "What your best people know stays.", "How they price, decide, and handle the hard customer is written down, so it doesn't leave when they do."],
+];
+
+const outcomeCols: [string, string[][]][] = [
+  ["More money in", wins.filter((w) => w[0] === "Makes money")],
+  ["Less time and money spent", wins.filter((w) => w[0] === "Saves money")],
 ];
 
 const steps = [
@@ -62,7 +69,7 @@ const steps = [
   ["Then you pick what's next.", ""],
 ];
 const next = [
-  ["We keep building", "Build days, one at a time or one a month."],
+  ["I keep building it", "Build days, one at a time or one a month."],
   ["I keep an eye on it", "I watch it and fix what breaks."],
   ["You run it", "It's yours. Change it however you like."],
 ];
@@ -75,13 +82,12 @@ const next = [
   <div class="hero">
     <div class="wrap">
       <span class="pill"><span class="dot"></span>For businesses doing $3M+ a year</span>
-      <h1>Everything your business runs on, in one place.</h1>
-      <p class="sub">AI is only as good as what it knows about your business. I build the place where it all lives: a portal your team works in and your customers log in to, with AI working from everything in it. I'm <span class="name">Mark Szymanski</span>. I learn how you run, build it around that, and set it up in your company's accounts, so <b>you own all of it.</b></p>
+      <h1>I build your business its own AI-enabled HQ.</h1>
+      <p class="sub">Version one in weeks. Then I keep building it with you, one result at a time.</p>
       <div class="actions">
-        <a class="btn" href="/book-a-call">Book a Call <svg class="arrow"><use href="#arrow" /></svg></a>
-        <a class="text-link" href="/demo">Get an instant demo for your company <svg class="arrow"><use href="#arrow" /></svg></a>
+        <a class="btn" href="/build-your-hq">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
       </div>
-      <p class="gate">Not there yet? <a href="/newsletter">Get my free weekly email for business owners</a> instead.</p>
+      <p class="gate">Not ready to go all in? <a href="/blueprint-day">Start with a Blueprint Day</a>.</p>
 
       <div class="stage" data-showcase>
         <div class="browser">
@@ -100,7 +106,7 @@ const next = [
           </div>
         </div>
         <div class="showcase-foot">
-          <p class="caption"><span data-cap>{showcase[0].caption}</span>. <a href={showcase[0].href} data-caption-link target="_blank" rel="noopener">Click around it yourself</a>, or <a href="/demo">get an instant demo for your company</a>.</p>
+          <p class="caption"><span data-cap>{showcase[0].caption}</span>.</p>
           <div class="dots" role="group" aria-label="Projects" hidden={showcase.length < 2}>
             {showcase.map((s, i) => (
               <button type="button" class:list={["dot", { "is-on": i === 0 }]} aria-label={s.addr} aria-current={i === 0 ? "true" : undefined} data-dot={i}></button>
@@ -113,9 +119,25 @@ const next = [
 
   <div class="wrap logos-wrap"><ClientLogos /></div>
 
+  <section class="block tint wins-sec">
+    <div class="wrap">
+      <span class="label">Outcomes an HQ leads to</span>
+      <h2>Every piece of it is there to make you money or save it.</h2>
+      <p class="ai-lead">On the first call I ask what a job is worth to you and where your team's hours go, so what I build is tied to numbers you already watch.</p>
+      <div class="outcomes">
+        {outcomeCols.map(([h, list]) => (
+          <div class="oc reveal">
+            <h3 class="oc-h">{h}</h3>
+            <ul>{list.map(([, t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="block doors-sec">
     <div class="wrap">
-      <span class="label">What it is</span>
+      <span class="label">What an HQ is</span>
       <h2>Your team logs in to do the work. Your customers log in to see theirs.</h2>
       <div class="doors">
         <article class="door reveal">
@@ -142,23 +164,11 @@ const next = [
           <h3>Everything your business knows, and AI that works from it.</h3>
           <p>How you price, how you decide, and what your best people know, written down once in a place you own. Ask the assistant anything, or tell it what to do. It waits for your OK.</p>
           <div class="demo-links">
-            <a class="text-link" href="https://demo.motive11.com/halden-roofing" target="_blank" rel="noopener">Click around a full demo <svg class="arrow"><use href="#arrow" /></svg></a>
-            <a class="text-link" href="/demo">Or get an instant demo for your company <svg class="arrow"><use href="#arrow" /></svg></a>
+            <a class="text-link" href="/build-your-hq">Build yours and click around it <svg class="arrow"><use href="#arrow" /></svg></a>
           </div>
         </div>
         <div class="shot" style="--o:0 0"><Image src={aiImg} alt="The Knowledge screen in a demo for a made-up roofing company: the business written down, page by page." widths={[900, 1400, 2000]} sizes="(min-width: 1024px) 640px, 100vw" loading="lazy" /></div>
       </article>
-    </div>
-  </section>
-
-  <section class="block tint wins-sec">
-    <div class="wrap">
-      <span class="label">What it's worth</span>
-      <h2>Every piece of it is there to make you money or save it.</h2>
-      <p class="ai-lead">On the first call I ask what a job is worth to you and where your team's hours go, so what I build is tied to numbers you already watch.</p>
-      <div class="ai-grid wins">
-        {wins.map(([k, t, d]) => <div class="ai-card reveal"><span class:list={["win-tag", { save: k === "Saves money" }]}>{k}</span><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
     </div>
   </section>
 
@@ -187,7 +197,7 @@ const next = [
       <div class="ai-grid">
         {notChat.map(([t, d]) => <div class="ai-card reveal"><h3>{t}</h3><p>{d}</p></div>)}
       </div>
-      <p class="ai-close">Keep using ChatGPT and Claude. Just don't make a chat the only place your business lives.</p>
+      <p class="ai-close">Keep using ChatGPT and Claude if you want. Just don't make a chat the single source of truth for your business.</p>
     </div>
   </section>
 
@@ -209,7 +219,7 @@ const next = [
           </li>
         ))}
       </ol>
-      <a class="text-link" href="/process">Every step of the Build <svg class="arrow"><use href="#arrow" /></svg></a>
+      <a class="text-link" href="/hq-build">Every step of the HQ Build <svg class="arrow"><use href="#arrow" /></svg></a>
     </div>
   </section>
 
@@ -226,16 +236,16 @@ const next = [
 
   <section class="block simple-sec" id="build">
     <div class="wrap">
-      <span class="label">The Build</span>
+      <span class="label">The HQ Build</span>
       <h2>A written plan, a price, and a date.</h2>
       <div class="build-card">
         <div>
           <p class="build-price"><span class="build-from">Starting at</span>{build}</p>
-          <p class="build-note">After our call I write down what I'll build, what it costs, and the date your team will be working in it. Miss the date, and you get 10% back for every week it's late.</p>
+          <p class="build-note">After our call I write down what I'll build, what it costs, and the date your team will be working in it. Anything that breaks in the first 30 days after go-live, I fix at no charge.</p>
           <p class="build-why">Development firms commonly quote custom software like this at $75,000 and up, and take months to deliver it. I build with AI, so it takes weeks, not months. Knowing what to build is still the real work, and that's what you're paying for.</p>
-          <p class="build-note">Nothing to license from me. It runs in your own accounts, so you pay only for hosting and the AI, about $200 to $300/month, straight to them.</p>
+          <p class="build-note">Nothing to license from me. It runs in your own accounts, so you pay only for hosting and the AI, from about {running}/month, straight to them.</p>
         </div>
-        <a class="btn" href="/book-a-call">Book a Call <svg class="arrow"><use href="#arrow" /></svg></a>
+        <a class="btn" href="/build-your-hq">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
       </div>
     </div>
   </section>
@@ -246,7 +256,7 @@ const next = [
       <h2>Two businesses running on software they own.</h2>
       <div class="proofs">
         <a class="proof reveal" href="/case-studies/marks-multiple-landscaping">
-          <div class="p-img"><Image src={mmlImg} alt="The jobs board in the Mark's Multiple Landscaping portal, shown with made-up data." widths={[600, 900, 1200]} sizes="(min-width: 900px) 560px, 100vw" loading="lazy" /></div>
+          <div class="p-img"><Image src={mmlImg} alt="The jobs board in Mark's Multiple Landscaping's HQ, shown with made-up data." widths={[600, 900, 1200]} sizes="(min-width: 900px) 560px, 100vw" loading="lazy" /></div>
           <div class="p-body">
             <span class="p-who">Mark's Multiple Landscaping, a Pittsburgh landscaping company</span>
             <p class="p-n">10 days</p>
@@ -255,7 +265,7 @@ const next = [
           </div>
         </a>
         <a class="proof reveal" href="/case-studies/sheffler-and-company">
-          <div class="p-img"><Image src={shefflerImg} alt="The lead queue in the Sheffler &amp; Company portal, shown with demo data." widths={[600, 900, 1200]} sizes="(min-width: 900px) 560px, 100vw" loading="lazy" /></div>
+          <div class="p-img"><Image src={shefflerImg} alt="The lead queue in Sheffler &amp; Company's HQ, shown with demo data." widths={[600, 900, 1200]} sizes="(min-width: 900px) 560px, 100vw" loading="lazy" /></div>
           <div class="p-body">
             <span class="p-who">Sheffler &amp; Company, a 50-year-old engineering firm</span>
             <p class="p-n">150+</p>
@@ -264,7 +274,7 @@ const next = [
           </div>
         </a>
       </div>
-      <div class="familiar-cta"><a class="btn" href="/book-a-call">Book a Call <svg class="arrow"><use href="#arrow" /></svg></a></div>
+      <div class="familiar-cta"><a class="btn" href="/build-your-hq">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a></div>
     </div>
   </section>
 
@@ -276,7 +286,7 @@ const next = [
       </figure>
       <div>
         <span class="label">Who does the work</span>
-        <h2>You're hiring the judgment, not just the software.</h2>
+        <h2>The person who learns your business is the one who builds it.</h2>
         <p class="how-lead">Anyone can ask AI to build an app now. What makes one work is knowing what to build: how your business prices, decides, and hands work off, and how your team will actually use it. I learn your business, design it, build it, and set it up myself, with AI doing the heavy lifting. No account managers, and nothing lost in a handoff.</p>
         <p class="how-lead">And I built one for myself first. My own two businesses run on the same kind of system, with 36 automations doing work every day and no staff.</p>
         <a class="text-link own-link" href="/case-studies/my-own-aios">How I run mine <svg class="arrow"><use href="#arrow" /></svg></a>
@@ -349,7 +359,7 @@ const next = [
       screens[i].classList.add("is-on"); dots[i].classList.add("is-on"); dots[i].setAttribute("aria-current", "true");
       addr.textContent = screens[i].dataset.addrText;
       cap.textContent = screens[i].dataset.caption;
-      link.setAttribute("href", screens[i].dataset.href);
+      if (link) link.setAttribute("href", screens[i].dataset.href);
       if (swipe.matches && !fromScroll) track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
       // Rewind after the crossfade, so the slide fades out still moving and comes back on its first frame.
       if (was && left !== i) setTimeout(function () { if (i !== left) { was.pause(); was.currentTime = 0; } }, 750);
@@ -404,28 +414,28 @@ const next = [
 </script>
 
 <style>
-  .hero { text-align: center; padding-top: clamp(64px, 9vw, 120px); overflow-x: clip; }
+  .hero { text-align: center; padding-top: clamp(48px, 5.5vw, 80px); overflow-x: clip; }
   .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color 0.15s ease, color 0.15s ease; }
   a.pill:hover { color: var(--fg); border-color: rgba(255, 106, 26, 0.5); }
   .pill .dot { width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 106, 26, 0.16); display: grid; place-items: center; flex: none; }
   .pill .dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
   .pill .arrow { width: 14px; height: 14px; }
-  h1 { max-width: 13.5em; margin: 30px auto 0; }
-  .sub { margin: 26px auto 0; max-width: 35em; font-size: 20px; line-height: 1.55; color: var(--muted); letter-spacing: -0.01em; text-wrap: pretty; }
+  h1 { max-width: 13.5em; margin: 24px auto 0; }
+  .sub { margin: 20px auto 0; max-width: 35em; font-size: 20px; line-height: 1.55; color: var(--muted); letter-spacing: -0.01em; text-wrap: pretty; }
   .sub b { color: var(--fg); font-weight: 500; }
   .name { color: var(--fg); font-weight: 500; white-space: nowrap; }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 30px; margin-top: 38px; }
-  .gate { margin-top: 26px; color: var(--faint); font-size: 15px; text-wrap: balance; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 30px; margin-top: 30px; }
+  .gate { margin-top: 20px; color: var(--faint); font-size: 15px; text-wrap: balance; }
   .gate a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .gate a:hover { color: var(--fg); text-decoration-color: currentColor; }
 
-  .stage { position: relative; margin-top: clamp(56px, 7vw, 88px); }
+  .stage { position: relative; margin-top: clamp(40px, 4.5vw, 64px); }
   .stage::before {
     content: ""; position: absolute; left: 50%; bottom: 40px; width: 120%; height: 95%; transform: translateX(-50%);
     background: radial-gradient(ellipse 52% 60% at 50% 100%, var(--glow), rgba(255, 106, 26, 0.18) 45%, transparent 74%);
     filter: blur(20px); pointer-events: none;
   }
-  .browser { position: relative; max-width: 1100px; margin: 0 auto; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); padding: 0 8px 8px; box-shadow: 0 40px 90px -30px var(--shadow); }
+  .browser { position: relative; max-width: 1200px; margin: 0 auto; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); padding: 0 8px 8px; box-shadow: 0 40px 90px -30px var(--shadow); }
   .bar { display: flex; align-items: center; gap: 14px; height: 40px; padding-inline: 8px; }
   .lights { display: flex; gap: 7px; }
   .lights i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14); }
@@ -452,7 +462,7 @@ const next = [
   .caption a { color: var(--fg); text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(255, 106, 26, 0.6); }
   .caption a:hover { color: var(--accent-text); }
 
-  .logos-wrap { padding-top: clamp(64px, 8vw, 96px); }
+  .logos-wrap { padding-block: clamp(64px, 8vw, 96px) clamp(48px, 6vw, 72px); }
 
   .proof-sec h2 { max-width: 16em; }
   .proofs { display: grid; gap: 16px; margin-top: 44px; }
@@ -519,9 +529,13 @@ const next = [
   .phone :global(img) { display: block; width: 100%; height: auto; border-radius: 19px; }
 
   .ai-sec h2, .wins-sec h2 { max-width: 16em; }
-  .wins .ai-card { background: var(--bg); }
-  .win-tag { display: inline-block; margin-bottom: 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-text); }
-  .win-tag.save { color: var(--faint); }
+  .outcomes { display: grid; gap: 20px; margin-top: 44px; }
+  .oc { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 30px 30px 10px; }
+  .oc-h { color: var(--accent-text); font-size: 15px; font-weight: 600; }
+  .oc ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  .oc li { padding: 22px 0; border-top: 1px solid var(--line); }
+  .oc li b { display: block; font-weight: 700; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.15; letter-spacing: -0.02em; }
+  .oc li span { display: block; margin-top: 10px; color: var(--muted); font-size: 17px; line-height: 1.55; }
   .ai-lead { margin-top: 20px; max-width: 36em; color: var(--muted); font-size: 19px; line-height: 1.55; }
   .ai-grid { display: grid; gap: 1px; margin-top: 44px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
   .ai-card { background: var(--bg); padding: 28px 28px 30px; }
@@ -560,7 +574,7 @@ const next = [
     .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
-    .ai-grid.wins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .brain { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: end; }
     .brain .door-text { padding: 40px; align-self: center; }

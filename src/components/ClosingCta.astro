@@ -4,15 +4,13 @@ interface Props {
   body?: string;
   href?: string;
   label?: string;
-  demo?: boolean;
 }
 
 const {
-  heading = "See it built around your business.",
-  body = "Twenty minutes on a call about how your business runs. If it's a fit, you get a written plan with the price and the date your team will be working in it.",
-  href = "/book-a-call",
-  label = "Book a Call",
-  demo = true,
+  heading = "See what yours would look like.",
+  body = "Pick what your business needs and see the price, the timeline, and the HQ itself with your logo on it. Then book a call when it looks right.",
+  href = "/build-your-hq",
+  label = "Build Your HQ",
 } = Astro.props;
 ---
 
@@ -22,7 +20,6 @@ const {
     <p>{body}</p>
     <div class="actions">
       <a class="btn" href={href}>{label} <svg class="arrow"><use href="#arrow" /></svg></a>
-      {demo && <a class="text-link" href="/demo">Or get an instant demo for your company <svg class="arrow"><use href="#arrow" /></svg></a>}
     </div>
   </div>
 </section>

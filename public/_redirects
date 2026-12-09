@@ -6,8 +6,9 @@
 /work-with-me/*                  /fractional                     301
 /partnership                     /fractional                     301
 /partnership/*                   /fractional/:splat              301
-/pricing            /process                          301
-/services           /process                          301
+/pricing            /hq-build                         301
+/services           /hq-build                         301
+/process            /hq-build                         301
 /about-us           /about                            301
 /contact            /book/intro                       301
 /start              https://markszymanski.co/         301
@@ -27,3 +28,6 @@
 /book/manage/:token/ /book/   200
 /book/:slug          /book/   200
 /book/:slug/         /book/   200
+
+# The Planning Day became Blueprint Day, December 8, 2026.
+/planning-day                    /blueprint-day                  301

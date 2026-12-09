@@ -4,7 +4,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../lib/site";
 import { getImage } from "astro:assets";
-import still from "../assets/showcase/aios-v3.webp";
+import still from "../assets/showcase/aios-v4.webp";
 const poster = await getImage({ src: still, width: 1600, format: "webp" });
 
 const gets = [
@@ -23,7 +23,7 @@ const gets = [
   <section class="intro">
     <div class="wrap intro-top">
       <span class="label">See it with your business in it</span>
-      <h1>See your business in its own portal.</h1>
+      <h1>See your business in its own HQ.</h1>
       <p class="lead">Give me your name, your email, and your website. I'll build a demo with your business in it and send you the link, so you can click around and get a feel for it.</p>
 
       <div class="intro-form" data-demo-box data-sitekey={site.turnstileSiteKey}>
@@ -48,8 +48,8 @@ const gets = [
         <div class="browser">
           <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="addr">demo.motive11.com/your-company</div><div class="spacer"></div></div>
           <video autoplay muted loop playsinline preload="metadata" poster={poster.src} width="1920" height="1200" data-watch aria-label="Clicking through a demo: today's numbers, the jobs board, one job, what a customer sees when they log in, the assistant scheduling a job, and the business written down">
-            <source src="/showcase/aios-v3-m.mp4" type="video/mp4" media="(max-width: 760px)" />
-            <source src="/showcase/aios-v3.mp4" type="video/mp4" />
+            <source src="/showcase/aios-v4-m.mp4" type="video/mp4" media="(max-width: 760px)" />
+            <source src="/showcase/aios-v4.mp4" type="video/mp4" />
           </video>
         </div>
         <figcaption>Yours looks like this, with your logo, your services, and your kind of jobs. This one is for a fictional company, Halden Roofing. <a href="https://demo.motive11.com/halden-roofing" target="_blank" rel="noopener">Click around it yourself</a>.</figcaption>
@@ -71,10 +71,10 @@ const gets = [
       <div class="isnt">
         <h2>What it isn't</h2>
         <p>It's a demo, built only from what's public on your website. Every customer, job, and number in it is made up.</p>
-        <p>The real thing starts with your data and your people: your systems connected, your team interviewed, and everything about how you work written down. That's what the Build is for.</p>
+        <p>The real thing starts with your data and your people: your systems connected, your team interviewed, and everything about how you work written down. That's what the HQ Build is for.</p>
         <div class="actions">
           <a class="btn" href="/book-a-call">Rather just talk? Book a Call <svg class="arrow"><use href="#arrow" /></svg></a>
-          <a class="text-link" href="/process">How the Build works <svg class="arrow"><use href="#arrow" /></svg></a>
+          <a class="text-link" href="/hq-build">How the HQ Build works <svg class="arrow"><use href="#arrow" /></svg></a>
         </div>
       </div>
     </div>

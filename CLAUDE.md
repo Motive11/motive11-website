@@ -27,8 +27,12 @@ Details in `README.md`.
   the page and look at it first. How it works: `README.md`, "Share images".
 - **Nothing scrolls sideways on a phone.** After any visible change, run AIOS
   `pipelines/web-build/check_widths.py --full` on every page it shows up on (the AIOS/HQ section is on
-  `/` and `/process`) and get zero issues. A CSS grid holding a wide row (tabs, a table) needs
+  `/` and `/hq-build`) and get zero issues. A CSS grid holding a wide row (tabs, a table) needs
   `grid-template-columns: minmax(0, 1fr)`, or the row stretches the page instead of scrolling in its box.
+
+- **Check renders at Mark's laptop size, about 1500 by 830 (CSS pixels), plus 1280 and a phone.** He
+  judges the homepage there, so the hero's HQ preview has to show above the fold at that height
+  (December 8, 2026).
 
 ## Content-Security-Policy: new outside domains go in `public/_headers`
 

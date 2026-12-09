@@ -16,8 +16,7 @@ export const site = {
   // Public site key of the "motive11.com" Turnstile widget (Cloudflare account, invisible mode).
   turnstileSiteKey: "0x4AAAAAACXtS2UMq_9S9YOw",
   nav: [
-    { label: "How it works", href: "/process" },
-    { label: "See a demo", href: "/demo" },
+    { label: "How it works", href: "/hq-build" },
     { label: "Case studies", href: "/case-studies" },
     { label: "About", href: "/about" },
   ],

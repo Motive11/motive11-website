@@ -28,7 +28,7 @@ const icon = {
 };
 
 const points = [
-  [icon.book, "Written from your own data and short interviews with your team. Your portal shows it on its Knowledge screen."],
+  [icon.book, "Written from your own data and short interviews with your team. Your HQ shows it on its Knowledge screen."],
   [icon.data, "Your data too: the systems you already use feed one database in your company's account, so your numbers are yours, not rented."],
   [icon.spark, "Every AI your team uses works from it, so it already knows your business."],
   [icon.lock, "In your company's accounts. When someone leaves, nothing goes with them."],
@@ -63,10 +63,10 @@ const screens = [
   <article class="part hq" data-hq>
     <div class="copy">
       <p class="tag"><span class="n">2</span>The app</p>
-      <h3>Your portal</h3>
+      <h3>Your HQ</h3>
       <p class="lead-p">Where your team runs the business and your customers log in. It's built on what's written down and shaped around your work: your stages, your fields, your words. It reads from the software you already use, like your calendar and your books, instead of replacing it.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Screens in your portal">
+    <div class="tabs" role="tablist" aria-label="Screens in your HQ">
       {screens.map((s, i) => (
         <button type="button" role="tab" class="tab" aria-selected={i === 0 ? "true" : "false"} data-tab={i}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.path} /></svg>{s.name}
@@ -76,13 +76,13 @@ const screens = [
     <figure class="frame stack">
       {screens.map((s, i) => (
         <div class:list={["slide", { on: i === 0 }]} data-slide={i} role="tabpanel">
-          <Image src={s.img} alt={`The ${s.name} screen in a demo portal for a made-up roofing company.`} widths={[700, 1100, 1600, 2000]} sizes="(min-width: 1240px) 1120px, 100vw" loading={i === 0 ? "eager" : "lazy"} />
+          <Image src={s.img} alt={`The ${s.name} screen in a demo HQ for a made-up roofing company.`} widths={[700, 1100, 1600, 2000]} sizes="(min-width: 1240px) 1120px, 100vw" loading={i === 0 ? "eager" : "lazy"} />
         </div>
       ))}
       <figcaption data-cap>{screens[0].text}</figcaption>
     </figure>
     <p class="also">Also in it: tasks, a calendar of what's due, customers and contacts, reports, analytics, answers from your own records, your team, and every system you pay for.</p>
-    <a class="text-link try" href="https://demo.motive11.com/halden-roofing" target="_blank" rel="noopener">Click around this one yourself <svg class="arrow"><use href="#arrow" /></svg></a>
+    <a class="text-link try" href="/build-your-hq">Build yours and click around it <svg class="arrow"><use href="#arrow" /></svg></a>
   </article>
   <p class="fine">Both live in your company's accounts, with nightly backups and as many logins as you want. Shown here: a demo for a made-up roofing company.</p>
 </div>
