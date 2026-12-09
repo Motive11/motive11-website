@@ -12,7 +12,7 @@ metric:
   value: "10 days"
   label: "from his first text to taking card payments in his own system"
 cover: "../../assets/case-studies/marks-multiple-landscaping/portal-jobs-board-v2.webp"
-coverAlt: "The jobs board in the Mark's Multiple Landscaping portal, shown with made-up data."
+coverAlt: "The jobs board in the Mark's Multiple Landscaping HQ, shown with made-up data."
 coverBg: "clay"
 services:
   - "Jobs by division and stage"
@@ -59,7 +59,7 @@ He'd already started writing up what he wanted in ChatGPT. He knew exactly what 
 
 ## What I built
 
-He texted me on Monday, November 23, 2026. We spent two days at his shop, with him in the room the whole time, and I built through the nights in between. By 11 AM on the first day his portal was live at his own address, and by lunch it showed his own job categories on his real customers.
+He texted me on Monday, November 23, 2026. We spent two days at his shop, with him in the room the whole time, and I built through the nights in between. By 11 AM on the first day his HQ was live at his own address, and by lunch it showed his own job categories on his real customers.
 
 ![Mark Szymanski leaning over to point at Mark Bergamasco's laptop in his office, on the first day of the build.](../../assets/case-studies/marks-multiple-landscaping/onsite-pointing-at-his-screen.webp)
 
@@ -77,7 +77,7 @@ He texted me on Monday, November 23, 2026. We spent two days at his shop, with h
 
 ![Invoices waiting to be finished: a monthly contract, month-end mowing for each customer, and single jobs.](../../assets/case-studies/marks-multiple-landscaping/portal-invoices-v2.webp)
 
-**Texting from the business number,** both ways, and website requests that land in the portal as work to do instead of a list nobody worked.
+**Texting from the business number,** both ways, and website requests that land in the HQ as work to do instead of a list nobody worked.
 
 **Crews on their phones.** Crew leaders sign in with their cell number and see their day.
 
@@ -87,7 +87,7 @@ He texted me on Monday, November 23, 2026. We spent two days at his shop, with h
 
 **And it's his to change.** I set up a safe copy to try things on and Claude on his own Mac. He shipped his first change himself on the second day.
 
-His old website ran through Jobber, so I set him up with a simple one he owns that sends requests straight into the portal.
+His old website ran through Jobber, so I set him up with a simple one he owns that sends requests straight into the HQ.
 
 *Every HQ screenshot here comes from a demo copy running on made-up data. None of the customers, people, or prices are his.*
 
