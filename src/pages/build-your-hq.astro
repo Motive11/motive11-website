@@ -95,6 +95,13 @@ const SHOWN = 4;
 
         <p class="guar"><b>Included</b> {GUARANTEE}</p>
         <p class="note">Prices are a draft. Running costs are estimates, paid straight to each service in your name.</p>
+        <div class="endbar" data-endbar>
+          <span class="eb-l">Your HQ</span>
+          <p class="eb-total" data-e-build>{usd(BASE.price)}</p>
+          <p class="eb-sub" data-e-sub></p>
+          <p class="eb-sub" data-e-when></p>
+          <button type="button" class="btn" data-ready-end>Ready to build? Book a call</button>
+        </div>
       </div>
 
       <div class="bookcol" data-booksec hidden>
@@ -252,9 +259,25 @@ const SHOWN = 4;
   .booking [data-booking]:not([data-bk-ready]) { display: block; min-height: 34rem; }
   .booking .bk .bk-d.is-sel, .booking .bk .bk-next, .booking .bk .bk-btn { color: #1E1E1F; }
 
+  .v2 .endbar { display: none; }
   @media (max-width: 1000px) {
     .v2, .v2.is-book { --bar: 72px; grid-template-columns: 1fr; }
-    .v2 .stage { position: relative; top: 0; height: 78vh; padding: 16px 12px 12px; }
+    .v2 .stage { position: relative; top: 0; height: 46svh; min-height: 300px; padding: 10px 12px; background-color: var(--bg); }
+    /* Pinned only while they pick: during the name form and booking the keyboard needs the room. */
+    .v2:has([data-cfgcol]:not([hidden])):not(.is-book) .stage { position: sticky; top: var(--top); z-index: 6; border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px -20px var(--shadow); }
+    .v2:has([data-cfgcol]:not([hidden])):not(.is-book) .cap { display: none; }
+    .v2 .opt, .v2 .base, .v2 .grp h2 { scroll-margin-top: calc(var(--top) + max(46svh, 300px) + 12px); scroll-margin-bottom: calc(var(--bar) + 12px); }
+    .v2 .frame .win { border-radius: 14px; }
+    .v2 .endbar { display: grid; justify-items: center; gap: 4px; margin-top: 34px; padding: 28px 18px 24px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
+    .v2 .eb-l { font-size: 14px; color: var(--muted); }
+    .v2 .eb-total { margin: 0; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; }
+    .v2 .eb-sub { margin: 0; font-size: 14px; color: var(--muted); }
+    .v2 .endbar .btn { margin-top: 14px; width: 100%; justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 500; font-size: 17px; }
+    .v2 .bar { transition: transform .25s ease; }
+    .v2.at-end:not(.is-book) .bar { transform: translateY(100%); }
+    .v2 .stage { transition: transform .25s ease; }
+    /* The pinned preview would otherwise sit on top of the end section's price. */
+    .v2.at-end:not(.is-book) .stage { transform: translateY(calc(-100% - var(--top))); }
     .v2 .switch { display: none; }
     .v2 .col { border-left: 0; padding: 28px 18px 40px; }
     .v2 h1 { font-size: 34px; }
@@ -311,7 +334,8 @@ const SHOWN = 4;
   const usd = (n: number) => "$" + n.toLocaleString("en-US");
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   const count = new Map<string, number>(opts.map((o) => [o.dataset.opt!, o.classList.contains("on") ? 1 : 0]));
-  let mode: "desk" | "phone" = matchMedia("(max-width: 1000px)").matches ? "phone" : "desk";
+  const small = matchMedia("(max-width: 1000px)");
+  let mode: "desk" | "phone" = small.matches ? "phone" : "desk";
   let business = "";
   let first = "";
   let brand: { logo: string; tone: string; accent: string } = { logo: "", tone: "clear", accent: "" };
@@ -333,6 +357,20 @@ const SHOWN = 4;
     const bezel = mode === "phone" ? 20 : 0;
     const aw = frame.clientWidth - bezel, ah = frame.clientHeight - bezel;
     let w = r.w, h = r.h, scale: number;
+    if (small.matches) {
+      // A phone sees the HQ at its own phone width, as tall as the pinned stage allows, so it stays
+      // readable at nearly full size instead of a whole phone shrunk into half the screen.
+      frame.classList.remove("phone");
+      scale = Math.min(1.15, (frame.clientWidth) / RENDER.phone.w);
+      w = RENDER.phone.w;
+      h = Math.round(frame.clientHeight / scale);
+      iframe.style.width = `${w}px`;
+      iframe.style.height = `${h}px`;
+      iframe.style.transform = `scale(${scale})`;
+      win.style.width = `${Math.round(w * scale)}px`;
+      win.style.height = `${frame.clientHeight}px`;
+      return;
+    }
     if (mode === "desk") {
       // Fill the whole stage at its own shape: pick the zoom from the width, then render as tall as
       // the stage allows, so there are no empty bands. The clamp keeps the app in its desktop layout.
@@ -416,6 +454,9 @@ const SHOWN = 4;
     root.querySelector("[data-t-run]")!.textContent = `~${usd(run)}/month to run`;
     root.querySelector("[data-t-me]")!.textContent = `${usd(me)}/month with me`;
     root.querySelector("[data-when]")!.textContent = `Live in about ${lo} to ${hi} weeks from the start date in your plan`;
+    root.querySelector("[data-e-build]")!.textContent = usd(build);
+    root.querySelector("[data-e-sub]")!.textContent = `~${usd(run)}/month to run · ${usd(me)}/month with me`;
+    root.querySelector("[data-e-when]")!.textContent = `Live in about ${lo} to ${hi} weeks`;
     const parts = [industry || "The base", added ? `${added} add-on${added > 1 ? "s" : ""}` : "", afterName, `live in about ${lo} to ${hi} weeks`].filter(Boolean);
     root.querySelector("[data-sum]")!.textContent = parts.join(" · ");
     root.querySelector("[data-brk]")!.innerHTML = lines.map(([k, v]) => `<div><span>${esc(k)}</span><span>${usd(v)}</span></div>`).join("");
@@ -676,6 +717,10 @@ const SHOWN = 4;
     bookSec.scrollIntoView({ behavior: "smooth", block: "start" });
     readyBtn.disabled = false;
   });
+  root.querySelector("[data-ready-end]")!.addEventListener("click", () => readyBtn.click());
+  // On a phone the bar hands off to the same offer at the end of the page, so the two never show at once.
+  new IntersectionObserver((es) => { const e = es[es.length - 1]; root.classList.toggle("at-end", e.isIntersecting || e.boundingClientRect.top < 0); }, { threshold: 0.2 })
+    .observe(root.querySelector("[data-endbar]")!);
   root.querySelector("[data-back]")!.addEventListener("click", () => {
     bookSec.hidden = true;
     cfgCol.hidden = false;
