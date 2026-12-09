@@ -26,7 +26,7 @@ const bud = await fetchTestimonial("8b67a481-a547-4d8f-a6e1-c4554bb6f0fe");
 const quote = bud && { ...bud, text: "When my team finds something that needs to change, Mark fixes it fast, often the same day. At this point he knows how our business runs as well as anyone in the building." };
 
 const showcase = [
-  { img: aiosDemo, video: "/showcase/aios-v4.mp4", addr: "demo.motive11.com/halden-roofing", alt: "Clicking through a demo for a made-up roofing company: today's numbers, the jobs board, one job, what a homeowner sees when she logs in, the assistant scheduling a job, and the business written down", caption: "An HQ for a made-up company, Halden Roofing", href: "https://demo.motive11.com/halden-roofing" },
+  { img: aiosDemo, video: "/showcase/aios-v4.mp4", addr: "Halden Roofing HQ", alt: "Clicking through a demo for a made-up roofing company: today's numbers, the jobs board, one job, what a homeowner sees when she logs in, the assistant scheduling a job, and the business written down", caption: "An HQ for a fictional company, Halden Roofing" },
 ];
 const lockIcon = "M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z";
 
@@ -98,7 +98,7 @@ const next = [
           </div>
           <div class="screens" data-track>
             {showcase.map((s, i) => (
-              <div class:list={["screen", { "is-on": i === 0 }]} data-screen data-addr-text={s.addr} data-caption={s.caption} data-href={s.href}>
+              <div class:list={["screen", { "is-on": i === 0 }]} data-screen data-addr-text={s.addr} data-caption={s.caption}>
                 <Image src={s.img} alt={s.alt} widths={[800, 1400, 2200]} sizes="(min-width: 1140px) 1100px, 100vw" loading="eager" />
                 {s.video && <video muted loop playsinline preload="none" aria-hidden="true" data-video={s.video}></video>}
               </div>
@@ -107,6 +107,7 @@ const next = [
         </div>
         <div class="showcase-foot">
           <p class="caption"><span data-cap>{showcase[0].caption}</span>.</p>
+          <a class="text-link" href="/build-your-hq" data-track="Home build clicked (showcase)">Build your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
           <div class="dots" role="group" aria-label="Projects" hidden={showcase.length < 2}>
             {showcase.map((s, i) => (
               <button type="button" class:list={["dot", { "is-on": i === 0 }]} aria-label={s.addr} aria-current={i === 0 ? "true" : undefined} data-dot={i}></button>
@@ -315,7 +316,6 @@ const next = [
     var dots = root.querySelectorAll("[data-dot]");
     var addr = root.querySelector("[data-addr]");
     var cap = root.querySelector("[data-cap]");
-    var link = root.querySelector("[data-caption-link]");
     var track = root.querySelector("[data-track]");
     // Below 1024px the screens are a native scroll-snap row so a finger can swipe them; above it they crossfade.
     var swipe = matchMedia("(max-width: 1023px)");
@@ -359,7 +359,6 @@ const next = [
       screens[i].classList.add("is-on"); dots[i].classList.add("is-on"); dots[i].setAttribute("aria-current", "true");
       addr.textContent = screens[i].dataset.addrText;
       cap.textContent = screens[i].dataset.caption;
-      if (link) link.setAttribute("href", screens[i].dataset.href);
       if (swipe.matches && !fromScroll) track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
       // Rewind after the crossfade, so the slide fades out still moving and comes back on its first frame.
       if (was && left !== i) setTimeout(function () { if (i !== left) { was.pause(); was.currentTime = 0; } }, 750);
@@ -452,7 +451,7 @@ const next = [
   .screen video { opacity: 0; transition: opacity 0.3s ease; }
   .screen video.is-live { opacity: 1; }
   .showcase-foot { position: relative; display: grid; justify-items: center; gap: 14px; margin-top: 22px; }
-  .showcase-foot .caption { margin: 0; min-height: 3em; }
+  .showcase-foot .caption { margin: 0; }
   .dots { display: flex; gap: 16px; }
   /* The padding is the tap target (24px, the accessibility minimum) and the negative margin takes it
      back out of the layout, so only the 8px dot shows and the row keeps its size. */

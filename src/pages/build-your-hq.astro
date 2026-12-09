@@ -10,7 +10,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { BASE, GROUPS, AFTER, GUARANTEE } from "../lib/hq-menu";
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
-const SHOWN = 4;
 ---
 
 <BaseLayout title="Build Your HQ - Motive11" description="Pick what your business needs and see the price as you go." noindex>
@@ -25,7 +24,10 @@ const SHOWN = 4;
       </div>
       <p class="cap">A preview to give you a feel for it, using a made-up business. Yours is built around how your business works, so it won't look exactly like this.</p>
       <div class="toast" data-toast></div>
+      <button type="button" class="peekx" data-peekx aria-label="Close the preview">&times;</button>
     </div>
+    <div class="stage-space" aria-hidden="true"></div>
+    <button type="button" class="peekbtn" data-peek><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>See your HQ</button>
 
     <div class="col">
       <div class="gate" data-gate>
@@ -58,9 +60,7 @@ const SHOWN = 4;
 
         <div class="base">
           <div class="bh"><b>The base HQ</b><span>{usd(BASE.price)}</span></div>
-          <ul class="inc">{BASE.includes.slice(0, SHOWN).map((i) => <li>{i}</li>)}</ul>
-          <ul class="inc rest" data-rest hidden>{BASE.includes.slice(SHOWN).map((i) => <li>{i}</li>)}</ul>
-          <button type="button" class="showall" data-showall aria-expanded="false"><i aria-hidden="true"></i><span data-showtext>Show all {BASE.includes.length} included</span></button>
+          <ul class="inc">{BASE.includes.map((i) => <li>{i}</li>)}</ul>
           <p class="empty">{BASE.note}</p>
         </div>
 
@@ -101,6 +101,7 @@ const SHOWN = 4;
           <p class="eb-sub" data-e-sub></p>
           <p class="eb-sub" data-e-when></p>
           <button type="button" class="btn" data-ready-end>Ready to build? Book a call</button>
+          <button type="button" class="eb-peek" data-peek>See your HQ</button>
         </div>
       </div>
 
@@ -151,6 +152,13 @@ const SHOWN = 4;
   /* Hidden while a sample loads: a fresh page paints white for a moment before its own colors. */
   .v2 .frame iframe { border: 0; display: block; transform-origin: top left; background: transparent; opacity: 0; transition: opacity .25s; }
   .v2 .frame iframe.shown { opacity: 1; }
+  .v2 .frame .win.swap iframe { opacity: 0; transition: none; }
+  .v2 .frame .win { background: var(--surface); }
+  .v2 .frame .win:has(iframe.shown) { background: #fff; }
+  .v2 .frame .win::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--fg) 18%, transparent); border-top-color: var(--orange); animation: hq-spin .8s linear infinite; pointer-events: none; }
+  .v2 .frame .win:has(iframe.shown)::after { display: none; }
+  @keyframes hq-spin { to { transform: rotate(360deg); } }
+  .v2 .peekbtn, .v2 .peekx, .v2 .stage-space { display: none; }
   .v2 .cap { margin: 0; font-size: 13px; color: var(--faint); text-align: center; max-width: 620px; flex: none; }
   .v2 .toast { position: absolute; bottom: 64px; left: 50%; transform: translate(-50%, 8px); z-index: 2; padding: 8px 14px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
   .v2 .toast.on { opacity: 1; transform: translate(-50%, 0); }
@@ -174,13 +182,6 @@ const SHOWN = 4;
   .v2 .inc { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
   .v2 .inc li { position: relative; padding-left: 24px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
   .v2 .inc li::before { content: ""; position: absolute; left: 3px; top: 4px; width: 5px; height: 10px; border: solid var(--orange); border-width: 0 2.25px 2.25px 0; transform: rotate(45deg); }
-  .v2 .rest { margin-top: 7px; }
-  .v2 .showall { display: inline-flex; align-items: center; gap: 9px; margin: 12px 0 0; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .15s, background .15s; }
-  .v2 .showall:hover { border-color: color-mix(in srgb, var(--fg) 35%, transparent); background: var(--surface); }
-  .v2 .showall i { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); flex: none; }
-  .v2 .showall i::before, .v2 .showall i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 2px; background: #fff; border-radius: 1px; transform: translate(-50%, -50%); transition: transform .2s; }
-  .v2 .showall i::after { transform: translate(-50%, -50%) rotate(90deg); }
-  .v2 .showall[aria-expanded="true"] i::after { transform: translate(-50%, -50%) rotate(0deg); }
   .v2 .steps { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 14px; }
   .v2 .steps li { display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: var(--faint); transition: color .2s; }
   .v2 .steps li.on, .v2 .steps li.done { color: var(--fg); }
@@ -262,12 +263,22 @@ const SHOWN = 4;
   .v2 .endbar { display: none; }
   @media (max-width: 1000px) {
     .v2, .v2.is-book { --bar: 72px; grid-template-columns: 1fr; }
-    .v2 .stage { position: relative; top: 0; height: 46svh; min-height: 300px; padding: 10px 12px; background-color: var(--bg); }
-    /* Pinned only while they pick: during the name form and booking the keyboard needs the room. */
-    .v2:has([data-cfgcol]:not([hidden])):not(.is-book) .stage { position: sticky; top: var(--top); z-index: 6; border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px -20px var(--shadow); }
-    .v2:has([data-cfgcol]:not([hidden])):not(.is-book) .cap { display: none; }
-    .v2 .opt, .v2 .base, .v2 .grp h2 { scroll-margin-top: calc(var(--top) + max(46svh, 300px) + 12px); scroll-margin-bottom: calc(var(--bar) + 12px); }
-    .v2 .frame .win { border-radius: 14px; }
+    .v2 .stage { position: relative; top: 0; height: 78vh; padding: 16px 12px 12px; }
+    /* A tall footer under the end section reads as the page carrying on past the offer. */
+    body:has(.v2) .site-footer { display: none; }
+    /* Once the preview has scrolled away, a button opens it full screen, so picks can be seen landing
+       without scrolling back up (Mark, December 9, 2026: pinning it took half the screen). */
+    .v2.stage-off:has([data-cfgcol]:not([hidden])):not(.is-book):not(.peek) .peekbtn { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 14px; bottom: calc(var(--bar) + 14px); z-index: 20; padding: 11px 16px 11px 13px; border: 0; border-radius: 10px; background: var(--fg); color: var(--bg); font: inherit; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px -8px rgba(0,0,0,.5); cursor: pointer; transition: bottom .25s ease; }
+    .v2.at-end .peekbtn { display: none !important; }
+    .v2 .eb-peek { margin-top: 6px; border: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }
+    .v2.stage-off .toast { bottom: calc(var(--bar) + 74px); }
+    .v2.peek .stage { position: fixed; inset: 0; z-index: 100; height: 100svh; padding: 56px 12px 16px; background: var(--bg); }
+    .v2.peek .cap { display: none; }
+    /* Holds the preview's place while it is lifted out, or the page jumps and loses its spot. */
+    .v2.peek .stage-space { display: block; height: 78vh; }
+    .v2.peek .peekx { display: grid; place-items: center; position: absolute; top: 8px; right: 10px; width: 42px; height: 42px; border: 0; border-radius: 10px; background: var(--surface); color: var(--fg); font-size: 28px; line-height: 1; cursor: pointer; }
+    html:has(.v2.peek) { overflow: hidden; }
+    .v2.peek .toast { position: absolute; bottom: 24px; }
     .v2 .endbar { display: grid; justify-items: center; gap: 4px; margin-top: 34px; padding: 28px 18px 24px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
     .v2 .eb-l { font-size: 14px; color: var(--muted); }
     .v2 .eb-total { margin: 0; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; }
@@ -275,9 +286,6 @@ const SHOWN = 4;
     .v2 .endbar .btn { margin-top: 14px; width: 100%; justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 500; font-size: 17px; }
     .v2 .bar { transition: transform .25s ease; }
     .v2.at-end:not(.is-book) .bar { transform: translateY(100%); }
-    .v2 .stage { transition: transform .25s ease; }
-    /* The pinned preview would otherwise sit on top of the end section's price. */
-    .v2.at-end:not(.is-book) .stage { transform: translateY(calc(-100% - var(--top))); }
     .v2 .switch { display: none; }
     .v2 .col { border-left: 0; padding: 28px 18px 40px; }
     .v2 h1 { font-size: 34px; }
@@ -334,8 +342,7 @@ const SHOWN = 4;
   const usd = (n: number) => "$" + n.toLocaleString("en-US");
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   const count = new Map<string, number>(opts.map((o) => [o.dataset.opt!, o.classList.contains("on") ? 1 : 0]));
-  const small = matchMedia("(max-width: 1000px)");
-  let mode: "desk" | "phone" = small.matches ? "phone" : "desk";
+  let mode: "desk" | "phone" = matchMedia("(max-width: 1000px)").matches ? "phone" : "desk";
   let business = "";
   let first = "";
   let brand: { logo: string; tone: string; accent: string } = { logo: "", tone: "clear", accent: "" };
@@ -357,20 +364,6 @@ const SHOWN = 4;
     const bezel = mode === "phone" ? 20 : 0;
     const aw = frame.clientWidth - bezel, ah = frame.clientHeight - bezel;
     let w = r.w, h = r.h, scale: number;
-    if (small.matches) {
-      // A phone sees the HQ at its own phone width, as tall as the pinned stage allows, so it stays
-      // readable at nearly full size instead of a whole phone shrunk into half the screen.
-      frame.classList.remove("phone");
-      scale = Math.min(1.15, (frame.clientWidth) / RENDER.phone.w);
-      w = RENDER.phone.w;
-      h = Math.round(frame.clientHeight / scale);
-      iframe.style.width = `${w}px`;
-      iframe.style.height = `${h}px`;
-      iframe.style.transform = `scale(${scale})`;
-      win.style.width = `${Math.round(w * scale)}px`;
-      win.style.height = `${frame.clientHeight}px`;
-      return;
-    }
     if (mode === "desk") {
       // Fill the whole stage at its own shape: pick the zoom from the width, then render as tall as
       // the stage allows, so there are no empty bands. The clamp keeps the app in its desktop layout.
@@ -388,7 +381,17 @@ const SHOWN = 4;
     win.style.height = `${Math.round(Math.min(h * scale, ah)) + bezel}px`;
     root.querySelectorAll<HTMLElement>("[data-mode]").forEach((b) => b.classList.toggle("cur", b.dataset.mode === mode));
   }
-  root.querySelectorAll<HTMLElement>("[data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode as "desk" | "phone"; fit(); }));
+  // The app re-lays itself out at the new width (sidebar folding away, scrollbar sliding across), so it
+  // stays hidden through that and fades back in at its new size (Mark, December 9, 2026).
+  let swapTimer = 0;
+  root.querySelectorAll<HTMLElement>("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.mode === mode) return;
+    mode = b.dataset.mode as "desk" | "phone";
+    win.classList.add("swap");
+    fit();
+    clearTimeout(swapTimer);
+    swapTimer = window.setTimeout(() => win.classList.remove("swap"), 450);
+  }));
   new ResizeObserver(fit).observe(frame);
 
   function screens() {
@@ -683,14 +686,6 @@ const SHOWN = 4;
   root.querySelector("[data-skip]")!.addEventListener("click", () => { first = ""; brand = { logo: "", tone: "clear", accent: "" }; start(""); });
   root.querySelector("[data-rename]")!.addEventListener("click", () => { cfgCol.hidden = true; gate.hidden = false; ask.hidden = false; work.hidden = true; bizInput.focus(); });
 
-  const showAll = root.querySelector<HTMLButtonElement>("[data-showall]")!;
-  showAll.addEventListener("click", () => {
-    const open = showAll.getAttribute("aria-expanded") !== "true";
-    showAll.setAttribute("aria-expanded", String(open));
-    root.querySelector<HTMLElement>("[data-rest]")!.hidden = !open;
-    root.querySelector("[data-showtext]")!.textContent = open ? "Show less" : `Show all ${BASE.includes.length} included`;
-  });
-
   // The widget reads data-tag when the form is sent, so the build's code lands on the booking lead as
   // "[HQ build <code>]" (the booking Worker keeps tags to word characters, spaces, colons, and dashes).
   const bookSec = root.querySelector<HTMLElement>("[data-booksec]")!;
@@ -721,6 +716,13 @@ const SHOWN = 4;
   // On a phone the bar hands off to the same offer at the end of the page, so the two never show at once.
   new IntersectionObserver((es) => { const e = es[es.length - 1]; root.classList.toggle("at-end", e.isIntersecting || e.boundingClientRect.top < 0); }, { threshold: 0.2 })
     .observe(root.querySelector("[data-endbar]")!);
+  const stage = root.querySelector<HTMLElement>(".stage")!;
+  new IntersectionObserver((es) => root.classList.toggle("stage-off", !es[es.length - 1].isIntersecting), { threshold: 0.15 }).observe(stage);
+  const closePeek = () => root.classList.remove("peek");
+  root.querySelectorAll("[data-peek]").forEach((b) => b.addEventListener("click", () => root.classList.add("peek")));
+  root.querySelector("[data-peekx]")!.addEventListener("click", closePeek);
+  stage.addEventListener("click", (e) => { if (e.target === stage) closePeek(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePeek(); });
   root.querySelector("[data-back]")!.addEventListener("click", () => {
     bookSec.hidden = true;
     cfgCol.hidden = false;
