@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     q: "Can we talk before I book?",
-    a: "Yes. Book a 20-minute call and ask me anything first.",
+    a: 'Yes. <a href="/book-a-call">Book a 20-minute call</a> and ask me anything first.',
   },
 ];
 
@@ -155,7 +155,7 @@ const schema = [
         <a class="btn" href="#book" data-scroll-to="book" data-cta="top">Book Your Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
         <a class="btn ghost" href="#day" data-scroll-to="day">See how the day goes</a>
       </div>
-      <a class="text-link small call" href="/book-a-call">Questions first? Book a 20-minute call</a>
+      <a class="text-link call" href="/book-a-call">Questions first? Book a 20-minute call <svg class="arrow"><use href="#arrow" /></svg></a>
     </div>
   </section>
 
@@ -266,7 +266,7 @@ const schema = [
               <span>{f.q}</span>
               <svg class="plus" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m7-7H5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </summary>
-            <p>{f.a}</p>
+            <p set:html={f.a} />
           </details>
         ))}
       </div>
@@ -368,7 +368,6 @@ const schema = [
   .cap { color: var(--faint); font-size: 15px; margin-top: 10px; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-top: 34px; }
   .call { margin-top: 18px; }
-  .small { font-size: 15px; color: var(--muted); }
 
   .logos-wrap { padding-block: clamp(24px, 4vw, 40px) clamp(64px, 8vw, 96px); }
 
@@ -423,6 +422,8 @@ const schema = [
   .plus { width: 18px; height: 18px; flex: none; color: var(--accent-text); transition: transform 0.2s ease; }
   .faq details[open] .plus { transform: rotate(45deg); }
   .faq details p { color: var(--muted); padding-bottom: 24px; max-width: 40em; }
+  .faq details p :global(a) { color: var(--fg); font-weight: 500; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+  .faq details p :global(a:hover) { color: var(--accent-text); }
 
   .book { padding-block: clamp(88px, 11vw, 120px) clamp(24px, 4vw, 40px); }
   .book h2 { margin-inline: auto; }
