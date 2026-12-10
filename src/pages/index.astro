@@ -1,15 +1,15 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ClientLogos from "../components/ClientLogos.astro";
 import ClosingCta from "../components/ClosingCta.astro";
 import { site } from "../lib/site";
+import { clients } from "../lib/clients";
 import { pricing, usd } from "../lib/pricing";
 import { BASE } from "../lib/hq-menu";
 const running = usd(BASE.monthly);
 const build = usd(pricing.build.rate);
 import Testimonial from "../components/Testimonial.astro";
-import { fetchTestimonial } from "../lib/testimonials";
+import { fetchTestimonial, fetchTestimonials } from "../lib/testimonials";
 import portrait from "../assets/mark/portrait.webp";
 import mmlImg from "../assets/case-studies/marks-multiple-landscaping/portal-jobs-board-v2.webp";
 import shefflerImg from "../assets/case-studies/sheffler-and-company/portal-leads-queue-v2.webp";
@@ -23,6 +23,9 @@ import phoneImg from "../assets/showcase/hq/today-phone.webp";
 
 // Bud Sheffler's, because it has his photo. The excerpt is his own words, the same lines the Fractional page uses.
 const bud = await fetchTestimonial("8b67a481-a547-4d8f-a6e1-c4554bb6f0fe");
+// The eyebrow counts the same Motive11 quotes /testimonials lists, so the number can't drift from the page it links to.
+const reviews = (await fetchTestimonials({ limit: 1000 })).filter((t) => t.entity === "motive11");
+const avg = reviews.length ? (reviews.reduce((n, t) => n + (Number(t.rating) || 5), 0) / reviews.length).toFixed(1) : "";
 const quote = bud && { ...bud, text: "When my team finds something that needs to change, Mark fixes it fast, often the same day. At this point he knows how our business runs as well as anyone in the building." };
 
 const showcase = [
@@ -58,6 +61,18 @@ const wins = [
   ["Saves money", "What your best people know stays.", "How they price, decide, and handle the hard customer is written down, so it doesn't leave when they do."],
 ];
 
+// r is each logo's aspect ratio. Without it the strip's width grows as logos load, so the loop point moves and the strip visibly jumps.
+const heroLogos = [
+  { r: 4.592, src: "/images/clients/sheffler-on-dark.webp", light: "/images/clients/sheffler-on-light.png", alt: "Sheffler & Company", h: 30 },
+  { r: 4.5, src: "/images/clients/mml-on-dark.png", light: "/images/clients/mml-on-light.png", alt: "Mark's Multiple Landscaping", h: 28 },
+  { r: 2.64, src: "/images/clients/pw-on-dark.webp", light: "/images/clients/pw-on-light.webp", alt: "Polverini & Wiater", h: 32 },
+  { r: 2.239, src: "/images/clients/valor-on-dark.svg", light: "/images/clients/valor-on-light.svg", alt: "Valor PGH", h: 34 },
+  { r: 3.971, src: "/images/clients/v3-on-dark.webp", light: "/images/clients/v3-on-light.webp", alt: "Valiant 3", h: 26 },
+  { r: 2.47, src: "/images/clients/qcl-on-dark.png", light: "/images/clients/qcl-on-light.webp", alt: "Quality Choice Landscaping", h: 34 },
+  { r: 2.46, src: "/images/clients/bshf-on-dark.png", light: "/images/clients/bshf-on-light.png", alt: "The Jerome Bettis Bus Stops Here Foundation", h: 34 },
+  { r: 4.819, src: "/images/clients/pindrop-on-dark.png", light: "/images/clients/pindrop-on-light.png", alt: "Pindrop", h: 24 },
+];
+
 const outcomeCols: [string, string[][]][] = [
   ["More money in", wins.filter((w) => w[0] === "Makes money")],
   ["Less time and money spent", wins.filter((w) => w[0] === "Saves money")],
@@ -81,13 +96,24 @@ const next = [
 >
   <div class="hero">
     <div class="wrap">
-      <span class="pill"><span class="dot"></span>For businesses doing $3M+ a year</span>
-      <h1>I build your business its own AI-enabled HQ.</h1>
-      <p class="sub">Version one in weeks. Then I keep building it with you, one result at a time.</p>
+      <a class="pill eb-proof" href="/testimonials"><span class="eb-stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></span>{reviews.length ? `${avg} from ${reviews.length} client reviews` : "What clients say"}</a>
+      <h1>Run your whole business on software you own.</h1>
+      <p class="sub">I build your business its own AI-enabled HQ for leads, quotes, jobs, scheduling, and invoices. Your team is in it within weeks, and you own the code, the accounts, and the data.</p>
       <div class="actions">
         <a class="btn" href="/build-your-hq">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
       </div>
       <p class="gate">Not ready to go all in? <a href="/blueprint-day">Start with a Blueprint Day</a>.</p>
+
+      <a class="mq-label" href="/clients">{clients.length} businesses served</a>
+      <div class="marquee" aria-label="Some of the businesses I've built for">
+        <div class="mq-track">
+          {[0, 1].map((copy) => (
+            <div class="mq-set" aria-hidden={copy === 1 ? "true" : undefined}>
+              {heroLogos.map((l) => <><img class="theme-dark-only" src={l.src} alt={copy === 0 ? l.alt : ""} style={`--h:${l.h}px;aspect-ratio:${l.r}`} /><img class="theme-light-only" src={l.light} alt="" style={`--h:${l.h}px;aspect-ratio:${l.r}`} /></>)}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div class="stage" data-showcase>
         <div class="browser">
@@ -117,8 +143,6 @@ const next = [
       </div>
     </div>
   </div>
-
-  <div class="wrap logos-wrap"><ClientLogos /></div>
 
   <section class="block tint wins-sec">
     <div class="wrap">
@@ -413,12 +437,26 @@ const next = [
 </script>
 
 <style>
-  .hero { text-align: center; padding-top: clamp(48px, 5.5vw, 80px); overflow-x: clip; }
+  .hero { text-align: center; padding-block: clamp(40px, 4.5vw, 64px) clamp(56px, 7vw, 88px); overflow-x: clip; }
   .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color 0.15s ease, color 0.15s ease; }
   a.pill:hover { color: var(--fg); border-color: rgba(255, 106, 26, 0.5); }
   .pill .dot { width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 106, 26, 0.16); display: grid; place-items: center; flex: none; }
   .pill .dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
   .pill .arrow { width: 14px; height: 14px; }
+  .pill.eb-proof { padding: 7px 14px 7px 12px; }
+  .eb-stars { display: inline-flex; gap: 2px; }
+  .eb-stars svg { width: 14px; height: 14px; fill: var(--orange); }
+  .mq-label { display: block; width: fit-content; margin: clamp(28px, 3vw, 36px) auto 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); text-decoration: none; }
+  .mq-label:hover { color: var(--fg); }
+  .marquee { margin: 14px auto 0; max-width: 900px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .mq-track { display: flex; width: max-content; animation: mq 40s linear infinite; }
+  .mq-set { display: flex; align-items: center; gap: 56px; padding-right: 56px; }
+  .mq-set img { height: var(--h); width: auto; opacity: 0.5; }
+  /* grayscale plus a brightness push, because several dark-mode logos are dark grey and vanish at half opacity */
+  .mq-set img.theme-dark-only { filter: grayscale(1) brightness(2.2); }
+  .mq-set img.theme-light-only { filter: grayscale(1) brightness(0.5); }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }
   h1 { max-width: 13.5em; margin: 24px auto 0; }
   .sub { margin: 20px auto 0; max-width: 35em; font-size: 20px; line-height: 1.55; color: var(--muted); letter-spacing: -0.01em; text-wrap: pretty; }
   .sub b { color: var(--fg); font-weight: 500; }
@@ -428,7 +466,7 @@ const next = [
   .gate a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .gate a:hover { color: var(--fg); text-decoration-color: currentColor; }
 
-  .stage { position: relative; margin-top: clamp(40px, 4.5vw, 64px); }
+  .stage { position: relative; margin-top: clamp(32px, 3.5vw, 44px); }
   .stage::before {
     content: ""; position: absolute; left: 50%; bottom: 40px; width: 120%; height: 95%; transform: translateX(-50%);
     background: radial-gradient(ellipse 52% 60% at 50% 100%, var(--glow), rgba(255, 106, 26, 0.18) 45%, transparent 74%);
@@ -461,7 +499,6 @@ const next = [
   .caption a { color: var(--fg); text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(255, 106, 26, 0.6); }
   .caption a:hover { color: var(--accent-text); }
 
-  .logos-wrap { padding-block: clamp(64px, 8vw, 96px) clamp(48px, 6vw, 72px); }
 
   .proof-sec h2 { max-width: 16em; }
   .proofs { display: grid; gap: 16px; margin-top: 44px; }

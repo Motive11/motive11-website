@@ -10,11 +10,17 @@ interface Props {
 
 const { q, variant = "card", link } = Astro.props;
 const paragraphs = quoteParagraphs(q.text);
+const stars = Math.round(Number((q as { rating?: number }).rating) || 0);
 const role = [q.customer_tagline, q.customer_company].filter(Boolean).join(", ");
 ---
 
 <figure class:list={["t", variant]}>
   {variant === "feature" && <span class="qmark" aria-hidden="true">&ldquo;</span>}
+  {stars > 0 && (
+    <span class="stars" role="img" aria-label={`${stars} out of 5 stars`}>
+      {Array.from({ length: stars }, () => <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" /></svg>)}
+    </span>
+  )}
   {variant === "card" && q.title && <p class="title">{q.title}</p>}
   <blockquote>
     {paragraphs.map((p) => <p set:html={p} />)}
@@ -30,6 +36,9 @@ const role = [q.customer_tagline, q.customer_company].filter(Boolean).join(", ")
 
 <style>
   .t { margin: 0; }
+  .stars { display: flex; gap: 3px; margin-bottom: 16px; }
+  .stars svg { width: 17px; height: 17px; fill: var(--orange); }
+  .feature .stars { justify-content: center; margin: 22px 0 0; }
   blockquote { margin: 0; }
   blockquote p + p { margin-top: 0.9em; }
   figcaption { display: flex; align-items: center; gap: 14px; margin-top: 28px; text-align: left; }
