@@ -8,8 +8,11 @@
 // embed origins and demo.motive11.com in this site's frame-src (public/_headers). Locally the page points
 // at the starter on port 3011.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { BASE, GROUPS, AFTER, GUARANTEE } from "../lib/hq-menu";
+import { BASE, GROUPS, AFTER, GUARANTEE, RUN_IT_YOURSELF } from "../lib/hq-menu";
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
+// The middle option is the default (Mark, December 11, 2026): they arrive assuming support, and $0 asks first.
+const DEFAULT_AFTER = "eyes";
+const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 ---
 
 <BaseLayout title="Build Your HQ - Motive11" description="Pick what your business needs and see the price as you go." noindex>
@@ -73,7 +76,7 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
             <h2>{g.name}</h2>
             <p class="gl">{g.line}</p>
             {g.options.map((o, i) => (
-              <div class={`opt${g.one && i === 0 ? " on" : ""}`} data-opt={o.id} data-price={o.price} data-monthly={o.monthly ?? 0} data-max={o.max ?? 1} data-label={o.name} data-days={o.days}>
+              <div class="opt" data-opt={o.id} data-price={o.price} data-monthly={o.monthly ?? 0} data-max={o.max ?? 1} data-label={o.name} data-days={o.days}>
                 <div class="txt"><b>{o.name}</b><span>{o.line}</span></div>
                 <div class="ctl">
                   {(o.price || !g.one) && <span class="p">{o.price ? `+${usd(o.price)}` : "$0"}{o.unit ? <small>per {o.unit}</small> : ""}</span>}
@@ -89,13 +92,24 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
         <div class="grp">
           <h2>After go-live</h2>
           <p class="gl">It's yours either way. Pick how much of me you want after.</p>
-          {AFTER.map((a, i) => (
-            <label class={`opt after${i === 0 ? " on" : ""}`}>
+          {AFTER.map((a) => (
+            <label class={`opt after${a.id === DEFAULT_AFTER ? " on" : ""}`}>
               <div class="txt"><b>{a.name}</b><span>{a.line}</span>{a.includes && <ul class="inc after-inc">{a.includes.map((x) => <li>{x}</li>)}</ul>}{a.more && <a class="more" href={a.more} target="_blank" rel="noopener">Learn more about Fractional</a>}</div>
-              <div class="ctl"><span class="p">{a.monthly ? <>{usd(a.monthly)}<small>per month</small></> : "$0"}</span><input type="radio" name="after" value={a.id} data-after={a.monthly} checked={i === 0} /></div>
+              <div class="ctl"><span class="p">{a.monthly ? <>{usd(a.monthly)}<small>per month</small></> : "$0"}</span><input type="radio" name="after" value={a.id} data-after={a.monthly} checked={a.id === DEFAULT_AFTER} autocomplete="off" /></div>
             </label>
           ))}
         </div>
+
+        <dialog class="sure" data-sure aria-labelledby="sure-h">
+          <button type="button" class="sure-x" data-sure-x aria-label="Close">&times;</button>
+          <h2 id="sure-h">Running it yourself means all of this is yours</h2>
+          <ul class="sure-list">{RUN_IT_YOURSELF.map((x) => <li>{x}</li>)}</ul>
+          <p>Or I keep an eye on it for {usd(eyes.monthly)} a month, and none of it lands on you.</p>
+          <div class="sure-btns">
+            <button type="button" class="btn" data-sure-keep>Keep an eye on it</button>
+            <button type="button" class="btn ghost" data-sure-own>I'll run it myself</button>
+          </div>
+        </dialog>
 
         <p class="guar"><b>Included</b> {GUARANTEE}</p>
         <p class="note">The build price is a close estimate for what you picked, not a quote. Your exact price comes after we talk it through. Running costs are estimates, paid straight to each service in your name.</p>
@@ -220,6 +234,16 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
   .v2 .ctl .p small { display: block; font-size: 12px; font-weight: 400; color: var(--faint); }
   .v2 .after .ctl { flex-direction: row; align-items: center; }
   .v2 .after input { width: 18px; height: 18px; accent-color: var(--orange); }
+  .v2 .sure { margin: auto; width: min(92vw, 560px); max-height: 88dvh; overflow-y: auto; box-sizing: border-box; padding: 28px 28px 24px; border: 0; border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(0, 0, 0, .45); }
+  .v2 .sure::backdrop { background: rgba(0, 0, 0, .6); }
+  .v2 .sure h2 { margin: 0 32px 14px 0; font-size: 22px; line-height: 1.25; }
+  .v2 .sure p { margin: 16px 0 0; color: var(--fg); font-size: 15px; }
+  .v2 .sure-list { margin: 0; padding-left: 20px; list-style: disc; display: grid; gap: 8px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  .v2 .sure-list li { display: list-item; }
+  @media (max-width: 560px) { .v2 .sure { padding: 22px 18px 18px; } .v2 .sure h2 { font-size: 20px; } .v2 .sure-btns .btn { flex: 1 1 100%; } }
+  .v2 .sure-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .v2 .sure-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+  .v2 .sure-x:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); }
   .v2 .step { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .v2 .step button { width: 30px; height: 28px; border: 0; background: var(--surface-2); color: var(--fg); font-size: 16px; cursor: pointer; }
   .v2 .step i { font-style: normal; width: 26px; text-align: center; font-weight: 600; font-size: 14px; }
@@ -505,10 +529,24 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
       if (!was) reveal(); else tell();
     });
   }
-  root.querySelectorAll<HTMLInputElement>("[data-after]").forEach((r) => r.addEventListener("change", () => {
-    root.querySelectorAll(".after").forEach((l) => l.classList.toggle("on", l.contains(r) && r.checked));
+  // Picking "You run it" asks first, with everything it hands them; until they confirm, the previous
+  // pick stays. Escape or the close button keeps the previous pick too.
+  const afterRadios = [...root.querySelectorAll<HTMLInputElement>("[data-after]")];
+  let afterPick = afterRadios.find((r) => r.checked)!;
+  const sure = root.querySelector<HTMLDialogElement>("[data-sure]")!;
+  function pickAfter(r: HTMLInputElement) {
+    r.checked = true;
+    afterPick = r;
+    root.querySelectorAll(".after").forEach((l) => l.classList.toggle("on", l.contains(r)));
     render();
+  }
+  afterRadios.forEach((r) => r.addEventListener("change", () => {
+    if (r.value === "own") { pickAfter(afterPick); sure.showModal(); return; }
+    pickAfter(r);
   }));
+  root.querySelector("[data-sure-x]")!.addEventListener("click", () => sure.close());
+  root.querySelector("[data-sure-keep]")!.addEventListener("click", () => { sure.close(); pickAfter(afterRadios.find((r) => r.value === "eyes")!); });
+  root.querySelector("[data-sure-own]")!.addEventListener("click", () => { sure.close(); pickAfter(afterRadios.find((r) => r.value === "own")!); });
 
   // The business name is saved the moment it's given (a build row with no picks yet), so Mark has it even
   // if they never book; "Book a call" later updates that same row by its code.

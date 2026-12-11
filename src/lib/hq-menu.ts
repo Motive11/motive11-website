@@ -51,11 +51,11 @@ export const GROUPS: Group[] = [
     line: "Pick the closest. Your HQ talks the way your business does, and the preview beside you switches to a business like yours. It doesn't change the price.",
     one: true,
     options: [
-      { id: "pack-none", name: "Something else", line: "Your words for your work, set when we start.", price: 0, days: 0 },
       { id: "pack-home", name: "Home services", line: "Jobs, homeowners, and crews.", price: 0, days: 0 },
       { id: "pack-law", name: "Law firms", line: "Matters, clients, and intake.", price: 0, days: 0 },
       { id: "pack-insurance", name: "Insurance agencies", line: "Accounts, renewals, and service requests.", price: 0, days: 0 },
       { id: "pack-survey", name: "Surveying and engineering", line: "Projects, clients, and proposals.", price: 0, days: 0 },
+      { id: "pack-none", name: "A different industry", line: "Your words for your work, set when we start.", price: 0, days: 0 },
     ],
   },
   {
@@ -157,6 +157,20 @@ export const AFTER: { id: string; name: string; line: string; monthly: number; i
   { id: "own", name: "You run it", line: `Updates, fixes, and changes are yours. When you want more built, a build day with me is ${"$" + pricing.buildDay.rate.toLocaleString("en-US")}.`, monthly: 0 },
   { id: "eyes", name: "I keep an eye on it", line: "No new features: anything new is quoted separately.", monthly: pricing.monitoring.monthly, includes: monitoringIncludes },
   { id: "building", name: "I keep building it", line: "Fractional: I'm your AI and systems lead, three months at a time.", monthly: Number(pricing.fractional.monthly.replace(/,/g, "")), includes: fractionalIncludes, more: "/fractional" },
+];
+
+// Everything "You run it" hands the business, shown before they can pick it (Mark, December 11, 2026:
+// spell it out plainly enough to be a little overwhelming). Plain words for an owner; the reasoning is
+// AIOS entities/motive11/context/offers/the-build.md, "Sell what comes after by the cost of ownership".
+export const RUN_IT_YOURSELF = [
+  "Keeping a current card on every service in your name. One expired card can take your HQ down.",
+  "Installing security fixes and software upgrades, including the ones that have to be done by hand.",
+  "Keeping up when a service changes its rules, prices, or how it connects: texting registration, card payments, email sending, hosting.",
+  "Reading the backup alerts, and knowing how to restore when something goes wrong.",
+  "Finding and fixing what breaks, and testing each fix on a copy before it touches the real thing.",
+  "Adding and removing staff, roles, and logins.",
+  "The AI: its key, its monthly spending cap, and switching over when a model is retired.",
+  "Changing your HQ every time your business changes: new services, prices, people, and steps.",
 ];
 
 // Working days are Mark's rough estimate of his own build time, never shown per item; the page turns the
