@@ -61,9 +61,11 @@ const SIZE_RE = /^\d{2,5}x\d{2,5}$/;
 
 // A scraper that runs a real browser and comes from a consumer network, so machineLabel misses it.
 // Mirrors botTag in markszymanski.co's functions/api/v.ts and SAN_SALVADOR_SCRAPER in AIOS
-// pipelines/site-analytics/sync.py; a person in San Salvador on a phone stays a person.
+// pipelines/site-analytics/sync.py; a person in El Salvador on a phone stays a person.
 function botTag(cf: any, device: string): string | null {
-  if (cf.city === "San Salvador" && device === "desktop") return "san-salvador-scraper";
+  // Country, not city, since December 10, 2026: the same scraper started geolocating to Santa Tecla
+  // and Quezaltepeque, next door on the same network, and slipped past a city match.
+  if (cf.country === "SV" && device === "desktop") return "san-salvador-scraper";
   return null;
 }
 
