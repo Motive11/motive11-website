@@ -2,8 +2,10 @@
 // The back-pocket offer for a business owner who is on the edge about the HQ Build because they don't know
 // Mark yet (Mark, December 8, 2026). A consultative day with a sales conversation at the end, never a
 // project: everything they leave with comes out of that day. Reached from the footer and the How It Works
-// FAQ, never pitched first. It must never set anyone up on ChatGPT or Claude, because the HQ Build sells a
-// business written down somewhere the business owns. Laid out like /ai-onboarding-day, the strongest
+// FAQ, never pitched first. Since December 12, 2026 the day also teaches the team to use AI on their own
+// work, on their own accounts (what Polverini & Wiater valued most on their day), but builds nothing and is
+// never about one chat app: the HQ Build is where the business ends up written down, somewhere the business
+// owns, so a team that already uses AI is the easier sale, not a lost one. Laid out like /ai-onboarding-day, the strongest
 // sales page on the site (Mark, December 9, 2026).
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -30,7 +32,7 @@ const credit = pricing.blueprintDay.creditDays;
 const vsl: { embed: string; loop: string; poster: string; duration: string } | null = null;
 
 const title = "Blueprint Day - Motive11";
-const description = `One day with me inside your business, and you leave with your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost. ${rate}, credited toward the HQ Build.`;
+const description = `One day with me inside your business, and you leave with your business laid out, your team using AI on their own work, the opportunities I see, a look at your HQ, and what your HQ Build would cost. ${rate}, credited toward the HQ Build.`;
 
 // Same verbatim trim of the published Sheffler testimonial as /ai-onboarding-day. Never paraphrase it.
 const sheffler = await fetchTestimonial("8b67a481-a547-4d8f-a6e1-c4554bb6f0fe");
@@ -40,6 +42,7 @@ const quote = sheffler ? { ...sheffler, title: null, text: quoteExcerpt } : null
 
 const leaveWith = [
   ["Your business, laid out.", "How it runs, who does what, and where the information lives, drawn so clearly you'll recognize your own business in it."],
+  ["Your team, using AI.", "While I'm there, I show you and your people how to use AI on your real work, on the accounts you already have, and everyone tries it before I leave."],
   ["The opportunities I see.", "What's costing you time and money, and what I'd fix first. Take them on yourself, or with me."],
   ["A look at your HQ.", "A preview of what yours could look like, with your business in it. Nothing connected, and nothing set up."],
   ["What your HQ Build would cost.", "What I'd build for you and the price, configured for your business, and yours to change."],
@@ -56,11 +59,11 @@ const day = [
   },
   {
     title: "The day",
-    body: "9 to 4, and it's yours start to finish. I interview you and each key person on the record, with the questions you're too close to the business to ask yourself: how you sell, price, deliver, and decide, and where the hours go.",
+    body: "9 to 4, and it's yours start to finish. I interview you and each key person on the record, with the questions you're too close to the business to ask yourself: how you sell, price, deliver, and decide, and where the hours go. In between, I show each of you how to use AI on your own work, and you try it right there.",
   },
   {
     title: "The end of the day",
-    body: "I sit down with you and whoever makes the decisions and walk you through all four things you leave with. Then we talk about what's next, if anything.",
+    body: "I sit down with you and whoever makes the decisions and walk you through everything you leave with. Then we talk about what's next, if anything.",
   },
 ];
 
@@ -72,7 +75,7 @@ const forYou = [
 
 const notForYou = [
   "A long-term project. It's one day of my time, and you leave with what came out of that day.",
-  "Setting you up on ChatGPT or Claude. The point is your business written down somewhere you own.",
+  "A software setup. Your team learns AI on the accounts you already have, and nothing gets wired into your business that day.",
   "Building your HQ. That's <a href=\"/hq-build\">the HQ Build</a>.",
 ];
 
@@ -99,7 +102,7 @@ const faqs = [
   },
   {
     q: "Do we need to prepare anything?",
-    a: "No homework. On the planning call we decide what read-only access helps, like price sheets, exports, or a login to the tools you use. Everything else comes out of the conversations.",
+    a: "No homework. On the planning call we decide what read-only access helps, like price sheets, exports, or a login to the tools you use. If your team doesn't use an AI tool yet, we sort that out on the call too. Everything else comes out of the conversations.",
   },
   {
     q: "Can we talk before I book?",
@@ -144,7 +147,7 @@ const schema = [
         ) : null}
       </div>
       <p class="lead intro">
-        I spend one day inside your business, at your office or over video, asking the questions you're too close to ask yourself. At the end of it, you see your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost.
+        I spend one day inside your business, at your office or over video, asking the questions you're too close to ask yourself, and showing your team how to use AI on their own work. At the end of it, you see your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost.
       </p>
       <div class="price-row">
         <span class="price">{rate}</span>
@@ -185,7 +188,7 @@ const schema = [
   <section class="block">
     <div class="wrap col reveal">
       <span class="label">What you leave with</span>
-      <h2>Four things, before I leave.</h2>
+      <h2>Five things, before I leave.</h2>
       <ul class="checks">
         {leaveWith.map(([t, b]) => <li><b>{t}</b> {b}</li>)}
       </ul>
