@@ -366,10 +366,9 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   // industry pick only sets the words and the made-up company (Mark, December 8, 2026), since what goes
   // into an industry's extras isn't known well enough to sell yet.
   const BASE_SCREENS = ["today", "tasks", "work", "calendar", "customers", "contacts", "quotes", "price-book", "bank-accounts", "transactions", "cash-flow", "projections", "reports", "ask", "knowledge", "people", "connections", "activity", "settings", "feedback", "system"];
-  // The first key is the screen the preview opens when the option is picked, so an option that changes
-  // a screen already in the base (card payments, QuickBooks) still shows where it lives. Bookings, links,
-  // testimonials, visitors, website, and messages are demo-only screens in the starter. Time with me and
-  // after go-live have no screen on purpose.
+  // An option that adds a screen turns it on here, and its first key is what the preview opens. Bookings,
+  // links, testimonials, visitors, website, and messages are demo-only screens in the starter. Time with
+  // me and after go-live have no screen on purpose.
   const PICK_SCREENS: Record<string, string[]> = {
     leads: ["leads", "close-rate"], forms: ["leads"], approve: ["quotes"], followup: ["quotes"], reviews: ["testimonials"],
     invoices: ["invoices"], cards: ["invoices"], reminders: ["invoices"], quickbooks: ["connections"],
@@ -378,6 +377,27 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     traffic: ["analytics", "visitors"], metrics: ["metrics"], report: ["reports"],
     booking: ["bookings"], links: ["links"], testimonials: ["testimonials"], othertool: ["connections"],
     automation: ["automations"], site: ["website"],
+  };
+  // A feature inside a screen has nothing new in the menu to point at, so picking it opens where it lives
+  // and boxes the real thing in the sample business (Mark, December 12, 2026). `spot` names a `data-spot`
+  // in the starter; `go` is a section key or one of the few deeper pages the starter's layout builds
+  // itself (quote-approved, quote-sent, calendar-coming). A pack without that element flashes the menu
+  // link instead, and the law, insurance, and surveying packs have no Quotes at all, so the two quote
+  // spotlights show only in home services.
+  const PICK_SPOTS: Record<string, { go: string; spot: string }> = {
+    forms: { go: "leads", spot: "lead-form" },
+    approve: { go: "quote-approved", spot: "quote-approved" },
+    followup: { go: "quote-sent", spot: "quote-sent" },
+    cards: { go: "invoices", spot: "invoices-paid" },
+    reminders: { go: "invoices", spot: "invoices-late" },
+    quickbooks: { go: "connections", spot: "quickbooks" },
+    email: { go: "connections", spot: "email" },
+    calendar: { go: "calendar-coming", spot: "calendar-today" },
+    crew: { go: "people", spot: "add-login" },
+    import: { go: "customers", spot: "customer-history" },
+    report: { go: "reports", spot: "report-margin" },
+    othertool: { go: "connections", spot: "could-replace" },
+    session: { go: "knowledge", spot: "knowledge-processes" },
   };
   const RENDER = { desk: { w: 1280, h: 800 }, phone: { w: 390, h: 844 } };
 
@@ -454,12 +474,13 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     }
     return { screens: [...on], pack: false };
   }
-  function tell(go?: string, flash = false) {
+  function tell(go?: string, flash = false, spot?: string) {
     if (!ready) return;
-    iframe.contentWindow?.postMessage({ type: "hq-config", ...screens(), name: business, first, ...brand, go, flash: flash && ORANGE ? ORANGE : undefined }, DEMO);
+    iframe.contentWindow?.postMessage({ type: "hq-config", ...screens(), name: business, first, ...brand, go, flash: flash && ORANGE ? ORANGE : undefined, spot: flash ? spot : undefined }, DEMO);
   }
-  // A picked screen's menu link answers with where it sits in the app, and a marker flies from the pick
-  // to it while the app flashes the link (Mark, December 12, 2026: "something would basically fly across").
+  // The app answers with where the picked screen's menu link (or the spotlighted element) sits, and a
+  // marker flies from the pick to it while the app boxes it (Mark, December 12, 2026: "something would
+  // basically fly across").
   function fly(t: { x: number; y: number; w: number; h: number }) {
     const from = flyFrom;
     flyFrom = null;
@@ -554,7 +575,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
       if (one) useDemo(DEMOS[id] ?? DEMOS["pack-none"], "today");
       else {
         flyFrom = o;
-        tell(PICK_SCREENS[id]?.[0], true);
+        const at = PICK_SPOTS[id];
+        tell(at?.go ?? PICK_SCREENS[id]?.[0], true, at?.spot);
       }
       if (Number(o.dataset.price)) say(`Added: ${o.dataset.label}`);
       else if (one && id !== "pack-none") say("Showing a made-up business like yours");
