@@ -24,7 +24,7 @@ You pick, and you can change your mind:
 
 - **You run it.** You pay the services it runs on, straight to them, in your name. Nothing to me. [Build Your HQ](/build-your-hq) estimates that number for what you pick.
 - **I keep an eye on it, $1,000/month.** Software and security updates, monitoring, and bug fixes. Anything new is quoted separately.
-- **I keep building it, $8,000/month.** Fractional: I'm your AI and systems lead, three months at a time. A planning call each month, something new built every week, same-day fixes, and one number we pick at kickoff reported every month.
+- **I keep building it, $8,000/month.** Fractional: I'm your AI and systems lead, three months at a time. A planning call each month, something new built every week, fixes within one business day, and one number we pick at kickoff reported every month.
 
 ## Where the money comes back
 

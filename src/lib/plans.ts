@@ -21,6 +21,6 @@ export const fractionalIncludes = [
   "Something new built every week: screens, automations, and connections",
   "Your AIOS kept true as the business changes",
   "A monthly report inside your own HQ",
-  "Same-day fixes",
+  "Fixes within one business day",
   "Your AI lead: what to buy, what to cancel, and what to build next",
 ];

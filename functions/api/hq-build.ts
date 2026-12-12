@@ -117,7 +117,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     days += o.days * n;
   }
   const after = AFTER.find((a) => a.id === body.after) ?? AFTER[0];
-  const weeks = `${Math.max(2, Math.ceil(days / PACE.daysPerWeek))}-${Math.ceil((days * PACE.slack) / PACE.daysPerWeek)}`;
+  const lo = Math.max(2, Math.ceil(days / PACE.daysPerWeek));
+  const weeks = `${lo}-${Math.max(lo + 1, Math.ceil((days * PACE.slack) / PACE.daysPerWeek))}`;
   const business = String(body.business ?? "").replace(/\s+/g, " ").trim().slice(0, 80) || null;
   const first = String(body.first ?? "").replace(/\s+/g, " ").trim().slice(0, 30) || null;
   const given = typeof body.code === "string" && /^[0-9a-f]{8}$/.test(body.code) ? body.code : null;

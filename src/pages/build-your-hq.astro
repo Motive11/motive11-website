@@ -18,8 +18,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 <BaseLayout title="Build Your HQ - Motive11" description="Pick what your business needs and see the price as you go." noindex>
   <section class="v2" data-cfg>
     <div class="mtop">
-      <h1>Your HQ</h1>
-      <p>Starts at {usd(BASE.price)}. Tap around in it, then pick what you need below and watch it show up.</p>
+      <h1>Build Your HQ</h1>
+      <p>Tap around in it, then pick what your business needs below and watch it show up.</p>
     </div>
     <div class="stage">
       <div class="switch" role="group" aria-label="Preview size">
@@ -38,14 +38,13 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 
     <div class="col">
       <div class="gate" data-gate>
-        <h1>Your HQ</h1>
-        <p class="from">Starts at {usd(BASE.price)}. Pick what fits, and the price and timeline update as you go.</p>
+        <h1>Build Your HQ</h1>
         <div class="ask" data-ask>
           <h2>First, let's make it yours</h2>
           <p>Tell me who you are and where your website is. I'll pull your logo and colors from it and build the HQ beside you as yours. No email needed.</p>
-          <label><span>Your first name</span><input type="text" data-first autocomplete="given-name" maxlength="30" placeholder="Dana" /></label>
-          <label><span>Business name</span><input type="text" data-biz autocomplete="organization" maxlength="60" placeholder="Harmon Landscaping" /></label>
-          <label><span>Website</span><input type="text" data-web autocomplete="url" inputmode="url" maxlength="200" placeholder="harmonlandscaping.com" /></label>
+          <label><span>Your first name</span><input type="text" data-first autocomplete="given-name" maxlength="30" placeholder="Nate" /></label>
+          <label><span>Business name</span><input type="text" data-biz autocomplete="organization" maxlength="60" placeholder="Carver Heating & Air" /></label>
+          <label><span>Website</span><input type="text" data-web autocomplete="url" inputmode="url" maxlength="200" placeholder="carverheating.com" /></label>
           <button type="button" class="btn" data-personalize>Personalize my HQ</button>
           <button type="button" class="skip" data-skip>Skip, don't personalize</button>
         </div>
@@ -61,8 +60,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
       </div>
 
       <div data-cfgcol hidden>
-        <h1>Your HQ</h1>
-        <p class="from">Starts at {usd(BASE.price)}. Pick what fits, and the price and timeline update as you go. No email needed.</p>
+        <h1>Build Your HQ</h1>
+        <p class="from">Pick what your business needs. The price at the bottom updates as you go.</p>
         <p class="as" data-as hidden>Built as <b data-asname></b>. <button type="button" class="link" data-rename>Change</button></p>
 
         <div class="base">
@@ -115,7 +114,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
         <p class="note">The build price is a close estimate for what you picked, not a quote. Your exact price comes after we talk it through. Running costs are estimates, paid straight to each service in your name.</p>
         <div class="endbar" data-endbar>
           <span class="eb-l">Your HQ</span>
-          <p class="eb-total" data-e-build>{usd(BASE.price)}</p>
+          <p class="eb-total"><span data-e-build>{usd(BASE.price)}</span> <small>to build</small></p>
           <p class="eb-sub" data-e-sub></p>
           <p class="eb-sub" data-e-when></p>
           <button type="button" class="btn" data-ready-end>Ready to build? Book a call</button>
@@ -146,7 +145,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     <div class="bar">
       <div class="who"><b data-whoname>Your HQ</b><span data-sum>The base</span></div>
       <details class="price" data-brkwrap>
-        <summary><b data-t-build>{usd(BASE.price)}</b><span class="car" aria-hidden="true"></span><span class="sub"><span data-t-run>~{usd(BASE.monthly)}/month to run</span> · <span data-t-me>$0/month with me</span></span></summary>
+        <summary><span class="tot"><b data-t-build>{usd(BASE.price)}</b> to build</span><span class="det">Details<span class="car" aria-hidden="true"></span></span><span class="sub"><span data-t-run>~{usd(BASE.monthly)}/month to run</span> · <span data-t-me>$0/month with me</span></span></summary>
         <div class="brk">
           <div data-brk></div>
           <p class="when" data-when></p>
@@ -184,6 +183,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 
   .v2 .col { padding: 44px 36px 40px; border-left: 1px solid var(--line); }
   .v2 h1 { font-size: 44px; letter-spacing: -0.03em; margin: 0 0 6px; text-align: center; }
+  .v2 .gate h1 { margin-bottom: 22px; }
   .v2 .from { text-align: center; color: var(--muted); margin: 0 0 24px; font-size: 15.5px; }
   .v2 .ask { border: 2px solid var(--orange); border-radius: 12px; padding: 22px 20px 16px; display: grid; gap: 14px; }
   .v2 .ask h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0; }
@@ -262,10 +262,13 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .who b { font-size: 19px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .v2 .who span { font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .v2 .price { position: relative; }
-  .v2 .price summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; }
+  .v2 .price summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 18px; row-gap: 2px; }
   .v2 .price summary::-webkit-details-marker { display: none; }
-  .v2 .price summary > b { font-size: 26px; letter-spacing: -0.02em; }
-  .v2 .car { width: 8px; height: 8px; border: solid var(--fg); border-width: 0 2px 2px 0; transform: rotate(-135deg) translate(-2px, -2px); transition: transform .2s; }
+  .v2 .price .tot { font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .v2 .price .tot b { font-size: 26px; letter-spacing: -0.02em; color: var(--fg); }
+  .v2 .price .det { display: inline-flex; align-items: center; gap: 7px; justify-self: end; font-size: 13.5px; color: var(--muted); }
+  .v2 .price summary:hover .det { color: var(--fg); }
+  .v2 .car { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-135deg) translate(-2px, -2px); transition: transform .2s; }
   .v2 .price[open] .car { transform: rotate(45deg); }
   .v2 .price .sub { grid-column: 1 / -1; font-size: 13px; color: var(--muted); white-space: nowrap; }
   .v2 .brk { position: absolute; bottom: calc(100% + 18px); right: 0; width: 360px; max-height: 60vh; overflow-y: auto; padding: 16px 18px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 20px 50px -20px var(--shadow); }
@@ -319,6 +322,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     .v2 .endbar { display: grid; justify-items: center; gap: 4px; margin-top: 34px; padding: 28px 18px 24px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
     .v2 .eb-l { font-size: 14px; color: var(--muted); }
     .v2 .eb-total { margin: 0; font-size: 38px; font-weight: 600; letter-spacing: -0.02em; }
+    .v2 .eb-total small { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
     .v2 .eb-sub { margin: 0; font-size: 14px; color: var(--muted); }
     .v2 .endbar .btn { margin-top: 14px; width: 100%; justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 500; font-size: 17px; }
     .v2 .bar { transition: transform .25s ease; }
@@ -329,7 +333,9 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     .v2 .bar { gap: 12px; padding: 0 14px; }
     .v2 .who { display: none; }
     .v2 .price { flex: 1; }
-    .v2 .price summary > b { font-size: 21px; }
+    .v2 .price .tot { font-size: 13px; }
+    .v2 .price .tot b { font-size: 21px; }
+    .v2 .price summary { column-gap: 10px; }
     .v2 .price .sub { font-size: 11.5px; white-space: normal; line-height: 1.3; }
     .v2 .brk { left: 0; right: auto; width: min(92vw, 360px); }
     .v2 .go { padding-left: 16px; padding-right: 16px; font-size: 15px; }
@@ -490,7 +496,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     const checked = root.querySelector<HTMLInputElement>("[data-after]:checked")!;
     const me = Number(checked.dataset.after);
     const afterName = checked.closest(".opt")!.querySelector("b")!.textContent!;
-    const lo = Math.max(2, Math.ceil(days / PACE.daysPerWeek)), hi = Math.ceil((days * PACE.slack) / PACE.daysPerWeek);
+    const lo = Math.max(2, Math.ceil(days / PACE.daysPerWeek)), hi = Math.max(lo + 1, Math.ceil((days * PACE.slack) / PACE.daysPerWeek));
     root.querySelector("[data-t-build]")!.textContent = usd(build);
     root.querySelector("[data-t-run]")!.textContent = `~${usd(run)}/month to run`;
     root.querySelector("[data-t-me]")!.textContent = `${usd(me)}/month with me`;
