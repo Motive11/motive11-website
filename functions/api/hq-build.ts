@@ -2,8 +2,10 @@
  * POST /api/hq-build: saves a /build-your-hq configuration, and returns a short code the page hands the
  * booking widget as its tag, so the booking lead in Work HQ reads "[HQ build <code>]" and the build
  * itself is one lookup away in the shared AIOS D1 (hq_builds). The page saves as soon as a visitor gives
- * their business name (with their first name and website, when given), then sends the code back with "ready" when they move to book, which updates
- * that same row (only within two days of its making, so an old code can't be rewritten).
+ * their business name (with their first name and website, when given), and a moment after every pick even
+ * when they never gave a name, sending the code back each time (and with "ready" when they move to book),
+ * which updates that same row (only within two days of its making, so an old code can't be rewritten).
+ * A build with no business name stays out of inbound_leads, so it never pages Mark.
  * Totals are recomputed here from src/lib/hq-menu.ts, never trusted from the browser. Only this site's own
  * pages may save, and one visitor (by a daily hash of their IP) gets at most 20 new builds an hour. The visitor's
  * ledger ID (the m11v cookie /api/v sets) is kept so the build joins their journey, except where the

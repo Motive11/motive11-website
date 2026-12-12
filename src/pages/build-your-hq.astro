@@ -1,7 +1,8 @@
 ---
 // Build Your HQ, the configurator (the Tesla-style layout Mark picked December 8, 2026). Prices come from
 // src/lib/hq-menu.ts. A visitor gives their first name, business, and website first: the build is saved
-// at once (functions/api/hq-build.ts) and /api/site-look pulls their logo and color from the website.
+// at once (functions/api/hq-build.ts), and again a moment after every pick, named or not, and /api/site-look
+// pulls their logo and color from the website.
 // The stage frames the real demo HQ (the aios-starter repo in demo mode), clickable: one made-up company
 // per industry pack (AIOS entities/motive11/showcase), told which screens are picked and whose HQ it is
 // (the starter's lib/demo/embed.ts). Framing needs the starter deployed with motive11.com in its allowed
@@ -180,6 +181,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .cap { margin: 0; font-size: 13px; color: var(--faint); text-align: center; max-width: 620px; flex: none; }
   .v2 .toast { position: absolute; bottom: 64px; left: 50%; transform: translate(-50%, 8px); z-index: 2; padding: 8px 14px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
   .v2 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .fly { position: fixed; z-index: 60; width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #1E1E1F; display: grid; place-items: center; font-weight: 700; font-size: 18px; line-height: 1; pointer-events: none; box-shadow: 0 8px 20px -6px rgba(0,0,0,.55); }
 
   .v2 .col { padding: 44px 36px 40px; border-left: 1px solid var(--line); }
   .v2 h1 { font-size: 44px; letter-spacing: -0.03em; margin: 0 0 6px; text-align: center; }
@@ -393,6 +395,9 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   let ready = false;
   let slug = DEMOS["pack-none"];
   let pending: string | undefined;
+  let viewScale = 1;
+  let flyFrom: HTMLElement | null = null;
+  const ORANGE = getComputedStyle(document.documentElement).getPropertyValue("--orange").trim();
 
   const win = document.createElement("div");
   win.className = "win";
@@ -421,6 +426,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     iframe.style.width = `${w}px`;
     iframe.style.height = `${h}px`;
     iframe.style.transform = `scale(${scale})`;
+    viewScale = scale;
     win.style.width = `${Math.round(w * scale) + bezel}px`;
     win.style.height = `${Math.round(Math.min(h * scale, ah)) + bezel}px`;
     root.querySelectorAll<HTMLElement>("[data-mode]").forEach((b) => b.classList.toggle("cur", b.dataset.mode === mode));
@@ -446,12 +452,41 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     }
     return { screens: [...on], pack: false };
   }
-  function tell(go?: string) {
+  function tell(go?: string, flash = false) {
     if (!ready) return;
-    iframe.contentWindow?.postMessage({ type: "hq-config", ...screens(), name: business, first, ...brand, go }, DEMO);
+    iframe.contentWindow?.postMessage({ type: "hq-config", ...screens(), name: business, first, ...brand, go, flash: flash && ORANGE ? ORANGE : undefined }, DEMO);
+  }
+  // A picked screen's menu link answers with where it sits in the app, and a marker flies from the pick
+  // to it while the app flashes the link (Mark, December 12, 2026: "something would basically fly across").
+  function fly(t: { x: number; y: number; w: number; h: number }) {
+    const from = flyFrom;
+    flyFrom = null;
+    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const wr = win.getBoundingClientRect(), fr = iframe.getBoundingClientRect(), o = from.getBoundingClientRect();
+    if (!wr.width || wr.bottom < 0 || wr.top > innerHeight || o.bottom < 0 || o.top > innerHeight) return;
+    const tx = Math.min(wr.right - 12, Math.max(wr.left + 12, fr.left + (t.x + t.w / 2) * viewScale));
+    const ty = Math.min(wr.bottom - 12, Math.max(wr.top + 12, fr.top + (t.y + t.h / 2) * viewScale));
+    const sx = o.left + 22, sy = o.top + o.height / 2, dx = tx - sx, dy = ty - sy;
+    const chip = document.createElement("div");
+    chip.className = "fly";
+    chip.textContent = "+";
+    chip.style.left = `${sx}px`;
+    chip.style.top = `${sy}px`;
+    document.body.appendChild(chip);
+    chip.animate([
+      { transform: "translate(-50%, -50%) scale(1)" },
+      { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% + ${dy / 2 - 70}px)) scale(1.1)`, offset: 0.5 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.5)`, opacity: 0.2 },
+    ], { duration: 600, easing: "cubic-bezier(.45,0,.25,1)" }).onfinish = () => chip.remove();
   }
   window.addEventListener("message", (e) => {
-    if (e.origin !== DEMO || e.source !== iframe.contentWindow || e.data?.type !== "hq-ready") return;
+    if (e.origin !== DEMO || e.source !== iframe.contentWindow) return;
+    if (e.data?.type === "hq-target") {
+      const t = e.data;
+      if ([t.x, t.y, t.w, t.h].every((n) => typeof n === "number" && Number.isFinite(n))) fly(t);
+      return;
+    }
+    if (e.data?.type !== "hq-ready") return;
     ready = true;
     iframe.classList.add("shown");
     tell(pending);
@@ -515,11 +550,14 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     const one = group.dataset.one === "1";
     const reveal = () => {
       if (one) useDemo(DEMOS[id] ?? DEMOS["pack-none"], "today");
-      else tell(PICK_SCREENS[id]?.[0]);
+      else {
+        flyFrom = o;
+        tell(PICK_SCREENS[id]?.[0], true);
+      }
       if (Number(o.dataset.price)) say(`Added: ${o.dataset.label}`);
       else if (one && id !== "pack-none") say("Showing a made-up business like yours");
     };
-    const set = (n: number) => { count.set(id, Math.max(0, Math.min(max, n))); render(); };
+    const set = (n: number) => { count.set(id, Math.max(0, Math.min(max, n))); render(); saveSoon(); };
     o.querySelector("[data-plus]")?.addEventListener("click", (e) => { e.stopPropagation(); const was = count.get(id)!; set(was + 1); if (!was) reveal(); });
     o.querySelector("[data-minus]")?.addEventListener("click", (e) => { e.stopPropagation(); set(count.get(id)! - 1); tell(); });
     o.addEventListener("click", () => {
@@ -527,6 +565,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
         group.querySelectorAll<HTMLElement>("[data-opt]").forEach((x) => count.set(x.dataset.opt!, 0));
         count.set(id, 1);
         render();
+        saveSoon();
         reveal();
         return;
       }
@@ -545,6 +584,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     afterPick = r;
     root.querySelectorAll(".after").forEach((l) => l.classList.toggle("on", l.contains(r)));
     render();
+    saveSoon();
   }
   afterRadios.forEach((r) => r.addEventListener("change", () => {
     if (r.value === "own") { pickAfter(afterPick); sure.showModal(); return; }
@@ -554,15 +594,28 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   root.querySelector("[data-sure-keep]")!.addEventListener("click", () => { sure.close(); pickAfter(afterRadios.find((r) => r.value === "eyes")!); });
   root.querySelector("[data-sure-own]")!.addEventListener("click", () => { sure.close(); pickAfter(afterRadios.find((r) => r.value === "own")!); });
 
-  // The business name is saved the moment it's given (a build row with no picks yet), so Mark has it even
-  // if they never book; "Book a call" later updates that same row by its code.
-  async function save(extra: Record<string, unknown> = {}) {
+  // The business name is saved the moment it's given (a build row with no picks yet), and every pick is
+  // saved a moment after it's made, named or not, so Mark sees what someone built even if they never book
+  // (Mark, December 12, 2026); "Book a call" later updates that same row by its code. Saves run one at a
+  // time so the first one's code is known before the next, or a quick second click would start a second row.
+  let saveChain: Promise<void> = Promise.resolve();
+  let saveTimer = 0;
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => { save(); }, 1500);
+  }
+  function save(extra: Record<string, unknown> = {}) {
+    clearTimeout(saveTimer);
+    saveChain = saveChain.then(() => saveNow(extra)).catch(() => {});
+    return saveChain;
+  }
+  async function saveNow(extra: Record<string, unknown>) {
     const picks: Record<string, number> = {};
     for (const [id, n] of count) if (n > 0 && id !== "pack-none") picks[id] = n;
     const after = root.querySelector<HTMLInputElement>("[data-after]:checked")!.value;
     const website = root.querySelector<HTMLInputElement>("[data-web]")!.value.trim();
     try {
-      const r = await fetch("/api/hq-build", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, business, first, website, picks, after, ...extra }) });
+      const r = await fetch("/api/hq-build", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, business, first, website, picks, after, ...extra }), signal: AbortSignal.timeout(8000) });
       if (r.ok) code = (await r.json()).code || code;
     } catch {}
   }
