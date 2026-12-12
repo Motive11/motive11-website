@@ -107,7 +107,7 @@ export const GROUPS: Group[] = [
     line: "Email and texts from the same place as the work.",
     options: [
       { id: "email", name: "Quotes and invoices from your own email address", line: "They arrive from you@yourbusiness.com instead of a no-reply address, so when a customer answers, it comes to you.", price: 1000, days: 0.5 },
-      { id: "texting", name: "Text customers from your HQ", line: "Send and get texts on your business number, kept with the customer's job. Phone carriers take a few weeks to approve a business number.", price: 2500, days: 1.5, monthly: 12, monthlyNote: "plus texts sent", screen: "Messages" },
+      { id: "texting", name: "Text customers from your HQ", line: "Send and get texts on your business number, kept with the customer's job. Phone carriers take a few weeks to approve a business number, and texting costs about $12 a month plus about a cent a text.", price: 5000, days: 3, monthly: 12, monthlyNote: "plus texts sent", screen: "Messages" },
       { id: "drafts", name: "AI drafts your email replies", line: "Your inbox is read for you, and a reply is drafted for each email that needs one. You read it, fix it if you want, and send.", price: 3500, days: 2, monthly: 10, screen: "Drafts" },
       { id: "calendar", name: "Your HQ on your Google or Outlook calendar", line: "Jobs and appointments from your HQ show up on the calendar you already check.", price: 1000, days: 1 },
     ],

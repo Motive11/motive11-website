@@ -127,7 +127,6 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
           <p class="eb-sub" data-e-when></p>
           <button type="button" class="btn" data-ready-end>Ready to build? Book a call</button>
           <button type="button" class="eb-peek" data-peek>See your HQ</button>
-          <button type="button" class="link reset" data-reset hidden>Clear all and start over</button>
         </div>
       </div>
 
@@ -152,11 +151,12 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     </div>
 
     <div class="bar">
-      <div class="who"><b data-whoname>Your HQ</b><span data-sum>The base</span><button type="button" class="link reset" data-reset hidden>Clear all</button></div>
+      <div class="who"><b data-whoname>Your HQ</b><span data-sum>The base</span></div>
       <details class="price" data-brkwrap>
         <summary><span class="tot"><b data-t-build>{usd(BASE.price)}</b> to build and own</span><span class="det">Details<span class="car" aria-hidden="true"></span></span><span class="sub"><span data-t-run>~{usd(BASE.monthly)}/month to run</span> · <span data-t-me>$0/month with me</span></span></summary>
         <div class="brk">
           <div data-brk></div>
+          <button type="button" class="link reset" data-reset hidden>Clear all picks</button>
           <p class="when" data-when></p>
           <p class="three"><b>Build</b> is paid once, to Motive11. <b>To run</b> is what the services cost each month, paid in your name. <b>With me</b> is my time after go-live, if you want it.</p>
         </div>
@@ -203,8 +203,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .opt.locked:hover { border-color: var(--line); }
   .v2 .opt.nudge { animation: nudge 1.1s ease-out; }
   @keyframes nudge { 0%, 40% { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange), 0 0 0 4px color-mix(in srgb, var(--orange) 25%, transparent); } }
-  .v2 .reset { font-size: 13px; justify-self: start; margin-top: 2px; }
-  .v2 .endbar .reset { justify-self: center; margin-top: 4px; }
+  .v2 .reset { display: block; font-size: 13px; margin: 6px 0 2px; }
+  .v2 .reset[hidden] { display: none; }
   .fly { position: fixed; z-index: 60; width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #1E1E1F; display: grid; place-items: center; font-weight: 700; font-size: 18px; line-height: 1; pointer-events: none; box-shadow: 0 8px 20px -6px rgba(0,0,0,.55); }
 
   .v2 .col { padding: 44px 36px 40px; border-left: 1px solid var(--line); }
