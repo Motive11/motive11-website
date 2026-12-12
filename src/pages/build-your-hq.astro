@@ -391,15 +391,15 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   // base is always on. An industry's own screens (Conflicts, Policies, Claims) are never shown: the
   // industry pick only sets the words and the made-up company (Mark, December 8, 2026), since what goes
   // into an industry's extras isn't known well enough to sell yet.
-  const BASE_SCREENS = ["today", "tasks", "work", "calendar", "customers", "contacts", "quotes", "price-book", "reports", "ask", "knowledge", "people", "connections", "activity", "settings", "feedback", "system"];
+  const BASE_SCREENS = ["today", "tasks", "work", "calendar", "customers", "contacts", "reports", "ask", "knowledge", "people", "connections", "activity", "settings", "feedback", "system"];
   // An option that adds a screen turns it on here, and its first key is what the preview opens. Bookings,
   // links, testimonials, visitors, website, and messages are demo-only screens in the starter. Time with
   // me and after go-live have no screen on purpose.
   const PICK_SCREENS: Record<string, string[]> = {
-    leads: ["leads", "close-rate"], forms: ["leads"], approve: ["quotes"], followup: ["quotes"], reviews: ["testimonials"],
+    leads: ["leads", "close-rate"], forms: ["leads"], quotes: ["quotes", "price-book"], approve: ["quotes"], followup: ["quotes"], reviews: ["testimonials"],
     invoices: ["invoices"], cards: ["invoices"], reminders: ["invoices"],
     feeds: ["bank-accounts"], sorted: ["transactions"], pnl: ["cash-flow"], revenue: ["reports"], projections: ["projections"], history: ["transactions"],
-    email: ["quotes"], texting: ["messages"], drafts: ["drafts"], calendar: ["calendar"],
+    portal: ["my"], email: ["connections"], texting: ["messages"], drafts: ["drafts"], calendar: ["calendar"],
     crew: ["people"], import: ["customers"],
     traffic: ["analytics", "visitors"], metrics: ["metrics"], report: ["reports"],
     booking: ["bookings"], links: ["links"], testimonials: ["testimonials"], othertool: ["connections"],
@@ -409,10 +409,11 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   // and boxes the real thing in the sample business (Mark, December 12, 2026). `spot` names a `data-spot`
   // in the starter; `go` is a section key or one of the few deeper pages the starter's layout builds
   // itself (quote-approved, quote-sent, calendar-coming). A pack without that element flashes the menu
-  // link instead, and the law, insurance, and surveying packs have no Quotes at all, so the two quote
-  // spotlights show only in home services.
+  // link instead: the surveying demo has no sample quotes, so Quotes shows nothing there, and the insurance
+  // demo has no unanswered quote for the follow-up spotlight.
   const PICK_SPOTS: Record<string, { go: string; spot: string }> = {
     forms: { go: "leads", spot: "lead-form" },
+    portal: { go: "people", spot: "customer-logins" },
     approve: { go: "quote-approved", spot: "quote-approved" },
     followup: { go: "quote-sent", spot: "quote-sent" },
     cards: { go: "invoices", spot: "invoices-paid" },

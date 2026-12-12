@@ -30,23 +30,28 @@ export type Group = { id: string; name: string; line: string; one?: boolean; opt
 
 export const BASE = {
   price: pricing.build.rate,
-  days: 8,
+  days: 6,
   // List prices checked December 12, 2026: Vercel Pro $20, Supabase Pro $25 plus about $10 for the test copy
   // of the database, Postmark $15. AI use is on top, capped by the business.
   monthly: 70,
   monthlyNote: "Hosting, database, and email, plus AI use you cap yourself",
+  // The same in every industry (Mark, December 12, 2026): what every business uses, named piece by piece so
+  // nobody finds a surprise in the preview. Quotes and the customer login are picks, because not every
+  // business has either.
   includes: [
-    { b: "Your work in one place", t: "jobs, customers, tasks, calendar, and quotes, set up the way your business works" },
+    { b: "Your work in one place", t: "your jobs and where each one stands, customers and contacts, tasks, and a calendar, called what your business calls them" },
+    { b: "A Today page", t: "what needs you, your tasks, and what just happened, the minute you sign in" },
+    { b: "Notifications and search", t: "an alert when something needs you, and one search across everything" },
+    { b: "Reports on your work", t: "where your work stands, and what each job made" },
     { b: "Learning your business", t: "two 2-hour sessions where I learn how it runs and write it down, so the AI knows it too" },
-    { b: "A customer login", t: "a page where your customers see their work and quotes" },
     { b: "An AI assistant", t: "your team can ask it about anything in your HQ" },
     { b: "Your whole team", t: "a login for everyone, each seeing what they should" },
-    { b: "In your name", t: "every account set up in your name, backed up every night" },
+    { b: "Safe and in your name", t: "every account in your name, two-step sign-in, a record of who changed what, and a backup every night" },
     { b: "Training", t: "your team trained when it goes live" },
     { b: "30 days of fixes", t: "every bug after go-live fixed at no charge" },
   ],
   note: "Your HQ starts empty. To bring your customers and past work in, add \"Move your history in\" below.",
-  screens: ["Today", "Work", "Customers", "Quotes", "Tasks", "Calendar", "Ask"],
+  screens: ["Today", "Work", "Customers", "Tasks", "Calendar", "Reports", "Ask"],
 };
 
 // Asked once, with their name, before the menu (Mark, December 12, 2026): it only sets the HQ's words and
@@ -73,8 +78,9 @@ export const GROUPS: Group[] = [
     line: "From the first call to a yes.",
     options: [
       { id: "leads", name: "A lead list", line: "Every call, email, and form in one list, from first contact to won or lost, with how many you win and where they came from.", price: 2500, days: 1.5, screen: "Leads" },
-      { id: "approve", name: "Customers approve quotes from a link", line: "They open the quote on their phone and tap Approve. You see it the minute they do.", price: 1500, days: 1 },
-      { id: "followup", name: "A follow-up when a quote goes quiet", line: "A quote sits a few days with no answer, and a follow-up is drafted for you to send.", price: 1000, days: 0.5 },
+      { id: "quotes", name: "Quotes and a price book", line: "Build a quote from your own price list in a few minutes, send it, and see which ones are still waiting on an answer.", price: 2500, days: 1.5, screen: "Quotes", unlock: "Add quotes above to unlock these" },
+      { id: "approve", name: "Customers approve quotes from a link", line: "They open the quote on their phone and tap Approve. You see it the minute they do.", price: 1500, days: 1, needs: "quotes" },
+      { id: "followup", name: "A follow-up when a quote goes quiet", line: "A quote sits a few days with no answer, and a follow-up is drafted for you to send.", price: 1000, days: 0.5, needs: "quotes" },
       { id: "reviews", name: "A review request when a job is done", line: "When a job is marked done, a review request with your Google link is drafted, ready to send.", price: 1000, days: 0.5 },
     ],
   },
@@ -104,9 +110,10 @@ export const GROUPS: Group[] = [
   {
     id: "talk",
     name: "Talking to customers",
-    line: "Email and texts from the same place as the work.",
+    line: "Email, texts, and a login of their own, from the same place as the work.",
     options: [
-      { id: "email", name: "Quotes and invoices from your own email address", line: "They arrive from you@yourbusiness.com instead of a no-reply address, so when a customer answers, it comes to you.", price: 1000, days: 0.5 },
+      { id: "portal", name: "A login for your customers", line: "Customers sign in to see their work and where it stands, and anything waiting on them, like a quote to approve or an invoice to pay.", price: 2500, days: 1.5, screen: "Customer login" },
+      { id: "email", name: "Email from your own address", line: "Quotes, invoices, and anything else your HQ sends arrive from you@yourbusiness.com instead of a no-reply address, so when a customer answers, it comes to you.", price: 1000, days: 0.5 },
       { id: "texting", name: "Text customers from your HQ", line: "Send and get texts on your business number, kept with the customer's job. Phone carriers take a few weeks to approve a business number, and texting costs about $12 a month plus about a cent a text.", price: 5000, days: 3, monthly: 12, monthlyNote: "plus texts sent", screen: "Messages" },
       { id: "drafts", name: "AI drafts your email replies", line: "Your inbox is read for you, and a reply is drafted for each email that needs one. You read it, fix it if you want, and send.", price: 3500, days: 2, monthly: 10, screen: "Drafts" },
       { id: "calendar", name: "Your HQ on your Google or Outlook calendar", line: "Jobs and appointments from your HQ show up on the calendar you already check.", price: 1000, days: 1 },
