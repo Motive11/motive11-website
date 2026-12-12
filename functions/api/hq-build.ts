@@ -20,7 +20,7 @@
  */
 import { mayTrack } from "../_shared/no-track";
 import { fromThisSite } from "../_shared/same-site";
-import { BASE, GROUPS, AFTER, PACE } from "../../src/lib/hq-menu";
+import { BASE, GROUPS, INDUSTRY, AFTER, PACE } from "../../src/lib/hq-menu";
 
 interface Env {
   DB?: D1Database;
@@ -30,7 +30,7 @@ interface Env {
 // backstop, high enough that a burst from one source can't lock out everyone else's saves.
 const HOURLY_CAP = 1000;
 const VISITOR_HOURLY_CAP = 20;
-const OPTIONS = new Map(GROUPS.flatMap((g) => g.options.map((o) => [o.id, { ...o, group: g.id, one: !!g.one }] as const)));
+const OPTIONS = new Map([INDUSTRY, ...GROUPS].flatMap((g) => g.options.map((o) => [o.id, { ...o, group: g.id, one: !!g.one }] as const)));
 
 const json = (body: object, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -118,7 +118,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     running += o.monthly ?? 0;
     days += o.days * n;
   }
-  // A money item without the bank feed it reads from can't be built, so the feed is added the way the page adds it.
+  // The page won't let a locked item be picked, but a post could still carry one; add what it needs rather than price a build that can't exist.
   for (const id of Object.keys(picks)) {
     const need = OPTIONS.get(id)!.needs;
     if (need && !picks[need]) {

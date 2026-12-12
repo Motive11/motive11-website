@@ -9,7 +9,8 @@
 // embed origins and demo.motive11.com in this site's frame-src (public/_headers). Locally the page points
 // at the starter on port 3011.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { BASE, GROUPS, AFTER, GUARANTEE, RUN_IT_YOURSELF } from "../lib/hq-menu";
+import { BASE, GROUPS, INDUSTRY, AFTER, GUARANTEE, RUN_IT_YOURSELF } from "../lib/hq-menu";
+const byId = new Map(GROUPS.flatMap((g) => g.options).map((o) => [o.id, o]));
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 // The middle option is the default (Mark, December 11, 2026): they arrive assuming support, and $0 asks first.
 const DEFAULT_AFTER = "eyes";
@@ -46,6 +47,9 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
           <label><span>Your first name</span><input type="text" data-first autocomplete="given-name" maxlength="30" placeholder="Nate" /></label>
           <label><span>Business name</span><input type="text" data-biz autocomplete="organization" maxlength="60" placeholder="Carver Heating & Air" /></label>
           <label><span>Website</span><input type="text" data-web autocomplete="url" inputmode="url" maxlength="200" placeholder="carverheating.com" /></label>
+          <fieldset class="inds"><legend>Your industry <small>(changes the words, not the price)</small></legend>
+            {INDUSTRY.options.map((o) => <button type="button" class="ind" data-ind={o.id} aria-pressed={o.id === "pack-none" ? "true" : "false"}>{o.id === "pack-none" ? "Something else" : o.name}</button>)}
+          </fieldset>
           <button type="button" class="btn" data-personalize>Personalize my HQ</button>
           <button type="button" class="skip" data-skip>Skip, don't personalize</button>
         </div>
@@ -72,10 +76,12 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
         </div>
 
         {GROUPS.map((g) => (
-          <div class="grp" data-group={g.id} data-one={g.one ? "1" : ""}>
+          <div class="grp" data-group={g.id}>
             <h2>{g.name}</h2>
             <p class="gl">{g.line}</p>
             {g.options.map((o, i) => (
+              <>
+              {o.needs && g.options[i - 1]?.needs !== o.needs && <p class="lockline" data-lockline={o.needs}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{byId.get(o.needs)?.unlock}</p>}
               <div class="opt" data-opt={o.id} data-needs={o.needs} data-price={o.price} data-monthly={o.monthly ?? 0} data-max={o.max ?? 1} data-label={o.name} data-days={o.days}>
                 <div class="txt"><b>{o.name}</b><span>{o.line}</span></div>
                 <div class="ctl">
@@ -85,6 +91,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
                   ) : null}
                 </div>
               </div>
+              </>
             ))}
           </div>
         ))}
@@ -120,6 +127,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
           <p class="eb-sub" data-e-when></p>
           <button type="button" class="btn" data-ready-end>Ready to build? Book a call</button>
           <button type="button" class="eb-peek" data-peek>See your HQ</button>
+          <button type="button" class="link reset" data-reset hidden>Clear all and start over</button>
         </div>
       </div>
 
@@ -144,7 +152,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     </div>
 
     <div class="bar">
-      <div class="who"><b data-whoname>Your HQ</b><span data-sum>The base</span></div>
+      <div class="who"><b data-whoname>Your HQ</b><span data-sum>The base</span><button type="button" class="link reset" data-reset hidden>Clear all</button></div>
       <details class="price" data-brkwrap>
         <summary><span class="tot"><b data-t-build>{usd(BASE.price)}</b> to build and own</span><span class="det">Details<span class="car" aria-hidden="true"></span></span><span class="sub"><span data-t-run>~{usd(BASE.monthly)}/month to run</span> · <span data-t-me>$0/month with me</span></span></summary>
         <div class="brk">
@@ -181,6 +189,22 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .cap { margin: 0; font-size: 13px; color: var(--faint); text-align: center; max-width: 620px; flex: none; }
   .v2 .toast { position: absolute; bottom: 64px; left: 50%; transform: translate(-50%, 8px); z-index: 2; padding: 8px 14px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
   .v2 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .v2 .toast.act { pointer-events: auto; }
+  .v2 .toast button { margin-left: 10px; border: 0; background: none; color: var(--orange); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+  .v2 .inds { border: 0; padding: 0; margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
+  .v2 .inds legend { padding: 0; margin-bottom: 7px; font-size: 14px; color: var(--muted); }
+  .v2 .inds legend small { color: var(--faint); font-size: 13px; }
+  .v2 .ind { border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+  .v2 .ind:hover { border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
+  .v2 .ind[aria-pressed="true"] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+  .v2 .lockline { margin: 4px 0 9px; font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+  .v2 .lockline.open { display: none; }
+  .v2 .opt.locked { opacity: .42; cursor: not-allowed; }
+  .v2 .opt.locked:hover { border-color: var(--line); }
+  .v2 .opt.nudge { animation: nudge 1.1s ease-out; }
+  @keyframes nudge { 0%, 40% { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange), 0 0 0 4px color-mix(in srgb, var(--orange) 25%, transparent); } }
+  .v2 .reset { font-size: 13px; justify-self: start; margin-top: 2px; }
+  .v2 .endbar .reset { justify-self: center; margin-top: 4px; }
   .fly { position: fixed; z-index: 60; width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #1E1E1F; display: grid; place-items: center; font-weight: 700; font-size: 18px; line-height: 1; pointer-events: none; box-shadow: 0 8px 20px -6px rgba(0,0,0,.55); }
 
   .v2 .col { padding: 44px 36px 40px; border-left: 1px solid var(--line); }
@@ -350,7 +374,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 </style>
 
 <script>
-  import { BASE, PACE } from "../lib/hq-menu";
+  import { BASE, PACE, INDUSTRY } from "../lib/hq-menu";
+  const INDUSTRY_NAMES: Record<string, string> = Object.fromEntries(INDUSTRY.options.map((o) => [o.id, o.name]));
 
   // The demos are the starter's made-up showcase companies (AIOS entities/motive11/showcase), one per
   // industry pack, with Halden Roofing standing in when no industry is picked. Locally, the starter runs
@@ -421,7 +446,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   let pending: string | undefined;
   let viewScale = 1;
   let flyFrom: HTMLElement | null = null;
-  let pulled = "";
+  let industry = "pack-none";
   const ORANGE = getComputedStyle(document.documentElement).getPropertyValue("--orange").trim();
 
   const win = document.createElement("div");
@@ -529,6 +554,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 
   let toastTimer = 0;
   function say(text: string) {
+    toast.classList.remove("act");
     toast.textContent = text;
     toast.classList.add("on");
     clearTimeout(toastTimer);
@@ -538,7 +564,6 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   function render() {
     let build = BASE.price, run = BASE.monthly, days = BASE.days, added = 0;
     const lines: [string, number][] = [["Base HQ", BASE.price]];
-    let industry = "";
     for (const o of opts) {
       const n = count.get(o.dataset.opt!)!;
       o.classList.toggle("on", n > 0);
@@ -549,9 +574,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
       build += price;
       run += Number(o.dataset.monthly);
       days += Number(o.dataset.days) * n;
-      if (o.closest<HTMLElement>("[data-group]")!.dataset.one === "1") {
-        if (o.dataset.opt !== "pack-none") industry = o.dataset.label!;
-      } else added += n;
+      added += n;
       if (price) lines.push([o.dataset.label! + (n > 1 ? ` x${n}` : ""), price]);
     }
     const checked = root.querySelector<HTMLInputElement>("[data-after]:checked")!;
@@ -566,38 +589,37 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     root.querySelector("[data-e-build]")!.textContent = usd(build);
     root.querySelector("[data-e-sub]")!.textContent = `~${usd(run)}/month to run · ${usd(me)}/month with me`;
     root.querySelector("[data-e-when]")!.textContent = `Live in about ${lo} to ${hi} weeks`;
-    const parts = [industry || "The base", added ? `${added} add-on${added > 1 ? "s" : ""}` : "", afterName, `live in about ${lo} to ${hi} weeks`].filter(Boolean);
+    for (const o of opts) o.classList.toggle("locked", !!o.dataset.needs && !count.get(o.dataset.needs));
+    root.querySelectorAll<HTMLElement>("[data-lockline]").forEach((l) => l.classList.toggle("open", !!count.get(l.dataset.lockline!)));
+    root.querySelectorAll<HTMLElement>("[data-reset]").forEach((b) => (b.hidden = !added));
+    const parts = [industry !== "pack-none" ? INDUSTRY_NAMES[industry] : "The base", added ? `${added} add-on${added > 1 ? "s" : ""}` : "", afterName, `live in about ${lo} to ${hi} weeks`].filter(Boolean);
     root.querySelector("[data-sum]")!.textContent = parts.join(" · ");
     root.querySelector("[data-brk]")!.innerHTML = lines.map(([k, v]) => `<div><span>${esc(k)}</span><span>${usd(v)}</span></div>`).join("");
   }
 
   for (const o of opts) {
     const id = o.dataset.opt!, max = Number(o.dataset.max);
-    const group = o.closest<HTMLElement>("[data-group]")!;
-    const one = group.dataset.one === "1";
-    const reveal = () => {
-      if (one) useDemo(DEMOS[id] ?? DEMOS["pack-none"], "today");
-      else {
-        flyFrom = o;
-        const at = PICK_SPOTS[id];
-        tell(at?.go ?? PICK_SCREENS[id]?.[0], true, at?.spot);
-      }
-      const withFeed = !one && pulled;
-      pulled = "";
-      if (withFeed) say(`Added: ${o.dataset.label}, plus connecting your accounts`);
-      else if (Number(o.dataset.price)) say(`Added: ${o.dataset.label}`);
-      else if (one && id !== "pack-none") say("Showing a made-up business like yours");
-    };
-    // The money items all read from the bank feed, so picking one picks the feed, and dropping the feed
-    // drops them; the server applies the same rule (functions/api/hq-build.ts).
     const needs = o.dataset.needs;
+    const reveal = () => {
+      flyFrom = o;
+      const at = PICK_SPOTS[id];
+      tell(at?.go ?? PICK_SCREENS[id]?.[0], true, at?.spot);
+      if (Number(o.dataset.price)) say(`Added: ${o.dataset.label}`);
+    };
+    // A locked item points at what unlocks it instead of quietly adding both (Mark, December 12, 2026:
+    // he didn't want anyone picking one and only then finding out it needs another).
+    const locked = () => {
+      if (!needs || count.get(needs)) return false;
+      const parent = opts.find((x) => x.dataset.opt === needs)!;
+      parent.classList.remove("nudge");
+      void parent.offsetWidth;
+      parent.classList.add("nudge");
+      parent.scrollIntoView({ behavior: "smooth", block: "center" });
+      say(`Pick "${parent.dataset.label}" first`);
+      return true;
+    };
     const set = (n: number) => {
       count.set(id, Math.max(0, Math.min(max, n)));
-      pulled = "";
-      if (count.get(id) && needs && !count.get(needs)) {
-        count.set(needs, 1);
-        pulled = opts.find((x) => x.dataset.opt === needs)!.dataset.label!;
-      }
       if (!count.get(id)) {
         const gone = opts.filter((x) => x.dataset.needs === id && count.get(x.dataset.opt!));
         gone.forEach((x) => count.set(x.dataset.opt!, 0));
@@ -606,22 +628,40 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
       render();
       saveSoon();
     };
-    o.querySelector("[data-plus]")?.addEventListener("click", (e) => { e.stopPropagation(); const was = count.get(id)!; set(was + 1); if (!was) reveal(); });
+    o.querySelector("[data-plus]")?.addEventListener("click", (e) => { e.stopPropagation(); if (locked()) return; const was = count.get(id)!; set(was + 1); if (!was) reveal(); });
     o.querySelector("[data-minus]")?.addEventListener("click", (e) => { e.stopPropagation(); set(count.get(id)! - 1); tell(); });
     o.addEventListener("click", () => {
-      if (one) {
-        group.querySelectorAll<HTMLElement>("[data-opt]").forEach((x) => count.set(x.dataset.opt!, 0));
-        count.set(id, 1);
-        render();
-        saveSoon();
-        reveal();
-        return;
-      }
+      if (locked()) return;
       const was = count.get(id)!;
       set(max > 1 ? was + 1 : was ? 0 : 1);
       if (!was) reveal(); else tell();
     });
   }
+
+  // Clear all keeps who they are (name, logo, industry) and empties the menu, with an undo for a slip.
+  function clearAll() {
+    const before = new Map(count);
+    const afterBefore = afterPick;
+    for (const k of count.keys()) count.set(k, 0);
+    pickAfter(afterRadios.find((r) => r.defaultChecked) ?? afterPick);
+    render();
+    saveSoon();
+    tell("today");
+    toast.innerHTML = "Cleared everything you picked <button type=\"button\">Undo</button>";
+    toast.classList.add("on", "act");
+    clearTimeout(toastTimer);
+    toast.querySelector("button")!.addEventListener("click", () => {
+      for (const [k, v] of before) count.set(k, v);
+      pickAfter(afterBefore);
+      render();
+      saveSoon();
+      tell("today");
+      toast.classList.remove("on", "act");
+    });
+    toastTimer = window.setTimeout(() => toast.classList.remove("on", "act"), 5000);
+  }
+  root.querySelectorAll("[data-reset]").forEach((b) => b.addEventListener("click", clearAll));
+
   // Picking "You maintain it" asks first, with everything it hands them; until they confirm, the previous
   // pick stays. Escape or the close button keeps the previous pick too.
   const afterRadios = [...root.querySelectorAll<HTMLInputElement>("[data-after]")];
@@ -659,7 +699,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   }
   async function saveNow(extra: Record<string, unknown>) {
     const picks: Record<string, number> = {};
-    for (const [id, n] of count) if (n > 0 && id !== "pack-none") picks[id] = n;
+    for (const [id, n] of count) if (n > 0) picks[id] = n;
+    if (industry !== "pack-none") picks[industry] = 1;
     const after = root.querySelector<HTMLInputElement>("[data-after]:checked")!.value;
     const website = root.querySelector<HTMLInputElement>("[data-web]")!.value.trim();
     try {
@@ -840,6 +881,14 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     await sleep(800);
     start(name);
   }
+  // The industry shows at once, beside the questions, so they see a business like theirs before they type.
+  root.querySelectorAll<HTMLElement>("[data-ind]").forEach((b) => b.addEventListener("click", () => {
+    industry = b.dataset.ind!;
+    root.querySelectorAll<HTMLElement>("[data-ind]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    useDemo(DEMOS[industry] ?? DEMOS["pack-none"], "today");
+    render();
+    saveSoon();
+  }));
   root.querySelector("[data-personalize]")!.addEventListener("click", () => { personalize(); });
   for (const el of [firstInput, bizInput, webInput]) el.addEventListener("keydown", (e) => { if (e.key === "Enter") personalize(); });
   root.querySelector("[data-skip]")!.addEventListener("click", () => { first = ""; brand = { logo: "", tone: "clear", accent: "" }; start(""); });

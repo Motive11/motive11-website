@@ -20,8 +20,10 @@ export type Option = {
   screen?: string;
   max?: number;
   unit?: string;
-  // Picking this one also picks `needs` (the Your money items all read from the bank feed).
+  // Can't be picked until `needs` is (card payments need invoices; the money items need the bank feed).
   needs?: string;
+  // On the option others need: the line shown over them while they are locked.
+  unlock?: string;
 };
 
 export type Group = { id: string; name: string; line: string; one?: boolean; options: Option[] };
@@ -47,20 +49,24 @@ export const BASE = {
   screens: ["Today", "Work", "Customers", "Quotes", "Tasks", "Calendar", "Ask"],
 };
 
-export const GROUPS: Group[] = [
-  {
-    id: "industry",
-    name: "Your industry",
-    line: "Pick the closest. Your HQ talks the way your business does, and the preview beside you switches to a business like yours. It doesn't change the price.",
-    one: true,
-    options: [
+// Asked once, with their name, before the menu (Mark, December 12, 2026): it only sets the HQ's words and
+// which made-up business the preview shows, never the price, so it doesn't belong among the things they buy.
+// Saved with the build as a pick so Mark sees who is looking.
+export const INDUSTRY: Group = {
+  id: "industry",
+  name: "Your industry",
+  line: "",
+  one: true,
+  options: [
       { id: "pack-home", name: "Home services", line: "Jobs, homeowners, and crews.", price: 0, days: 0 },
       { id: "pack-law", name: "Law firms", line: "Matters, clients, and intake.", price: 0, days: 0 },
       { id: "pack-insurance", name: "Insurance agencies", line: "Accounts, renewals, and service requests.", price: 0, days: 0 },
       { id: "pack-survey", name: "Surveying and engineering", line: "Projects, clients, and proposals.", price: 0, days: 0 },
       { id: "pack-none", name: "A different industry", line: "Your words for your work, set when we start.", price: 0, days: 0 },
-    ],
-  },
+  ],
+};
+
+export const GROUPS: Group[] = [
   {
     id: "sales",
     name: "Winning work",
@@ -77,17 +83,17 @@ export const GROUPS: Group[] = [
     name: "Getting paid",
     line: "Invoices out, money in.",
     options: [
-      { id: "invoices", name: "Invoices from your HQ", line: "Turn a finished job into an invoice in a click, and see what's paid and what's late.", price: 2500, days: 1.5, screen: "Invoices" },
-      { id: "cards", name: "Customers pay invoices by card", line: "A Pay button on every invoice, paid into your own card account. The card fees come out of each payment.", price: 1500, days: 1, monthlyNote: "plus card fees" },
-      { id: "reminders", name: "Reminders on late invoices", line: "An invoice goes past due, and a polite reminder is drafted for you to send.", price: 750, days: 0.5 },
+      { id: "invoices", name: "Invoices from your HQ", line: "Turn a finished job into an invoice in a click, and see what's paid and what's late.", price: 2500, days: 1.5, screen: "Invoices", unlock: "Add invoices above to unlock these" },
+      { id: "cards", name: "Customers pay invoices by card", line: "A Pay button on every invoice, paid into your own card account. The card fees come out of each payment.", price: 1500, days: 1, monthlyNote: "plus card fees", needs: "invoices" },
+      { id: "reminders", name: "Reminders on late invoices", line: "An invoice goes past due, and a polite reminder is drafted for you to send.", price: 750, days: 0.5, needs: "invoices" },
     ],
   },
   {
     id: "money",
     name: "Your money",
-    line: "Know your numbers without waiting on a bookkeeper. Works with most US banks and cards; I check yours before we start.",
+    line: "Know your numbers without waiting on a bookkeeper or doing it by hand yourself. Works with most US banks and cards; I check yours before we start.",
     options: [
-      { id: "feeds", name: "Your bank and card accounts, connected", line: "Every account's balance in one place, updated every day. Everything else here reads from it. The bank-feed service is $1.50 a month, in your name.", price: 1500, days: 1, monthly: 1.5, monthlyNote: "the bank-feed service", screen: "Accounts" },
+      { id: "feeds", name: "Your bank and card accounts, connected", line: "Every account's balance in one place, updated every day. Everything else here reads from it. The bank-feed service is $1.50 a month, in your name.", price: 1500, days: 1, monthly: 1.5, monthlyNote: "the bank-feed service", screen: "Accounts", unlock: "Connect your accounts above to unlock these" },
       { id: "sorted", name: "Every transaction, sorted", line: "Each charge and deposit sorted into your categories, with a page to fix any it gets wrong.", price: 2500, days: 1.5, screen: "Transactions", needs: "feeds" },
       { id: "pnl", name: "Cash flow and profit and loss", line: "Money in and out by month, your profit and loss, and the printable reports your accountant asks for.", price: 1500, days: 1, screen: "Cash Flow", needs: "feeds" },
       { id: "revenue", name: "Who pays you the most", line: "Revenue by customer: who your best customers are, and how that's changing.", price: 750, days: 0.5, needs: "feeds" },
