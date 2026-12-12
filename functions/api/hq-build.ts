@@ -9,6 +9,10 @@
  * ledger ID (the m11v cookie /api/v sets) is kept so the build joins their journey, except where the
  * ledger may not track (Europe, Quebec, unknown), where it is left out.
  *
+ * A build that carries a business name is also a hand raised, so it gets one row in inbound_leads
+ * (source "hq-build", its code in the payload), which puts it on Work HQ's Leads tab and is what the
+ * AIOS HQ Build Alert task DMs Mark about. A rename updates that row while it is still "new".
+ *
  * Needs the DB binding (production only; the hq_builds table is in AIOS state/schema.sql and is
  * created in D1 at launch). With no binding it still answers with a code, so the page works locally.
  */
@@ -46,6 +50,43 @@ async function ipKeyOf(request: Request): Promise<string> {
   const day = new Date().toISOString().slice(0, 10);
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`hq-build:${day}:${ip}`));
   return [...new Uint8Array(digest).slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Same table and payload shape the booking Worker writes (state/booking-worker/src/leads.js), and
+// never allowed to fail the save: a Leads outage must not cost the visitor their build.
+async function logLead(env: Env, request: Request, code: string, business: string, first: string | null, domain: string | null) {
+  if (!env.DB) return;
+  try {
+    const renamed = await env.DB.prepare(
+      `UPDATE inbound_leads SET company = ?, name = COALESCE(?, name), website = COALESCE(?, website)
+       WHERE source = 'hq-build' AND json_extract(payload, '$.code') = ? AND status = 'new'
+         AND (company IS NOT ? OR name IS NOT COALESCE(?, name) OR website IS NOT COALESCE(?, website))`,
+    ).bind(business, first, domain, code, business, first, domain).run();
+    let changed = renamed.meta.changes > 0;
+    if (!changed) {
+      const payload: Record<string, unknown> = { code };
+      if (mayTrack(request) === true) {
+        const cf = (request as unknown as { cf?: Record<string, unknown> }).cf ?? {};
+        const s = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v).trim() : "");
+        const location = [s(cf.city), s(cf.region), s(cf.country)].filter(Boolean).join(", ");
+        const network = [s(cf.asn) && `AS${s(cf.asn)}`, s(cf.asOrganization)].filter(Boolean).join(" ");
+        if (location || network) payload._meta = { ...(location && { location }), ...(network && { network }) };
+      }
+      const added = await env.DB.prepare(
+        `INSERT INTO inbound_leads (received_at, source, name, company, website, payload, status)
+         SELECT datetime('now'), 'hq-build', ?, ?, ?, ?, 'new'
+         WHERE NOT EXISTS (SELECT 1 FROM inbound_leads WHERE source = 'hq-build' AND json_extract(payload, '$.code') = ?)`,
+      ).bind(first, business, domain, JSON.stringify(payload), code).run();
+      changed = added.meta.changes > 0;
+    }
+    if (changed) {
+      await env.DB.prepare(
+        "INSERT INTO live_versions (tbl, v) VALUES ('inbound_leads', 1) ON CONFLICT(tbl) DO UPDATE SET v = v + 1",
+      ).run();
+    }
+  } catch (e) {
+    console.error("hq-build lead log failed", e);
+  }
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -88,7 +129,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
          running = ?, me = ?, weeks = ?, ready_at = CASE WHEN ? THEN datetime('now') ELSE ready_at END
        WHERE id = ? AND created_at > datetime('now', '-2 days')`,
     ).bind(business, first, domainOf(body.website), JSON.stringify(picks), after.id, build, running, after.monthly, weeks, ready ? 1 : 0, given).run();
-    if (done.meta.changes) return json({ code: given, build, running, me: after.monthly, weeks });
+    if (done.meta.changes) {
+      if (business) await logLead(env, request, given, business, first, domainOf(body.website));
+      return json({ code: given, build, running, me: after.monthly, weeks });
+    }
   }
 
   const code = crypto.randomUUID().replace(/-/g, "").slice(0, 8);
@@ -105,6 +149,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       `INSERT INTO hq_builds (id, visitor_id, business, first_name, domain, picks, after, build, running, me, weeks, ready_at, ip_key)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CASE WHEN ? THEN datetime('now') END, ?)`,
     ).bind(code, visitor, business, first, domainOf(body.website), JSON.stringify(picks), after.id, build, running, after.monthly, weeks, ready ? 1 : 0, ipKey).run();
+    if (business) await logLead(env, request, code, business, first, domainOf(body.website));
   }
   return json({ code, build, running, me: after.monthly, weeks });
 };

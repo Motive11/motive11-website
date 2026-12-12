@@ -14,10 +14,11 @@ his content, and builders; this site links there and never copies its prices.
 - Pages Functions in `functions/api/`: `v.ts`, the visitor ledger (below); `newsletter.ts`, which checks
   Turnstile (the `motive11.com` widget) and subscribes the person in Szymanski Media's Bento with
   `audience:operator`, never asking (`functions/_shared/bento.ts` is a copy of markszymanski.co's; fix a
-  Bento quirk in both); `demo-request.ts`, which queues a demo for the AIOS Demo Builder; `roadmap.ts`,
-  which saves a finished `/roadmap` quiz; and `hq-build.ts`, which saves a `/build-your-hq` build and
-  returns the code its booking carries. The last two write D1 tables (`roadmaps`, `hq_builds`) defined
-  in AIOS `state/schema.sql`
+  Bento quirk in both); `demo-request.ts`, which queues a demo for the AIOS Demo Builder; and
+  `hq-build.ts`, which saves a `/build-your-hq` build (D1 `hq_builds`, defined in AIOS
+  `state/schema.sql`) and returns the code its booking carries. A build with a business name also gets
+  one `inbound_leads` row (source `hq-build`), which puts it on Work HQ's Leads tab and is what the AIOS
+  `HQ Build Alert` task DMs Mark about
 - **The price menu is `src/lib/hq-menu.ts`.** `/build-your-hq` renders it and `hq-build.ts`
   recomputes totals from it, so a price lives there and nowhere else. The page frames the real demo
   HQ (the aios-starter repo in demo mode, one made-up company per industry) and tells it the picked
