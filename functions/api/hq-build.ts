@@ -119,14 +119,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     days += o.days * n;
   }
   // The page won't let a locked item be picked, but a post could still carry one; add what it needs rather than price a build that can't exist.
-  for (const id of Object.keys(picks)) {
-    const need = OPTIONS.get(id)!.needs;
+  const queue = Object.keys(picks);
+  while (queue.length) {
+    const need = OPTIONS.get(queue.pop()!)!.needs;
     if (need && !picks[need]) {
       const o = OPTIONS.get(need)!;
       picks[need] = 1;
       build += o.price;
       running += o.monthly ?? 0;
       days += o.days;
+      queue.push(need);
     }
   }
   running = Math.round(running);

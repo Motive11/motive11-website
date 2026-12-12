@@ -11,6 +11,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { BASE, GROUPS, INDUSTRY, AFTER, GUARANTEE, RUN_IT_YOURSELF } from "../lib/hq-menu";
 const byId = new Map(GROUPS.flatMap((g) => g.options).map((o) => [o.id, o]));
+const cats = [...new Set(INDUSTRY.options.filter((o) => o.cat).map((o) => o.cat!))];
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 // The middle option is the default (Mark, December 11, 2026): they arrive assuming support, and $0 asks first.
 const DEFAULT_AFTER = "eyes";
@@ -47,9 +48,13 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
           <label><span>Your first name</span><input type="text" data-first autocomplete="given-name" maxlength="30" placeholder="Nate" /></label>
           <label><span>Business name</span><input type="text" data-biz autocomplete="organization" maxlength="60" placeholder="Carver Heating & Air" /></label>
           <label><span>Website</span><input type="text" data-web autocomplete="url" inputmode="url" maxlength="200" placeholder="carverheating.com" /></label>
-          <fieldset class="inds"><legend>Your industry <small>(changes the words, not the price)</small></legend>
-            {INDUSTRY.options.map((o) => <button type="button" class="ind" data-ind={o.id} aria-pressed={o.id === "pack-none" ? "true" : "false"}>{o.id === "pack-none" ? "Something else" : o.name}</button>)}
-          </fieldset>
+          <label><span>Your industry <small>(changes the words, not the price)</small></span>
+            <select data-ind>
+              <option value="pack-none" selected>Pick yours, or skip it</option>
+              {cats.map((c) => <optgroup label={c}>{INDUSTRY.options.filter((o) => o.cat === c).map((o) => <option value={o.id}>{o.name}</option>)}</optgroup>)}
+              <option value="pack-none">Something else</option>
+            </select>
+          </label>
           <button type="button" class="btn" data-personalize>Personalize my HQ</button>
           <button type="button" class="skip" data-skip>Skip, don't personalize</button>
         </div>
@@ -71,6 +76,9 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 
         <div class="base">
           <div class="bh"><b>The base HQ</b><span>{usd(BASE.price)}</span></div>
+          <p class="lead"><b>{BASE.work.b}:</b></p>
+          <ul class="inc">{BASE.work.items.map((i) => <li>{i}</li>)}</ul>
+          <button type="button" class="know" data-know><b>{BASE.knowledge.b}</b><span>{BASE.knowledge.t}</span><small>See it in your HQ</small></button>
           <ul class="inc">{BASE.includes.map((i) => <li><b>{i.b}:</b> {i.t}</li>)}</ul>
           <p class="empty">{BASE.note}</p>
         </div>
@@ -191,12 +199,6 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .v2 .toast.act { pointer-events: auto; }
   .v2 .toast button { margin-left: 10px; border: 0; background: none; color: var(--orange); font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
-  .v2 .inds { border: 0; padding: 0; margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
-  .v2 .inds legend { padding: 0; margin-bottom: 7px; font-size: 14px; color: var(--muted); }
-  .v2 .inds legend small { color: var(--faint); font-size: 13px; }
-  .v2 .ind { border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
-  .v2 .ind:hover { border-color: color-mix(in srgb, var(--fg) 35%, transparent); }
-  .v2 .ind[aria-pressed="true"] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
   .v2 .lockline { margin: 4px 0 9px; font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
   .v2 .lockline.open { display: none; }
   .v2 .opt.locked { opacity: .42; cursor: not-allowed; }
@@ -243,6 +245,14 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .found.dark { background: #111; }
   @keyframes v2spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .v2 .steps li.on i { animation: none; } }
+  .v2 .base .lead { margin: 0 0 8px; font-size: 14.5px; color: var(--fg); }
+  .v2 .know { display: grid; gap: 4px; width: 100%; text-align: left; font: inherit; color: var(--muted); background: color-mix(in srgb, var(--orange) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--orange) 45%, var(--line)); border-radius: 8px; padding: 12px 14px; margin: 14px 0; cursor: pointer; font-size: 14.5px; line-height: 1.45; }
+  .v2 .know b { color: var(--fg); font-size: 15.5px; }
+  .v2 .know small { color: var(--orange); font-size: 13px; font-weight: 600; }
+  .v2 .know:hover { border-color: var(--orange); }
+  .v2 .ask select { height: 46px; padding: 0 40px 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 16px center; color: var(--fg); font: inherit; font-size: 16px; appearance: none; cursor: pointer; }
+  .v2 .ask select option, .v2 .ask select optgroup { background: var(--surface); color: var(--fg); }
+  .v2 .ask label small { color: var(--faint); font-size: 13px; }
   .v2 .empty { margin: 12px 0 0; font-size: 13.5px; color: var(--faint); }
   .v2 .grp { margin-bottom: 34px; }
   .v2 .grp h2 { font-size: 20px; margin: 0 0 3px; letter-spacing: -0.01em; }
@@ -376,17 +386,16 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 <script>
   import { BASE, PACE, INDUSTRY } from "../lib/hq-menu";
   const INDUSTRY_NAMES: Record<string, string> = Object.fromEntries(INDUSTRY.options.map((o) => [o.id, o.name]));
+  const WORDS = Object.fromEntries(INDUSTRY.options.map((o) => [o.id, o.words]));
 
   // The demos are the starter's made-up showcase companies (AIOS entities/motive11/showcase), one per
-  // industry pack, with Halden Roofing standing in when no industry is picked. Locally, the starter runs
+  // industry pack; each industry in hq-menu's INDUSTRY names its demo, Halden Roofing when none is picked. Locally, the starter runs
   // in demo mode on port 3011 of whatever host serves this page (localhost or the Tailscale address), and
   // that holds for a local build served through wrangler too, which is how /api/site-look gets tested.
   const LOCAL = /^(localhost|127\.0\.0\.1|100\.\d+\.\d+\.\d+)$/.test(location.hostname);
   const DEMO = LOCAL ? `${location.protocol}//${location.hostname}:3011` : "https://demo.motive11.com";
-  const DEMOS: Record<string, string> = {
-    "pack-none": "halden-roofing", "pack-home": "halden-roofing", "pack-law": "ashcombe-rhee",
-    "pack-insurance": "larkfield-insurance", "pack-survey": "corbett-ridge",
-  };
+  const DEMOS: Record<string, string> = Object.fromEntries(INDUSTRY.options.map((o) => [o.id, o.demo!]));
+
   // Which of the demo's screens (the starter's lib/sections.ts keys) each pick turns on. Everything in the
   // base is always on. An industry's own screens (Conflicts, Policies, Claims) are never shown: the
   // industry pick only sets the words and the made-up company (Mark, December 8, 2026), since what goes
@@ -396,8 +405,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   // links, testimonials, visitors, website, and messages are demo-only screens in the starter. Time with
   // me and after go-live have no screen on purpose.
   const PICK_SCREENS: Record<string, string[]> = {
-    leads: ["leads", "close-rate"], forms: ["leads"], quotes: ["quotes", "price-book"], approve: ["quotes"], followup: ["quotes"], reviews: ["testimonials"],
-    invoices: ["invoices"], cards: ["invoices"], reminders: ["invoices"],
+    leads: ["leads", "close-rate"], forms: ["leads"], pricebook: ["price-book"], quotes: ["quotes", "price-book"], approve: ["quotes"], followup: ["quotes"], reviews: ["testimonials"],
+    invoices: ["invoices"], cards: ["invoices"], recurring: ["recurring"],
     feeds: ["bank-accounts"], sorted: ["transactions"], pnl: ["cash-flow"], revenue: ["reports"], projections: ["projections"], history: ["transactions"],
     portal: ["my"], email: ["connections"], texting: ["messages"], drafts: ["drafts"], calendar: ["calendar"],
     crew: ["people"], import: ["customers"],
@@ -417,7 +426,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     approve: { go: "quote-approved", spot: "quote-approved" },
     followup: { go: "quote-sent", spot: "quote-sent" },
     cards: { go: "invoices", spot: "invoices-paid" },
-    reminders: { go: "invoices", spot: "invoices-late" },
+    invoices: { go: "invoices", spot: "invoice-new" },
+    recurring: { go: "recurring", spot: "recurring-plans" },
     revenue: { go: "reports", spot: "paid-by-customer" },
     email: { go: "connections", spot: "email" },
     calendar: { go: "calendar-coming", spot: "calendar-today" },
@@ -505,7 +515,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   }
   function tell(go?: string, flash = false, spot?: string) {
     if (!ready) return;
-    iframe.contentWindow?.postMessage({ type: "hq-config", ...screens(), name: business, first, ...brand, go, flash: flash && ORANGE ? ORANGE : undefined, spot: flash ? spot : undefined }, DEMO);
+    iframe.contentWindow?.postMessage({ type: "hq-config", ...screens(), words: WORDS[industry], name: business, first, ...brand, go, flash: flash && ORANGE ? ORANGE : undefined, spot: flash ? spot : undefined }, DEMO);
   }
   // The app answers with where the picked screen's menu link (or the spotlighted element) sits, and a
   // marker flies from the pick to it while the app boxes it (Mark, December 12, 2026: "something would
@@ -622,9 +632,15 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     const set = (n: number) => {
       count.set(id, Math.max(0, Math.min(max, n)));
       if (!count.get(id)) {
-        const gone = opts.filter((x) => x.dataset.needs === id && count.get(x.dataset.opt!));
-        gone.forEach((x) => count.set(x.dataset.opt!, 0));
-        if (gone.length) say(`Also removed ${gone.length === 1 ? gone[0].dataset.label : `${gone.length} items`} that need${gone.length === 1 ? "s" : ""} it`);
+        const gone: HTMLElement[] = [];
+        const drop = (parent: string) => opts.forEach((x) => {
+          if (x.dataset.needs !== parent || !count.get(x.dataset.opt!)) return;
+          count.set(x.dataset.opt!, 0);
+          gone.push(x);
+          drop(x.dataset.opt!);
+        });
+        drop(id);
+        if (gone.length) say(gone.length === 1 ? `Also removed "${gone[0].dataset.label}", which needs it` : `Also removed ${gone.length} items that need it`);
       }
       render();
       saveSoon();
@@ -883,13 +899,13 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     start(name);
   }
   // The industry shows at once, beside the questions, so they see a business like theirs before they type.
-  root.querySelectorAll<HTMLElement>("[data-ind]").forEach((b) => b.addEventListener("click", () => {
-    industry = b.dataset.ind!;
-    root.querySelectorAll<HTMLElement>("[data-ind]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  root.querySelector<HTMLSelectElement>("[data-ind]")!.addEventListener("change", (e) => {
+    industry = (e.target as HTMLSelectElement).value;
     useDemo(DEMOS[industry] ?? DEMOS["pack-none"], "today");
     render();
     saveSoon();
-  }));
+  });
+  root.querySelector("[data-know]")!.addEventListener("click", (e) => { flyFrom = e.currentTarget as HTMLElement; tell("knowledge", true, "knowledge-processes"); });
   root.querySelector("[data-personalize]")!.addEventListener("click", () => { personalize(); });
   for (const el of [firstInput, bizInput, webInput]) el.addEventListener("keydown", (e) => { if (e.key === "Enter") personalize(); });
   root.querySelector("[data-skip]")!.addEventListener("click", () => { first = ""; brand = { logo: "", tone: "clear", accent: "" }; start(""); });
