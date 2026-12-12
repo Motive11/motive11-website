@@ -102,12 +102,12 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 
         <dialog class="sure" data-sure aria-labelledby="sure-h">
           <button type="button" class="sure-x" data-sure-x aria-label="Close">&times;</button>
-          <h2 id="sure-h">Running it yourself means all of this is yours</h2>
+          <h2 id="sure-h">If you maintain it yourself, all of this is your responsibility</h2>
           <ul class="sure-list">{RUN_IT_YOURSELF.map((x) => <li>{x}</li>)}</ul>
-          <p>Or I keep an eye on it for {usd(eyes.monthly)} a month, and none of it lands on you.</p>
+          <p>Or I keep an eye on it for {usd(eyes.monthly)} a month, and you don't have to worry about any of it.</p>
           <div class="sure-btns">
             <button type="button" class="btn" data-sure-keep>Keep an eye on it</button>
-            <button type="button" class="btn ghost" data-sure-own>I'll run it myself</button>
+            <button type="button" class="btn ghost" data-sure-own>I'll maintain it myself</button>
           </div>
         </dialog>
 
@@ -244,6 +244,8 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .sure-list li { display: list-item; }
   @media (max-width: 560px) { .v2 .sure { padding: 22px 18px 18px; } .v2 .sure h2 { font-size: 20px; } .v2 .sure-btns .btn { flex: 1 1 100%; } }
   .v2 .sure-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .v2 .sure-btns .btn { cursor: pointer; }
+  html:has(.v2 .sure[open]) { overflow: hidden; }
   .v2 .sure-x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
   .v2 .sure-x:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); }
   .v2 .step { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -574,7 +576,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
       if (!was) reveal(); else tell();
     });
   }
-  // Picking "You run it" asks first, with everything it hands them; until they confirm, the previous
+  // Picking "You maintain it" asks first, with everything it hands them; until they confirm, the previous
   // pick stays. Escape or the close button keeps the previous pick too.
   const afterRadios = [...root.querySelectorAll<HTMLInputElement>("[data-after]")];
   let afterPick = afterRadios.find((r) => r.checked)!;

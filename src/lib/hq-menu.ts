@@ -154,12 +154,12 @@ export const GROUPS: Group[] = [
 
 // Mark, December 8, 2026: $0, $1,000, and Fractional at $8,000; the $4,000 middle option is gone.
 export const AFTER: { id: string; name: string; line: string; monthly: number; includes?: readonly string[]; more?: string }[] = [
-  { id: "own", name: "You run it", line: `Updates, fixes, and changes are yours. When you want more built, a build day with me is ${"$" + pricing.buildDay.rate.toLocaleString("en-US")}.`, monthly: 0 },
+  { id: "own", name: "You maintain it", line: `Updates, fixes, and changes are yours. When you want more built, a build day with me is ${"$" + pricing.buildDay.rate.toLocaleString("en-US")}.`, monthly: 0 },
   { id: "eyes", name: "I keep an eye on it", line: "No new features: anything new is quoted separately.", monthly: pricing.monitoring.monthly, includes: monitoringIncludes },
   { id: "building", name: "I keep building it", line: "Fractional: I'm your AI and systems lead, three months at a time.", monthly: Number(pricing.fractional.monthly.replace(/,/g, "")), includes: fractionalIncludes, more: "/fractional" },
 ];
 
-// Everything "You run it" hands the business, shown before they can pick it (Mark, December 11, 2026:
+// Everything "You maintain it" hands the business, shown before they can pick it (Mark, December 11, 2026:
 // spell it out plainly enough to be a little overwhelming). Plain words for an owner; the reasoning is
 // AIOS entities/motive11/context/offers/the-build.md, "Sell what comes after by the cost of ownership".
 export const RUN_IT_YOURSELF = [

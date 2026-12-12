@@ -1,6 +1,6 @@
 ---
 question: "I don't have $100,000 for custom software. What does this actually cost?"
-short: "Starting at $10,000 to build your system, with anything that breaks in the first 30 days after go-live fixed at no charge. After that you can run it on your own and pay only the services it runs on, or have me keep an eye on it or keep building it."
+short: "Starting at $10,000 to build your system, with anything that breaks in the first 30 days after go-live fixed at no charge. After that you can maintain it on your own and pay only the services it runs on, or have me keep an eye on it or keep building it."
 group: "cost"
 order: 1
 askedBy: "Asked by four business owners, in landscaping, manufacturing, and nonprofit work"
@@ -22,7 +22,7 @@ Your business written down in one place you own (your customers, your jobs, how 
 
 You pick, and you can change your mind:
 
-- **You run it.** You pay the services it runs on, straight to them, in your name. Nothing to me. [Build Your HQ](/build-your-hq) estimates that number for what you pick.
+- **You maintain it.** You pay the services it runs on, straight to them, in your name. Nothing to me. [Build Your HQ](/build-your-hq) estimates that number for what you pick.
 - **I keep an eye on it, $1,000/month.** Software and security updates, monitoring, and bug fixes. Anything new is quoted separately.
 - **I keep building it, $8,000/month.** Fractional: I'm your AI and systems lead, three months at a time. A planning call each month, something new built every week, fixes within one business day, and one number we pick at kickoff reported every month.
 
