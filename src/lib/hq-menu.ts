@@ -20,6 +20,8 @@ export type Option = {
   screen?: string;
   max?: number;
   unit?: string;
+  // Picking this one also picks `needs` (the Your money items all read from the bank feed).
+  needs?: string;
 };
 
 export type Group = { id: string; name: string; line: string; one?: boolean; options: Option[] };
@@ -27,21 +29,22 @@ export type Group = { id: string; name: string; line: string; one?: boolean; opt
 export const BASE = {
   price: pricing.build.rate,
   days: 8,
-  monthly: 62,
-  monthlyNote: "Hosting, database, email, and bank feeds, plus AI use you cap yourself",
+  // List prices checked December 12, 2026: Vercel Pro $20, Supabase Pro $25 plus about $10 for the test copy
+  // of the database, Postmark $15. AI use is on top, capped by the business.
+  monthly: 70,
+  monthlyNote: "Hosting, database, and email, plus AI use you cap yourself",
   includes: [
-    "One place for your jobs, customers, tasks, calendar, and quotes, set up the way your business works",
-    "Your books: your bank and card accounts connected, every transaction sorted, and your profit and loss",
-    "Two 2-hour sessions where I learn how your business runs and write it down, so the AI knows it too",
-    "A page where your customers log in to see their work and quotes",
-    "An AI assistant your team can ask about anything in your HQ",
-    "A login for everyone on your team, each seeing what they should",
-    "Everything set up in your name, backed up every night",
-    "Training for your team when it goes live",
-    "30 days of bug fixes after go-live",
+    { b: "Your work in one place", t: "jobs, customers, tasks, calendar, and quotes, set up the way your business works" },
+    { b: "Learning your business", t: "two 2-hour sessions where I learn how it runs and write it down, so the AI knows it too" },
+    { b: "A customer login", t: "a page where your customers see their work and quotes" },
+    { b: "An AI assistant", t: "your team can ask it about anything in your HQ" },
+    { b: "Your whole team", t: "a login for everyone, each seeing what they should" },
+    { b: "In your name", t: "every account set up in your name, backed up every night" },
+    { b: "Training", t: "your team trained when it goes live" },
+    { b: "30 days of fixes", t: "every bug after go-live fixed at no charge" },
   ],
   note: "Your HQ starts empty. To bring your customers and past work in, add \"Move your history in\" below.",
-  screens: ["Today", "Work", "Customers", "Quotes", "Tasks", "Calendar", "Books", "Ask"],
+  screens: ["Today", "Work", "Customers", "Quotes", "Tasks", "Calendar", "Ask"],
 };
 
 export const GROUPS: Group[] = [
@@ -64,7 +67,6 @@ export const GROUPS: Group[] = [
     line: "From the first call to a yes.",
     options: [
       { id: "leads", name: "A lead list", line: "Every call, email, and form in one list, from first contact to won or lost, with how many you win and where they came from.", price: 2500, days: 1.5, screen: "Leads" },
-      { id: "forms", name: "Your website's forms go into your lead list", line: "Someone fills out the form on your site, and they show up in your lead list with what they asked. No digging through email.", price: 1500, days: 1 },
       { id: "approve", name: "Customers approve quotes from a link", line: "They open the quote on their phone and tap Approve. You see it the minute they do.", price: 1500, days: 1 },
       { id: "followup", name: "A follow-up when a quote goes quiet", line: "A quote sits a few days with no answer, and a follow-up is drafted for you to send.", price: 1000, days: 0.5 },
       { id: "reviews", name: "A review request when a job is done", line: "When a job is marked done, a review request with your Google link is drafted, ready to send.", price: 1000, days: 0.5 },
@@ -78,7 +80,19 @@ export const GROUPS: Group[] = [
       { id: "invoices", name: "Invoices from your HQ", line: "Turn a finished job into an invoice in a click, and see what's paid and what's late.", price: 2500, days: 1.5, screen: "Invoices" },
       { id: "cards", name: "Customers pay invoices by card", line: "A Pay button on every invoice, paid into your own card account. The card fees come out of each payment.", price: 1500, days: 1, monthlyNote: "plus card fees" },
       { id: "reminders", name: "Reminders on late invoices", line: "An invoice goes past due, and a polite reminder is drafted for you to send.", price: 750, days: 0.5 },
-      { id: "quickbooks", name: "Keep QuickBooks and connect it", line: "If your accountant or payroll runs through QuickBooks, keep it. Your HQ reads your numbers from it instead of your bank.", price: 1500, days: 1 },
+    ],
+  },
+  {
+    id: "money",
+    name: "Your money",
+    line: "Know your numbers without waiting on a bookkeeper. Works with most US banks and cards; I check yours before we start.",
+    options: [
+      { id: "feeds", name: "Your bank and card accounts, connected", line: "Every account's balance in one place, updated every day. Everything else here reads from it. The bank-feed service is $1.50 a month, in your name.", price: 1500, days: 1, monthly: 1.5, monthlyNote: "the bank-feed service", screen: "Accounts" },
+      { id: "sorted", name: "Every transaction, sorted", line: "Each charge and deposit sorted into your categories, with a page to fix any it gets wrong.", price: 2500, days: 1.5, screen: "Transactions", needs: "feeds" },
+      { id: "pnl", name: "Cash flow and profit and loss", line: "Money in and out by month, your profit and loss, and the printable reports your accountant asks for.", price: 1500, days: 1, screen: "Cash Flow", needs: "feeds" },
+      { id: "revenue", name: "Who pays you the most", line: "Revenue by customer: who your best customers are, and how that's changing.", price: 750, days: 0.5, needs: "feeds" },
+      { id: "projections", name: "The next 90 days", line: "The lowest point your bank balance is headed for and what's coming due, so nothing catches you short.", price: 1500, days: 1, screen: "Projections", needs: "feeds" },
+      { id: "history", name: "Your past years brought in", line: "Old statements or exports brought in, so your numbers don't start the day you go live.", price: 1500, days: 1, max: 3, unit: "year", needs: "feeds" },
     ],
   },
   {
@@ -106,7 +120,6 @@ export const GROUPS: Group[] = [
     name: "Your numbers",
     line: "Know where the business stands.",
     options: [
-      { id: "traffic", name: "Your website's visitors", line: "How many people visit your site, which pages they read, and where they came from.", price: 750, days: 0.5, monthly: 15, screen: "Analytics" },
       { id: "metrics", name: "Your followers and reviews", line: "Your social followers and Google reviews on one page, so you can see if they're growing.", price: 1500, days: 1, screen: "Metrics" },
       { id: "report", name: "A report for a question you have", line: "Ask something like which jobs make you the most money, and get a page that answers it from your HQ, always up to date.", price: 750, days: 0.5, max: 6, unit: "report", screen: "Reports" },
     ],
@@ -133,9 +146,11 @@ export const GROUPS: Group[] = [
   {
     id: "website",
     name: "Your website",
-    line: "Your site, on the same system as your HQ.",
+    line: "Connect the site you have, or get a new one you own, built the same way as your HQ.",
     options: [
-      { id: "site", name: "A new website", line: "Up to 10 pages, written and designed for your business, hosted in your name. Every form lands in your HQ, and you can see who visits.", price: 7500, days: 4, screen: "Website" },
+      { id: "forms", name: "Inquiries from your website go into your lead list", line: "Whatever your site is built on, new inquiries land in your lead list with what they asked. No digging through email.", price: 1500, days: 1 },
+      { id: "traffic", name: "Your website's visitors", line: "How many people visit your site, which pages they read, and where they came from.", price: 750, days: 0.5, monthly: 15, screen: "Analytics" },
+      { id: "site", name: "A new website", line: "Up to 10 pages, written and designed for your business, built the same way as your HQ, and yours. Every inquiry lands in your HQ, and you can see who visits.", price: 5000, days: 4, screen: "Website" },
     ],
   },
   {

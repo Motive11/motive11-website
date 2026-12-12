@@ -36,7 +36,7 @@ const build = BASE.price + lines.reduce((s, l) => s + l.price, 0);
 const days = BASE.days + lines.reduce((s, l) => s + l.days, 0);
 const running = BASE.monthly + lines.reduce((s, l) => s + l.monthly, 0);
 const lo = Math.max(2, Math.ceil(days / PACE.daysPerWeek));
-const hi = Math.ceil((days * PACE.slack) / PACE.daysPerWeek);
+const hi = Math.max(lo + 1, Math.ceil((days * PACE.slack) / PACE.daysPerWeek));
 const eyes = AFTER.find((a) => a.id === "eyes");
 const credit = pricing.blueprintDay.rate;
 
@@ -236,7 +236,7 @@ const thisWeek = [
       <table class="quote">
         <thead><tr><th>What</th><th>Why</th><th class="r">Price</th></tr></thead>
         <tbody>
-          <tr><td>The base HQ</td><td>Your jobs, homeowners, quotes, books, customer logins, and the AI assistant</td><td class="r">{usd(BASE.price)}</td></tr>
+          <tr><td>The base HQ</td><td>Your jobs, homeowners, quotes, customer logins, and the AI assistant</td><td class="r">{usd(BASE.price)}</td></tr>
           {lines.map((l) => <tr><td>{l.name}</td><td>{l.why}</td><td class="r">{usd(l.price)}</td></tr>)}
         </tbody>
         <tfoot>

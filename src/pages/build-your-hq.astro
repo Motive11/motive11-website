@@ -67,7 +67,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
 
         <div class="base">
           <div class="bh"><b>The base HQ</b><span>{usd(BASE.price)}</span></div>
-          <ul class="inc">{BASE.includes.map((i) => <li>{i}</li>)}</ul>
+          <ul class="inc">{BASE.includes.map((i) => <li><b>{i.b}:</b> {i.t}</li>)}</ul>
           <p class="empty">{BASE.note}</p>
         </div>
 
@@ -76,7 +76,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
             <h2>{g.name}</h2>
             <p class="gl">{g.line}</p>
             {g.options.map((o, i) => (
-              <div class="opt" data-opt={o.id} data-price={o.price} data-monthly={o.monthly ?? 0} data-max={o.max ?? 1} data-label={o.name} data-days={o.days}>
+              <div class="opt" data-opt={o.id} data-needs={o.needs} data-price={o.price} data-monthly={o.monthly ?? 0} data-max={o.max ?? 1} data-label={o.name} data-days={o.days}>
                 <div class="txt"><b>{o.name}</b><span>{o.line}</span></div>
                 <div class="ctl">
                   {(o.price || !g.one) && <span class="p">{o.price ? `+${usd(o.price)}` : "$0"}{o.unit ? <small>per {o.unit}</small> : ""}</span>}
@@ -115,7 +115,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
         <p class="note">The build price is a close estimate for what you picked, not a quote. Your exact price comes after we talk it through. Running costs are estimates, paid straight to each service in your name.</p>
         <div class="endbar" data-endbar>
           <span class="eb-l">Your HQ</span>
-          <p class="eb-total"><span data-e-build>{usd(BASE.price)}</span> <small>to build</small></p>
+          <p class="eb-total"><span data-e-build>{usd(BASE.price)}</span> <small>to build and own</small></p>
           <p class="eb-sub" data-e-sub></p>
           <p class="eb-sub" data-e-when></p>
           <button type="button" class="btn" data-ready-end>Ready to build? Book a call</button>
@@ -146,7 +146,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     <div class="bar">
       <div class="who"><b data-whoname>Your HQ</b><span data-sum>The base</span></div>
       <details class="price" data-brkwrap>
-        <summary><span class="tot"><b data-t-build>{usd(BASE.price)}</b> to build</span><span class="det">Details<span class="car" aria-hidden="true"></span></span><span class="sub"><span data-t-run>~{usd(BASE.monthly)}/month to run</span> · <span data-t-me>$0/month with me</span></span></summary>
+        <summary><span class="tot"><b data-t-build>{usd(BASE.price)}</b> to build and own</span><span class="det">Details<span class="car" aria-hidden="true"></span></span><span class="sub"><span data-t-run>~{usd(BASE.monthly)}/month to run</span> · <span data-t-me>$0/month with me</span></span></summary>
         <div class="brk">
           <div data-brk></div>
           <p class="when" data-when></p>
@@ -202,6 +202,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   .v2 .bh span { font-size: 17px; font-weight: 600; }
   .v2 .inc { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
   .v2 .inc li { position: relative; padding-left: 24px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+  .v2 .inc li b { color: var(--fg); font-weight: 600; }
   .v2 .inc li::before { content: ""; position: absolute; left: 3px; top: 4px; width: 5px; height: 10px; border: solid var(--orange); border-width: 0 2.25px 2.25px 0; transform: rotate(45deg); }
   .v2 .steps { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 14px; }
   .v2 .steps li { display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: var(--faint); transition: color .2s; }
@@ -365,13 +366,14 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   // base is always on. An industry's own screens (Conflicts, Policies, Claims) are never shown: the
   // industry pick only sets the words and the made-up company (Mark, December 8, 2026), since what goes
   // into an industry's extras isn't known well enough to sell yet.
-  const BASE_SCREENS = ["today", "tasks", "work", "calendar", "customers", "contacts", "quotes", "price-book", "bank-accounts", "transactions", "cash-flow", "projections", "reports", "ask", "knowledge", "people", "connections", "activity", "settings", "feedback", "system"];
+  const BASE_SCREENS = ["today", "tasks", "work", "calendar", "customers", "contacts", "quotes", "price-book", "reports", "ask", "knowledge", "people", "connections", "activity", "settings", "feedback", "system"];
   // An option that adds a screen turns it on here, and its first key is what the preview opens. Bookings,
   // links, testimonials, visitors, website, and messages are demo-only screens in the starter. Time with
   // me and after go-live have no screen on purpose.
   const PICK_SCREENS: Record<string, string[]> = {
     leads: ["leads", "close-rate"], forms: ["leads"], approve: ["quotes"], followup: ["quotes"], reviews: ["testimonials"],
-    invoices: ["invoices"], cards: ["invoices"], reminders: ["invoices"], quickbooks: ["connections"],
+    invoices: ["invoices"], cards: ["invoices"], reminders: ["invoices"],
+    feeds: ["bank-accounts"], sorted: ["transactions"], pnl: ["cash-flow"], revenue: ["reports"], projections: ["projections"], history: ["transactions"],
     email: ["quotes"], texting: ["messages"], drafts: ["drafts"], calendar: ["calendar"],
     crew: ["people"], import: ["customers"],
     traffic: ["analytics", "visitors"], metrics: ["metrics"], report: ["reports"],
@@ -390,7 +392,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     followup: { go: "quote-sent", spot: "quote-sent" },
     cards: { go: "invoices", spot: "invoices-paid" },
     reminders: { go: "invoices", spot: "invoices-late" },
-    quickbooks: { go: "connections", spot: "quickbooks" },
+    revenue: { go: "reports", spot: "paid-by-customer" },
     email: { go: "connections", spot: "email" },
     calendar: { go: "calendar-coming", spot: "calendar-today" },
     crew: { go: "people", spot: "add-login" },
@@ -419,6 +421,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
   let pending: string | undefined;
   let viewScale = 1;
   let flyFrom: HTMLElement | null = null;
+  let pulled = "";
   const ORANGE = getComputedStyle(document.documentElement).getPropertyValue("--orange").trim();
 
   const win = document.createElement("div");
@@ -556,6 +559,7 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
     const afterName = checked.closest(".opt")!.querySelector("b")!.textContent!;
     const lo = Math.max(2, Math.ceil(days / PACE.daysPerWeek)), hi = Math.max(lo + 1, Math.ceil((days * PACE.slack) / PACE.daysPerWeek));
     root.querySelector("[data-t-build]")!.textContent = usd(build);
+    run = Math.round(run);
     root.querySelector("[data-t-run]")!.textContent = `~${usd(run)}/month to run`;
     root.querySelector("[data-t-me]")!.textContent = `${usd(me)}/month with me`;
     root.querySelector("[data-when]")!.textContent = `Live in about ${lo} to ${hi} weeks from the start date in your plan`;
@@ -578,10 +582,30 @@ const eyes = AFTER.find((a) => a.id === DEFAULT_AFTER)!;
         const at = PICK_SPOTS[id];
         tell(at?.go ?? PICK_SCREENS[id]?.[0], true, at?.spot);
       }
-      if (Number(o.dataset.price)) say(`Added: ${o.dataset.label}`);
+      const withFeed = !one && pulled;
+      pulled = "";
+      if (withFeed) say(`Added: ${o.dataset.label}, plus connecting your accounts`);
+      else if (Number(o.dataset.price)) say(`Added: ${o.dataset.label}`);
       else if (one && id !== "pack-none") say("Showing a made-up business like yours");
     };
-    const set = (n: number) => { count.set(id, Math.max(0, Math.min(max, n))); render(); saveSoon(); };
+    // The money items all read from the bank feed, so picking one picks the feed, and dropping the feed
+    // drops them; the server applies the same rule (functions/api/hq-build.ts).
+    const needs = o.dataset.needs;
+    const set = (n: number) => {
+      count.set(id, Math.max(0, Math.min(max, n)));
+      pulled = "";
+      if (count.get(id) && needs && !count.get(needs)) {
+        count.set(needs, 1);
+        pulled = opts.find((x) => x.dataset.opt === needs)!.dataset.label!;
+      }
+      if (!count.get(id)) {
+        const gone = opts.filter((x) => x.dataset.needs === id && count.get(x.dataset.opt!));
+        gone.forEach((x) => count.set(x.dataset.opt!, 0));
+        if (gone.length) say(`Also removed ${gone.length === 1 ? gone[0].dataset.label : `${gone.length} items`} that need${gone.length === 1 ? "s" : ""} it`);
+      }
+      render();
+      saveSoon();
+    };
     o.querySelector("[data-plus]")?.addEventListener("click", (e) => { e.stopPropagation(); const was = count.get(id)!; set(was + 1); if (!was) reveal(); });
     o.querySelector("[data-minus]")?.addEventListener("click", (e) => { e.stopPropagation(); set(count.get(id)! - 1); tell(); });
     o.addEventListener("click", () => {

@@ -118,6 +118,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     running += o.monthly ?? 0;
     days += o.days * n;
   }
+  // A money item without the bank feed it reads from can't be built, so the feed is added the way the page adds it.
+  for (const id of Object.keys(picks)) {
+    const need = OPTIONS.get(id)!.needs;
+    if (need && !picks[need]) {
+      const o = OPTIONS.get(need)!;
+      picks[need] = 1;
+      build += o.price;
+      running += o.monthly ?? 0;
+      days += o.days;
+    }
+  }
+  running = Math.round(running);
   const after = AFTER.find((a) => a.id === body.after) ?? AFTER[0];
   const lo = Math.max(2, Math.ceil(days / PACE.daysPerWeek));
   const weeks = `${lo}-${Math.max(lo + 1, Math.ceil((days * PACE.slack) / PACE.daysPerWeek))}`;
