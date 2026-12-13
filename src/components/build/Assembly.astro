@@ -1,0 +1,139 @@
+---
+import SystemMap from "./SystemMap.astro";
+import {BASE, GROUPS, INDUSTRY, AFTER, GUARANTEE, RUN_IT_YOURSELF} from "../../lib/hq-menu";
+import {paths, findOption, usd} from "../../lib/assembly";
+import "../../styles/assembly.css";
+const categories=[...new Set(INDUSTRY.options.map(o=>o.cat).filter(Boolean))];
+const sections=[{id:"start",name:"Start here"},{id:"base",name:"Base HQ"},...GROUPS,{id:"care",name:"After go-live"},{id:"review",name:"My estimate"}];
+---
+<section class="lab">
+ <div class="rig">
+   <div class="rig-top">
+     <span class="signal"><i></i><span data-business>Your HQ</span></span>
+     <div class="modes">
+       <button data-mode="model" aria-pressed="true">Model</button>
+       <button data-mode="day" aria-pressed="false">In Action</button>
+     </div>
+   </div>
+   <div class="space">
+     <div data-model>
+       <SystemMap/>
+       <p class="tip">Select a block to customize it</p>
+     </div>
+     <div data-day hidden>
+       <small class="eyeline">Sample workflow</small>
+       <h2 data-day-title></h2>
+       <ol data-steps></ol>
+       <a data-demo href="https://demo.motive11.com/halden-roofing" target="_blank" rel="noopener noreferrer">Open Full Industry Demo ↗</a>
+       <p class="sub">Fictional data. The full demo is separate from your picks.</p>
+     </div>
+   </div>
+   <div class="rig-foot">
+     <span><i></i> Base HQ</span><span data-active></span>
+     <button data-undo disabled>↶ Undo</button>
+   </div>
+ </div>
+
+ <div class="editor">
+   <div class="track">
+     <button class="home" data-go="start" aria-label="Back to start" title="Back to start">⌂</button>
+     <select aria-label="Jump to a section" data-nav>
+       {sections.map(s=><option value={s.id}>{s.name}</option>)}
+     </select>
+     <button class="quiet" data-go="review">My Picks <b data-count>0</b></button>
+   </div>
+   <div class="sheets">
+     <section data-sheet="start">
+       <h1>Build Your HQ<span>.</span></h1>
+       <p class="desc">Start with the work you want off your plate. Choose a quick start or select a block.</p>
+       <label for="sector">Your Industry</label>
+       <select id="sector">
+         <option value="pack-none">Choose an industry (optional)</option>
+         {categories.map(c=><optgroup label={c}>{INDUSTRY.options.filter(o=>o.cat===c).map(o=><option value={o.id}>{o.name}</option>)}</optgroup>)}
+       </select>
+       <details class="personal"><summary>Add Business Name</summary>
+         <input id="company" aria-label="Business name" type="text" placeholder="Business name" maxlength="50" autocomplete="organization"/>
+         <p class="sub">Preview only. Your details stay in this tab.</p>
+       </details>
+       <div class="caption">Quick Starts <span>Added to the base</span></div>
+       {paths.map((p,i)=><button class="pick" data-path={i} aria-pressed="false">
+         <span><b>{p.title}</b><small>{p.line}</small></span><strong>+{usd(p.ids.reduce((sum,id)=>sum+findOption(id).price,0))}</strong>
+       </button>)}
+       <button data-go="base" class="next">Customize My HQ <span>→</span></button>
+     </section>
+
+     <section data-sheet="base" hidden>
+       <span class="eyeline">Included in every build</span>
+       <h2>The base HQ</h2>
+       <p class="desc">{usd(BASE.price)} to build and own. Your team gets one place to run the business.</p>
+       <h3>{BASE.work.b}</h3>
+       <ul class="features">{BASE.work.items.map(i=><li>{i}</li>)}</ul>
+       <h3>{BASE.knowledge.b}</h3><p>{BASE.knowledge.t}</p>
+       {BASE.includes.map(i=><p class="include"><b>{i.b}</b> {i.t}</p>)}
+       <p class="sub">{BASE.note}</p>
+       <button data-go={GROUPS[0].id} class="next">Choose Add-ons <span>→</span></button>
+     </section>
+
+     {GROUPS.map((group,i)=><section data-sheet={group.id} hidden>
+      <span class="eyeline">Block 0{i+1} / 0{GROUPS.length}</span>
+      <h2>{group.name}</h2><p class="desc">{group.line}</p>
+      {group.options.map(o=>
+        <div class="option" data-option={o.id}>
+          <button class="pick" data-add={o.id} aria-pressed="false">
+            <span><b>{o.name}</b><small>{o.line}</small></span>
+            <strong>+{usd(o.price)}{o.unit&&<small>per {o.unit}</small>}</strong>
+          </button>
+          {o.needs&&<button class="needs" data-requires={o.needs}>Requires {findOption(o.needs).name} →</button>}
+          {o.max&&<div class="counter">
+            <button data-minus={o.id} aria-label={'Remove one: '+o.name}>−</button>
+            <output>0</output>
+            <button data-plus={o.id} aria-label={'Add one: '+o.name}>+</button>
+          </div>}
+        </div>)}
+        <button class="next" data-go={GROUPS[i+1]?.id??'care'}>Next · {GROUPS[i+1]?.name??'After Go-Live'} <span>→</span></button>
+     </section>)}
+
+     <section data-sheet="care" hidden>
+      <h2>After go-live</h2>
+      <p class="desc">You own it either way. Pick how much help you want after launch.</p>
+      {AFTER.map(a=><div class="option">
+        <button class="pick" data-after={a.id} aria-pressed={a.id==='eyes'?'true':'false'}><span><b>{a.name}</b><small>{a.line}</small></span><strong>{usd(a.monthly)}<small>/month</small></strong></button>
+        {a.includes&&<details><summary>What's Included</summary><ul class="features">{a.includes.map(x=><li>{x}</li>)}</ul></details>}
+        {a.more&&<a class="more" href={a.more} target="_blank" rel="noopener">More About Fractional ↗</a>}
+      </div>)}
+      <button data-go="review" class="next">Review Estimate <span>→</span></button>
+     </section>
+     <section data-sheet="review" hidden>
+      <span class="eyeline">Your estimate</span>
+      <h2 data-plan>Your HQ</h2>
+      <p class="desc" data-industry></p>
+      <div data-lines></div>
+      <button data-go="care" class="link" data-support></button>
+      <p data-costs></p>
+      <p class="sub">{BASE.monthlyNote}. <span data-notes></span></p>
+      <p class="include"><b>Included</b> {GUARANTEE}</p>
+      <p class="sub">This is an estimate. Your final quote and start date come after we talk. Services are paid directly in your name.</p>
+      <button class="next" data-download>Download My Plan <span>↓</span></button>
+      <p class="sub">This preview doesn’t book a call or send your plan to anyone.</p>
+      <button class="link" data-reset>Reset Picks</button>
+     </section>
+   </div>
+ </div>
+ <div class="pricebar" data-overlap-ok>
+  <div class="total" aria-live="polite"><span>Build & own</span><strong data-total>{usd(BASE.price)}</strong><small data-month></small></div>
+  <div><span>Services</span><strong data-run></strong></div>
+  <div><span>Support</span><strong data-care></strong></div>
+  <div><span>Build time</span><strong data-time></strong></div>
+  <button class="btn" data-review>Review Build →</button>
+ </div>
+ <dialog class="confirm" aria-labelledby="own-title">
+   <h2 id="own-title">If you maintain it yourself</h2>
+   <ul class="features">{RUN_IT_YOURSELF.map(x=><li>{x}</li>)}</ul>
+   <button data-own class="next">I'll Maintain It Myself</button>
+   <button class="link" data-cancel>Keep My Current Plan</button>
+ </dialog>
+ <div role="status" class="notice" hidden></div>
+</section>
+<script>
+ import '../../lib/assembly-ui';
+</script>

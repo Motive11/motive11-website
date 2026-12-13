@@ -55,7 +55,7 @@ const jsonLd = graph(webPage(canonical, title, description), ...schema);
 
 <!-- Fathom Analytics (motive11.com). Source of truth is AIOS site_traffic; see
      pipelines/site-analytics. -->
-<script is:inline src="https://cdn.usefathom.com/script.js" data-excluded-domains="localhost,127.0.0.1" data-site="UYCRGPKV" defer></script>
+{!process.env.CF_PAGES_BRANCH?.startsWith("preview/") && <script is:inline src="https://cdn.usefathom.com/script.js" data-excluded-domains="localhost,127.0.0.1" data-site="UYCRGPKV" defer></script>}
 
 <!--
   mjsTrack("Event name") sends a conversion moment to Fathom and to the visitor ledger below. Named

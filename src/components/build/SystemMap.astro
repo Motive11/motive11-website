@@ -1,0 +1,83 @@
+---
+import {GROUPS} from "../../lib/hq-menu";
+// Increasing depth keeps the nearest keys above the edges of raised ones.
+const keys = [
+ ["workspace","Workspace","M3 7h18v14H3z M8 7V4h8v3 M3 12h18M10 12v2h4v-2"],
+ ["sales","Sales","M3 18l7-7 4 4 7-9m-7 0h7v7M3 22h18"],
+ ["marketing","Marketing","M3 9v6h6l11 5V4L9 9zM9 9v6M6 15l2 6h4l-2-5"],
+ ["finance","Finance","M3 9h18L12 3zM3 21h18M6 12v6m6 0v-6m6 0v6"],
+ ["base","Base HQ",""],
+ ["ai","AI","M10 3q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9M19 2v6m-3-3h6"],
+ ["numbers","Numbers","M4 20V10h3v10zM11 20V4h3v16zM18 20v-7h3v7z"],
+ ["company","Company","M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3m-3 4h3m-3 4h3"],
+ ["time","Time","M12 3a9 9 0 1 0 .01 0M12 7v5l4 2"]
+];
+const points=[[0,-2],[-1,-1],[1,-1],[-2,0],[0,0],[2,0],[-1,1],[1,1],[0,2]];
+if(GROUPS.some(g=>!keys.find(k=>k[0]===g.id)))throw Error("Add the new HQ section to the map");
+---
+<div class="machine">
+ <svg viewBox="-400 -255 800 498" aria-hidden="true" class="board">
+  <defs>
+   <linearGradient id="metal" x2="1" y2=".2"><stop stop-color="#3b3c40"/><stop offset=".48" stop-color="#242528"/><stop offset=".5" stop-color="#111113"/><stop offset="1" stop-color="#35363a"/></linearGradient>
+   <linearGradient id="enamel" x2=".32" y2="1"><stop stop-color="#454649"/><stop offset="1" stop-color="#242528"/></linearGradient>
+   <linearGradient id="power" x2=".5" y2="1"><stop stop-color="var(--orange-hover)"/><stop offset="1" stop-color="var(--orange)"/></linearGradient>
+   <pattern id="vents" width="7" height="4" patternUnits="userSpaceOnUse" patternTransform="skewY(27)"><rect x="1" width="4" height="4" fill="#121214"/></pattern>
+   <pattern id="printed" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L20 10M20 0L0 10" stroke="#ffffff0d" fill="none" stroke-width=".7"/></pattern>
+   <path id="plate" d="M-323 -7L-14 -168Q0 -175 14 -168L323 -7Q337 0 323 7L14 168Q0 175 -14 168L-323 7Q-337 0 -323 -7"/>
+   <path id="key" d="M-85 -5L-10 -44Q0 -49 10 -44L85 -5Q95 0 85 5L10 44Q0 49 -10 44L-85 5Q-95 0 -85 -5"/>
+  </defs>
+  <g transform="translate(0,13)">
+   <use href="#plate" y="32" fill="#050505" stroke="#000" stroke-width="8"/>
+   <path d="M-330 0v25q0 6 10 11l306 159q14 7 28 0l306-159q10-5 10-11V0Z" fill="url(#metal)" stroke="#ffffff25"/>
+   <use href="#plate" y="16" fill="#141416" stroke="var(--orange)" stroke-width="2"/>
+   <use href="#plate" y="13" fill="#151517" stroke="#444"/>
+   <use href="#plate" fill="#151517" stroke="#68686b" stroke-width="2"/>
+   <use href="#plate" fill="url(#printed)"/>
+   <g transform="translate(-290 42)"><path d="M0 0l104 54v9L0 9Z" fill="url(#vents)"/></g>
+   {Array.from({length:4},(_,i)=><path d="M0 0l11-6" stroke-width="3" stroke-linecap="round" stroke={i===0?'var(--orange)':'#666'} transform={'translate('+(186+i*17)+' '+(102-i*9)+')'}/>)}
+   {points.map(([x,y],i)=>
+    <g transform={'translate('+x*104+' '+y*54+')'} class="socket" data-socket={keys[i][0]}>
+     <use href="#key" fill="#101012" stroke="#050505" stroke-width="6"/>
+     <use href="#key" fill="none" stroke="currentColor" stroke-width="2"/>
+     <g class="cap">
+      <path d="M-90 0v15q0 4 6 7l74 38q10 5 20 0l74-38q6-3 6-7V0Z" fill="url(#metal)" stroke="#ffffff2a"/>
+      <use href="#key" y="11" fill="url(#metal)" stroke="currentColor" stroke-width="2"/>
+      <use href="#key" class="top" stroke="#ffffff52" stroke-width="1.4"/>
+      <use href="#key" transform="scale(.92)" fill="none" stroke="#ffffff13"/>
+      {i!==4 && <path d={keys[i][2]} transform="translate(-14 -28) scale(1.18 1)" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>}
+     </g>
+    </g>
+   )}
+  </g>
+ </svg>
+ {keys.map(([id,name],i)=><button class="key" data-key={id} aria-label={id==='base'?'See base HQ':'Configure '+name} title={name}
+   style={'left:'+(50+points[i][0]*13)+'%;top:'+((268+points[i][1]*54)/4.98)+'%'}>{id==='base'?<strong>HQ</strong>:<span>{name}</span>}</button>)}
+</div>
+<style>
+.machine {container-type:inline-size;width:100%;aspect-ratio:800/498;position:relative;color:#fff;isolation:isolate}
+.machine:before {content:"";inset:26% 15% -2%;position:absolute;border-radius:50%;background:#0008;filter:blur(22px)}
+.board {display:block;position:absolute;width:100%;height:100%;inset:0;overflow:visible;pointer-events:none}
+.socket {color:#b0b0b5}
+.socket>.cap {transform:translateY(-16px)}
+.socket .top {fill:url(#enamel)}
+.socket>use+use {opacity:.25}
+.socket.powered,.socket[data-socket=base]{color:var(--orange)}
+.socket.powered>use+use,.socket.focus>use+use {opacity:1}
+.socket.powered .cap,.socket.focus .cap {transform:translateY(-26px)}
+.socket.focus:not(.powered){color:#fff}
+.socket[data-socket=base] .cap {transform:translateY(-23px);filter:drop-shadow(0 10px 15px #ff6a1a77)}
+.socket[data-socket=base] .top {fill:url(#power)}
+.socket.powered .top {stroke:var(--orange);fill:#472a1f}
+.key {width:22.6%;height:19%;position:absolute;transform:translate(-50%,calc(-50% - 2cqw));display:grid;place-items:center;border:0;background:transparent;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);font-weight:700;line-height:1;color:#fff;cursor:pointer}
+.key span {font-size:2.15cqw;transform:translateY(.94cqw)}
+.key:is(.powered,.focus){transform:translate(-50%,calc(-50% - 3.25cqw))}
+.key[data-key=base] {transform:translate(-50%,calc(-50% - 2.875cqw))}
+strong {font-size:5cqw;color:#201715;letter-spacing:-.08em;font-weight:900}
+.key:focus-visible {background:#fffa;color:#111}
+@media(prefers-reduced-motion:no-preference) {
+ .cap,.key {transition:transform .38s cubic-bezier(.22,.9,.2,1.22)}
+ .machine {animation:mount .65s ease-out}
+ @keyframes mount {from{transform:translateY(25px);opacity:.2}}
+}
+@media(max-width:600px){.key span{font-size:2.36cqw}}
+</style>

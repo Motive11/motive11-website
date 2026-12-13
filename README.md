@@ -160,3 +160,9 @@ the video refuses to play. To test video locally, add `127.0.0.1` with `addAllow
 Before launch and after any header, hero, or layout change, run from AIOS:
 `pipelines/web-build/check_widths.py` on the main pages and `pipelines/web-build/check_csp.py dist`,
 and after a push `pipelines/web-build/check_live.py https://motive11.com`.
+
+## HQ model preview branch
+
+On `preview/hq-lab`, `/build-your-hq/` is a client-side design study. Select a model block or a quick start and review the itemized build. The In Action panel illustrates selected steps with fictional data and links to the separate industry demo. The diagram lives in `src/components/build/SystemMap.astro`. The selection and estimate logic in `src/lib/assembly.ts` reads the existing HQ menu. The choices last for the current page and the download is made locally.
+
+Build with `CF_PAGES_BRANCH=preview/hq-lab` and serve the static output without Functions. The preview skips analytics, live booking, website scanning and lead storage. The production flow remains on main. Keep this branch separate until those integrations are reconciled.
