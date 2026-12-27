@@ -14,7 +14,8 @@ const href = `/case-studies/${entry.id}`;
 
 <article class:list={["case reveal", { flip }]}>
   <a class:list={["media", `bg-${d.coverBg}`, { art: d.coverStyle === "art" }]} href={href} aria-label={`${d.client.name} case study`}>
-    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1100, 1600]} sizes="(min-width: 1024px) 640px, 100vw" />
+    <!-- The bottom of the screenshot is intentionally clipped by .media. -->
+    <Image data-overlap-ok src={d.cover} alt={d.coverAlt} widths={[640, 1100, 1600]} sizes="(min-width: 1024px) 640px, 100vw" />
   </a>
   <div>
     <div class="meta"><b>{d.client.name}</b> &middot; {d.client.industry}</div>

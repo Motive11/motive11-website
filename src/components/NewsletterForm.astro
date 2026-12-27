@@ -18,9 +18,9 @@ const { id, variant = "page", button = "Subscribe" } = Astro.props;
 
 <div class:list={["nl", variant]} data-newsletter={id} data-sitekey={site.turnstileSiteKey}>
   <form class="nl-form" name="newsletter" novalidate>
-    <label class="sr" for={`${id}-name`}>First name</label>
+    <label class="sr" data-overlap-ok for={`${id}-name`}>First name</label>
     <input id={`${id}-name`} name="first_name" type="text" autocomplete="given-name" placeholder="First name" maxlength="60" />
-    <label class="sr" for={`${id}-email`}>Email</label>
+    <label class="sr" data-overlap-ok for={`${id}-email`}>Email</label>
     <input id={`${id}-email`} name="email" type="email" autocomplete="email" placeholder="Email" required />
     <button class="btn" type="submit">{button}</button>
     <div class="nl-ts" aria-hidden="true"></div>

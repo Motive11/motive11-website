@@ -741,6 +741,7 @@ const schema = [
       if (!btn || !frame) return;
       var loop = stage.querySelector("[data-loop]");
       var player = window.playerjs ? new window.playerjs.Player(frame) : null;
+      if (window.parent !== window) addEventListener("studio:pause", function () { if (player) player.pause(); });
       var started = false;
 
       // A click can land before the priming timer fires; without the started guard the timer

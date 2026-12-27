@@ -53,6 +53,7 @@ const playSrc = `${embed}?autoplay=true&muted=false&loop=false&${baseParams}`;
 
     var loop = stage.querySelector("[data-loop]");
     var player = window.playerjs ? new window.playerjs.Player(frame) : null;
+    if (window.parent !== window) addEventListener("studio:pause", function () { if (player) player.pause(); });
 
     var started = false;
 

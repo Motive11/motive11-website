@@ -35,6 +35,69 @@ const jsonLd = graph(webPage(canonical, title, description), ...schema);
   })();
 </script>
 
+<!-- The studio can display the real site, but cannot read a cross-origin
+     document. Share the current address, page title and scroll position with
+     that exact parent only. Never read form contents or accept navigation. -->
+<script is:inline>
+  (function () {
+    if (window === parent || parent !== top) return;
+    const studio = "https://markszymanski.co";
+    let active = false;
+    const report = () => {
+      if (active) parent.postMessage({ type: "studio:page", href: location.href, title: document.title, scroll: scrollY }, studio);
+    };
+    // The HQ preview is another application. Let the parent reveal this
+    // document as soon as its own controls work, before the preview loads.
+    if (document.referrer && new URL(document.referrer).origin === studio) {
+      active = true;
+      addEventListener("DOMContentLoaded", report, { once: true });
+    }
+    // Keep an unfinished form in its own tab. Send only a signal,
+    // never the field name, value or the contents of an embedded booking.
+    let edited = false;
+    function hold() {
+      if (!active || edited) return;
+      edited = true;
+      parent.postMessage({ type: "studio:edited" }, studio);
+    }
+    addEventListener("input", hold, true);
+    addEventListener("blur", () => {
+      if (document.activeElement?.tagName === "IFRAME") hold();
+    });
+    addEventListener("message", (event) => {
+      if (event.origin !== studio || event.source !== parent) return;
+      const message = event.data;
+      if (message?.type === "studio:connect") {
+        active = true;
+        if (Number.isFinite(message.scroll) && message.scroll > 0) {
+          scrollTo({top: message.scroll, behavior: "instant"});
+        }
+        report();
+      } else if (active && message?.type === "studio:pause") {
+        dispatchEvent(new Event("studio:pause"));
+        document.querySelectorAll("video,audio").forEach(el => {
+          if (!el.muted || !el.loop) el.pause();
+        });
+      }
+    });
+    addEventListener("hashchange", report);
+    addEventListener("pageshow", report);
+    addEventListener("scrollend", report);
+    addEventListener("keydown", e => {
+      if (active && !e.defaultPrevented && e.key === "Escape") parent.postMessage({ type: "studio:leave" }, studio);
+    });
+    addEventListener("click", e => {
+      const link = e.target.closest?.("a[href]");
+      if (!active || !link || link.target || e.defaultPrevented) return;
+      const target = new URL(link.href, location.href);
+      if (target.origin !== location.origin && /^https?:$/.test(target.protocol)) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    });
+  })();
+</script>
+
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
