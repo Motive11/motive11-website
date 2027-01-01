@@ -30,5 +30,7 @@
 /book/:slug          /book/   200
 /book/:slug/         /book/   200
 
-# The Planning Day became Blueprint Day, December 8, 2026.
-/planning-day                    /blueprint-day                  301
+# The Planning Day became Blueprint Day December 8, 2026, then AI Blueprint Day January 1, 2027.
+/planning-day                    /ai-blueprint-day                301
+/blueprint-day                   /ai-blueprint-day                301
+/blueprint-day/*                 /ai-blueprint-day/:splat         301

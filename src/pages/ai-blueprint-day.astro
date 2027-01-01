@@ -1,12 +1,9 @@
 ---
-// The back-pocket offer for a business owner who is on the edge about the HQ Build because they don't know
-// Mark yet (Mark, December 8, 2026). A consultative day with a sales conversation at the end, never a
-// project: everything they leave with comes out of that day. Reached from the footer and the How It Works
-// FAQ, never pitched first. Since December 12, 2026 the day also teaches the team to use AI on their own
-// work, on their own accounts (what Polverini & Wiater valued most on their day), but builds nothing and is
-// never about one chat app: the HQ Build is where the business ends up written down, somewhere the business
-// owns, so a team that already uses AI is the easier sale, not a lost one. Laid out like /ai-onboarding-day, the strongest
-// sales page on the site (Mark, December 9, 2026).
+// The other way to start with Motive11 besides the HQ Build (Mark, January 1, 2027): a day that gets a team
+// set up on AI and using it on their own work, and ends on what their HQ could look like. Until then it was a
+// back-pocket interview day that set nothing up. Someone can land here cold, so the page can't assume they know
+// what an HQ is or that they came from the HQ Build. Never required before an HQ Build, never hidden. Tracking
+// event names still say "Blueprint day" so the numbers compare with December 2026.
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClientLogos from "../components/ClientLogos.astro";
@@ -21,18 +18,18 @@ import sheet1 from "../assets/showcase/blueprint-sample/sheet-1.webp";
 import sheet2 from "../assets/showcase/blueprint-sample/sheet-2.webp";
 import sheet3 from "../assets/showcase/blueprint-sample/sheet-3.webp";
 import sheet4 from "../assets/showcase/blueprint-sample/sheet-4.webp";
-// Pictures of /blueprint-day/sample; retake them with scripts/showcase/blueprint_sample.py when it changes.
+// Pictures of /ai-blueprint-day/sample; retake them with scripts/showcase/blueprint_sample.py when it changes.
 const sheets = [[sheet1, "Your business, laid out"], [sheet2, "The opportunities"], [sheet3, "A look at your HQ"], [sheet4, "What your HQ Build would cost"]] as const;
 
 const rate = usd(pricing.blueprintDay.rate);
 const credit = pricing.blueprintDay.creditDays;
 
-// Mark's video, once it's on Bunny Stream: the same four pieces /ai-onboarding-day uses. Until then the
-// placeholder shows where it goes, and it must not launch that way.
+// Mark's video, once it's on Bunny Stream: the same four pieces /ai-onboarding-day uses. The script is in AIOS
+// entities/motive11/context/offers/vsl-scripts.md.
 const vsl: { embed: string; loop: string; poster: string; duration: string } | null = null;
 
-const title = "Blueprint Day - Motive11";
-const description = `One day with me inside your business, and you leave with your business laid out, your team using AI on their own work, the opportunities I see, a look at your HQ, and what your HQ Build would cost. ${rate}, credited toward the HQ Build.`;
+const title = "AI Blueprint Day - Motive11";
+const description = `I spend a day in your business. I learn how it runs, get your team set up on AI, and have them using it on their real work before I leave. ${rate}, and it comes off the price if I build your HQ.`;
 
 // Same verbatim trim of the published Sheffler testimonial as /ai-onboarding-day. Never paraphrase it.
 const sheffler = await fetchTestimonial("8b67a481-a547-4d8f-a6e1-c4554bb6f0fe");
@@ -41,68 +38,84 @@ const quoteExcerpt =
 const quote = sheffler ? { ...sheffler, title: null, text: quoteExcerpt } : null;
 
 const leaveWith = [
-  ["Your business, laid out.", "How it runs, who does what, and where the information lives, drawn so clearly you'll recognize your own business in it."],
-  ["Your team, using AI.", "While I'm there, I show you and your people how to use AI on your real work, on the accounts you already have, and everyone tries it before I leave."],
-  ["The opportunities I see.", "What's costing you time and money, and what I'd fix first. Take them on yourself, or with me."],
-  ["A look at your HQ.", "A preview of what yours could look like, with your business in it. Nothing connected, and nothing set up."],
-  ["What your HQ Build would cost.", "What I'd build for you and the price, configured for your business, and yours to change."],
+  ["Your business, written down.", "How it runs, how you price, who does what, and how you decide, in documents the AI works from and you keep."],
+  ["Your AI, set up.", "One platform, in your company's name, connected to the email, calendar, and files you already use."],
+  ["Your team, using it.", "Everyone in the room does one of their own real tasks with it before I leave."],
+  ["What to fix first.", "What's costing you time and money, and what I'd do about it. Take it on yourself, or with me."],
+  ["A look at your HQ, and the price.", "What it could look like to run your whole business from one place, and what it would cost if you want me to build it."],
 ];
 
 const day = [
   {
-    title: "Book it",
-    body: "Pick two times below: a 30-minute planning call, and the day itself, at least a week out. Tell me whether the day is at your office or over video, and pay once.",
+    title: "I learn your business",
+    body: "You and your team walk me through what you do all day: how work comes in, how you price it, how it gets done, and who decides what. I record it, so nothing gets lost.",
   },
   {
-    title: "The planning call",
-    body: "Thirty minutes over video, before your day. I explain how the day works, and we pick who I talk to: you, and the people who know how the work really gets done. You give me read-only access to what you already have, like price sheets, exports, and the tools you use.",
+    title: "I set it up",
+    body: "I write down how your business works so the AI knows it, and I connect it to the email, calendar, and files you already use.",
   },
   {
-    title: "The day",
-    body: "9 to 4, and it's yours start to finish. I interview you and each key person on the record, with the questions you're too close to the business to ask yourself: how you sell, price, deliver, and decide, and where the hours go. In between, I show each of you how to use AI on your own work, and you try it right there.",
+    title: "Your team uses it",
+    body: "Everyone does one of their own real tasks with it while I'm sitting there: the follow-up email, the estimate, the report somebody types up every Friday.",
   },
   {
-    title: "The end of the day",
-    body: "I sit down with you and whoever makes the decisions and walk you through everything you leave with. Then we talk about what's next, if anything.",
+    title: "I show you what's next",
+    body: "I sit down with you and whoever makes the decisions. You see where the time's going, what I'd fix first, and what it looks like when your whole business runs from one place, with a price. Then we talk about it, or you take what you have and run with it.",
   },
 ];
 
 const forYou = [
-  "You own a business that already makes money, and too much of how it runs lives in people's heads",
-  "You like the idea of the HQ Build, but you want to see how I work before you commit to it",
-  "You can get the people who do the work in a room, or on a call, for a day",
+  "You know you should be using AI, and nobody has time to figure it out",
+  "Your team does a lot of the same work by hand every week",
+  "You can get the people who do that work in a room, or on a call, for a day",
 ];
 
 const notForYou = [
-  "A long-term project. It's one day of my time, and you leave with what came out of that day.",
-  "A software setup. Your team learns AI on the accounts you already have, and nothing gets wired into your business that day.",
-  "Building your HQ. That's <a href=\"/hq-build\">the HQ Build</a>.",
+  "A class. Nobody sits through slides. Everyone works on their own real work.",
+  "For the whole company at once. It's five people at most, so everyone gets real time with it.",
+  "Custom software. I set up AI you can buy today. Software built around your business is <a href=\"/hq-build\">the HQ Build</a>.",
 ];
 
 const faqs = [
   {
-    q: "Why not go straight to the HQ Build?",
-    a: "You can, and most business owners do. This is for when you want to see how I work, and what I'd build for you, before you commit to the whole thing.",
+    q: "What if nobody on my team has used AI?",
+    a: "That's fine. They start with something they already do every week, and I'm right there while they do it.",
   },
   {
-    q: "What if I don't do the HQ Build?",
-    a: "You keep everything from the day, including the opportunities. Take them on yourself or with anyone.",
+    q: "Which AI do you set up?",
+    a: "Claude, unless you're already on ChatGPT. One of them, not both. The accounts are in your company's name and you pay for your seats directly. I'll tell you what to buy on our call before the day.",
+  },
+  {
+    q: "What does it get to see?",
+    a: "Only what you connect it to. You make that call, and if there's something you don't want it in, we leave it out.",
+  },
+  {
+    q: "What's an HQ?",
+    a: 'One place your team runs the business from, like your leads, jobs, schedule, and invoices, with AI that works from all of it. I build them around how each business works. You don\'t need one to do the day. <a href="/hq-build">See how it works</a>.',
+  },
+  {
+    q: "Should I do this or the HQ Build?",
+    a: 'If you already know you want one place to run the business from, go straight to <a href="/hq-build">the HQ Build</a>. If you want your team using AI now, or you want to see how I work first, start with the day.',
   },
   {
     q: "How does the credit work?",
     a: `Start an HQ Build within ${credit} days of the day and the full ${rate} comes off its price. I only run a couple of builds at a time, so that's how long I can hold your start date.`,
   },
   {
+    q: "What if I don't do the HQ Build?",
+    a: "You keep everything. Your team has the AI, your business is written down, and you know what I'd fix first. Take it on yourself or with anyone.",
+  },
+  {
     q: "Who should be there?",
-    a: "You, and whoever knows how the work really gets done: the person who quotes, the person who schedules, the person who sends the invoices. We pick them together on the planning call.",
+    a: "You, and up to four people who know how the work really gets done: the person who quotes, the person who schedules, the person who sends the invoices. We pick them on our call before the day.",
   },
   {
     q: "Do you come to our office?",
-    a: "Yes, if you're within about an hour of Pittsburgh. Further away, it's a day of video meetings, or I come to you with travel billed at cost.",
+    a: "Yes, if you're within about an hour of Pittsburgh. Further away, we do the day over video, or I come to you with travel billed at cost.",
   },
   {
     q: "Do we need to prepare anything?",
-    a: "No homework. On the planning call we decide what read-only access helps, like price sheets, exports, or a login to the tools you use. If your team doesn't use an AI tool yet, we sort that out on the call too. Everything else comes out of the conversations.",
+    a: "One 15-minute call. We pick who's in the room and get your AI accounts bought, so the day isn't spent on logins. The link is in your confirmation email.",
   },
   {
     q: "Can we talk before I book?",
@@ -111,16 +124,16 @@ const faqs = [
 ];
 
 const notes = [
-  `Paid when you book: ${rate}, once, for the planning call and the day.`,
+  `Paid when you book: ${rate}, once. Your AI seats are separate, and you pay for those directly.`,
   "Need to move it? Reschedule online, up to 24 hours before, to any open day at least a week out. To cancel, reply to your confirmation email: 14 or more days ahead is a full refund; after that it can be rescheduled, not refunded.",
   "I write up every project as a case study (no private numbers or customer data). If you need yours kept confidential, that option is available and the price doubles.",
 ];
 
 const schema = [
-  breadcrumb([{ name: "Home", url: site.url }, { name: "Blueprint Day", url: `${site.url}/blueprint-day` }]),
+  breadcrumb([{ name: "Home", url: site.url }, { name: "AI Blueprint Day", url: `${site.url}/ai-blueprint-day` }]),
   {
     "@type": "Service",
-    name: "Blueprint Day",
+    name: "AI Blueprint Day",
     description,
     provider: { "@id": `${site.url}/#organization` },
     offers: { "@type": "Offer", price: pricing.blueprintDay.rate, priceCurrency: "USD" },
@@ -131,32 +144,31 @@ const schema = [
 <BaseLayout title={title} description={description} schema={schema}>
   <section class="hero">
     <div class="wrap col">
-      <span class="label">Blueprint Day</span>
-      <h1>Not sure yet? <span class="em">Spend a day with me first.</span></h1>
-      <div class="video">
-        {vsl ? (
+      <span class="label">AI Blueprint Day</span>
+      <h1>Get your team using AI <span class="em">in one day.</span></h1>
+      {vsl && (
+        <div class="video">
           <VideoStage
             embed={vsl.embed}
             loop={vsl.loop}
             poster={vsl.poster}
             duration={vsl.duration}
-            title="Blueprint Day"
-            playLabel="Play the Blueprint Day video with sound"
+            title="AI Blueprint Day"
+            playLabel="Play the AI Blueprint Day video with sound"
             trackAs="Blueprint day video played"
           />
-        ) : null}
-      </div>
+        </div>
+      )}
       <p class="lead intro">
-        I spend one day inside your business, at your office or over video, asking the questions you're too close to ask yourself, and showing your team how to use AI on their own work. At the end of it, you see your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost.
+        I come to your business, learn how it runs, and set your team up on AI with their own real work.
       </p>
       <div class="price-row">
         <span class="price">{rate}</span>
         <span class="price-for">one day, at your office near Pittsburgh or over video</span>
       </div>
-      <p class="cap">Credited in full if your HQ Build starts within {credit} days. I take two of these a month.</p>
+      <p class="cap">All of it comes off the price if I build your HQ and we start within {credit} days. Five people at most.</p>
       <div class="actions">
-        <a class="btn" href="#book" data-scroll-to="book" data-cta="top">Book Your Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
-        <a class="btn ghost" href="#day" data-scroll-to="day">See how the day goes</a>
+        <a class="btn" href="#book" data-scroll-to="book" data-cta="top">Book Your AI Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
       </div>
       <a class="text-link call" href="/book-a-call">Questions first? Book a 20-minute call <svg class="arrow"><use href="#arrow" /></svg></a>
     </div>
@@ -175,12 +187,12 @@ const schema = [
 
   <section class="block tint">
     <div class="wrap col reveal">
-      <span class="label">Why a day first</span>
-      <h2>You shouldn't have to buy the whole thing to find out if I'm any good.</h2>
+      <span class="label">Why a day</span>
+      <h2>You know you should be using AI. Nobody has time to figure it out.</h2>
       <div class="prose-m11 body">
-        <p>The HQ Build is a real commitment: your business written down, your systems connected, and an app your team runs on every day. Most people who sell that kind of work hand you a proposal after a 30-minute call. They're guessing about your business, and you're guessing about them.</p>
-        <p>A Blueprint Day takes the guessing out for both of us. I spend the day with you and the people who know how the work really gets done, and you watch how I think about your business before you spend anything more.</p>
-        <p>If you go ahead within {credit} days, the day costs you nothing extra: all {rate} comes off your HQ Build.</p>
+        <p>Maybe you've messed around with it. It gave you something generic, because it doesn't know your business, and everybody went back to doing it the old way.</p>
+        <p>So I come do it with you. I get your business written down where the AI can use it, and then your team does their own work with it while I'm there to help.</p>
+        <p>I did this with a small law firm. One person there had never used AI before. She said one sentence out loud, and it wrote a follow-up email that was pretty much what she would've said.</p>
       </div>
     </div>
   </section>
@@ -194,16 +206,16 @@ const schema = [
       </ul>
     </div>
     <div class="wrap col sample reveal">
-      <p class="sample-h">Here's a real one, for a made-up roofing company.</p>
+      <p class="sample-h">Here's what the written part looks like, for a made-up roofing company.</p>
       <div class="sheets">
         {sheets.map(([img, name], i) => (
-          <a class="sheet" href={`/blueprint-day/sample#sheet-${i + 1}`} data-track="Blueprint day sample clicked">
-            <Image src={img} alt={`Sample Blueprint Day, page ${i + 1}: ${name}`} widths={[300, 600]} sizes="(min-width: 1024px) 260px, 45vw" loading="lazy" />
+          <a class="sheet" href={`/ai-blueprint-day/sample#sheet-${i + 1}`} data-track="Blueprint day sample clicked">
+            <Image src={img} alt={`Sample AI Blueprint Day, page ${i + 1}: ${name}`} widths={[300, 600]} sizes="(min-width: 1024px) 260px, 45vw" loading="lazy" />
             <span>{i + 1}. {name}</span>
           </a>
         ))}
       </div>
-      <a class="text-link accent" href="/blueprint-day/sample">See the whole sample <svg class="arrow"><use href="#arrow" /></svg></a>
+      <a class="text-link accent" href="/ai-blueprint-day/sample">See the whole sample <svg class="arrow"><use href="#arrow" /></svg></a>
     </div>
   </section>
 
@@ -212,8 +224,8 @@ const schema = [
       <span class="label">How it goes</span>
       <h2>Here's exactly what happens.</h2>
       <div class="callout">
-        <p class="callout-label">It ends with your business on the screen</p>
-        <p>The last hour of the day, I walk you and whoever makes the decisions through what I found, with your business in it. You'll know what you'd get before you decide anything.</p>
+        <p class="callout-label">Before the day</p>
+        <p>Once you've booked, we get on a 15-minute call. We pick who's in the room and get your AI accounts bought, so the day isn't spent on logins.</p>
       </div>
       <div class="steps">
         {day.map((step, i) => (
@@ -224,7 +236,7 @@ const schema = [
           </div>
         ))}
       </div>
-      <a class="btn steps-cta" href="#book" data-scroll-to="book" data-cta="steps">Book Your Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
+      <a class="btn steps-cta" href="#book" data-scroll-to="book" data-cta="steps">Book Your AI Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
 
       <div class="fit">
         <div>
@@ -252,7 +264,7 @@ const schema = [
         <span class="label">Who shows up</span>
         <h2>Me, the whole day.</h2>
         <p class="who-lead">I'm Mark. I run my own business on the same kind of system I'd build for yours, and I use it every day.</p>
-        <p class="who-body">No sales team, and no junior consultant taking notes. I ask the questions, I build what you see at the end of the day, and I'm the one who'd build your HQ. Read how I work before you book. If it sounds right to you, we'll get along.</p>
+        <p class="who-body">No sales team, and no junior consultant taking notes. I ask the questions, I set it up, I sit with your team while they use it, and I'm the one who'd build your HQ. Read how I work before you book. If it sounds right to you, we'll get along.</p>
         <a class="text-link accent" href="/how-i-work">How I work <svg class="arrow"><use href="#arrow" /></svg></a>
       </div>
     </div>
@@ -279,8 +291,8 @@ const schema = [
   <section id="book" class="book anchor">
     <div class="wrap col center">
       <span class="label">Start here</span>
-      <h2>Book your Blueprint Day.</h2>
-      <p class="book-lead">Pick a time for our 30-minute planning call, then your day. You pay {rate} once, here.</p>
+      <h2>Book your AI Blueprint Day.</h2>
+      <p class="book-lead">I take two of these a month. Pick your day and pay {rate} once, here. The link for our 15-minute call is in your confirmation email.</p>
     </div>
     <div class="wrap booking">
       <div data-booking data-slug="blueprint-day" data-variant="minimal" data-entity-only="motive11"
@@ -322,8 +334,8 @@ const schema = [
 
   <section class="longer">
     <div class="wrap col reveal">
-      <h2>Already sure?</h2>
-      <p class="longer-lead">Skip the day and go straight to the HQ Build.</p>
+      <h2>Already know you want an HQ?</h2>
+      <p class="longer-lead">You don't need the day first. Go straight to the HQ Build.</p>
       <a class="pcard" href="/build-your-hq">
         <span class="pcard-name">The HQ Build</span>
         <span class="pcard-price">Starting at {usd(pricing.build.rate)}</span>
@@ -364,7 +376,7 @@ const schema = [
     text-underline-offset: 0.14em; text-decoration-skip-ink: none;
   }
   .video { margin-top: clamp(32px, 4vw, 48px); }
-  .intro { margin-top: clamp(32px, 4vw, 44px); max-width: 38em; }
+  .intro { margin-top: clamp(32px, 4vw, 44px); max-width: 38em; text-wrap: balance; }
   .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 32px; }
   .price { font-weight: 500; font-size: clamp(38px, 4vw, 48px); letter-spacing: -0.04em; line-height: 1; }
   .price-for { color: var(--muted); }

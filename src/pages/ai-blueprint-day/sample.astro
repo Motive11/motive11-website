@@ -1,5 +1,5 @@
 ---
-// A sample of the four things a Blueprint Day leaves behind (Mark, December 9, 2026: "What do I get for
+// A sample of the four pages an AI Blueprint Day leaves behind (Mark, December 9, 2026: "What do I get for
 // the money?" is the objection he hears most, so the day's deliverables have to be seen, not described).
 // Built for Halden Roofing & Exteriors, the made-up showcase company (AIOS entities/motive11/showcase/
 // halden-demo-pack), so its facts come from that pack. The quote is computed from src/lib/hq-menu.ts the
@@ -14,7 +14,7 @@ import leads from "../../assets/showcase/hq/leads.webp";
 import jobs from "../../assets/showcase/hq/jobs.webp";
 
 const dayDate = "December 1, 2026";
-const goodUntil = "December 15, 2026";
+const goodUntil = "December 31, 2026";
 
 const options = Object.fromEntries(GROUPS.flatMap((g) => g.options).map((o) => [o.id, o]));
 const picks: [string, number, string][] = [
@@ -89,15 +89,15 @@ const thisWeek = [
 ];
 ---
 
-<BaseLayout title="A Sample Blueprint Day - Motive11" description="What a Blueprint Day leaves you with: your business laid out, the opportunities, a look at your HQ, and what building it would cost." noindex>
+<BaseLayout title="A Sample AI Blueprint Day - Motive11" description="What an AI Blueprint Day leaves you with on paper: your business laid out, the opportunities, a look at your HQ, and what building it would cost." noindex>
   <section class="intro no-print">
     <div class="wrap col">
-      <a class="back" href="/blueprint-day"><svg class="arrow flip"><use href="#arrow" /></svg> Blueprint Day</a>
-      <span class="label">A sample Blueprint Day</span>
-      <h1>Here's exactly what you'd leave with.</h1>
-      <p class="lead">Four pages, built during the day and walked through with you before I leave. This sample is for Halden Roofing &amp; Exteriors, a made-up roofing company. The business, the people, and every number in it are invented. Yours is built from your business.</p>
+      <a class="back" href="/ai-blueprint-day"><svg class="arrow flip"><use href="#arrow" /></svg> AI Blueprint Day</a>
+      <span class="label">A sample AI Blueprint Day</span>
+      <h1>Here's what you'd have on paper.</h1>
+      <p class="lead">Your team leaves the day using AI. You also get these four pages, built during the day and walked through with you before I leave. This sample is for Halden Roofing &amp; Exteriors, a made-up roofing company. The business, the people, and every number in it are invented. Yours is built from your business.</p>
       <div class="actions">
-        <a class="btn" href="/blueprint-day#book">Book a Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
+        <a class="btn" href="/ai-blueprint-day#book">Book an AI Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
         <button class="btn ghost" type="button" data-print>Print the sample</button>
       </div>
       <ol class="toc">
@@ -113,7 +113,7 @@ const thisWeek = [
     <article id="sheet-1" class="sheet">
       <header class="sh-head">
         <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
-        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>1 of 4</span></div>
+        <div class="sh-meta"><b>AI Blueprint Day</b><span>{dayDate}</span><span>1 of 4</span></div>
       </header>
       <h2 class="sh-title">Your business, laid out</h2>
       <p class="sh-sub">What I heard today, in your words. Tell me what's wrong.</p>
@@ -182,7 +182,7 @@ const thisWeek = [
     <article id="sheet-2" class="sheet">
       <header class="sh-head">
         <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
-        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>2 of 4</span></div>
+        <div class="sh-meta"><b>AI Blueprint Day</b><span>{dayDate}</span><span>2 of 4</span></div>
       </header>
       <h2 class="sh-title">The opportunities, most valuable first</h2>
       <p class="sh-sub">Written so you could act on every one of these without me.</p>
@@ -207,7 +207,7 @@ const thisWeek = [
     <article id="sheet-3" class="sheet">
       <header class="sh-head">
         <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
-        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>3 of 4</span></div>
+        <div class="sh-meta"><b>AI Blueprint Day</b><span>{dayDate}</span><span>3 of 4</span></div>
       </header>
       <h2 class="sh-title">A look at your HQ</h2>
       <p class="sh-sub">A preview built from your website before the day, with what I learned today folded in. Nothing is connected to your systems yet.</p>
@@ -231,7 +231,7 @@ const thisWeek = [
     <article id="sheet-4" class="sheet">
       <header class="sh-head">
         <Image src={logo} alt="Halden Roofing & Exteriors" class="sh-logo" widths={[400]} />
-        <div class="sh-meta"><b>Blueprint Day</b><span>{dayDate}</span><span>4 of 4</span></div>
+        <div class="sh-meta"><b>AI Blueprint Day</b><span>{dayDate}</span><span>4 of 4</span></div>
       </header>
       <h2 class="sh-title">Where your HQ Build would land</h2>
       <p class="sh-sub">What I'd build for you, priced on motive11.com/build-your-hq. It's yours to change.</p>
@@ -243,7 +243,7 @@ const thisWeek = [
         </tbody>
         <tfoot>
           <tr><td colspan="2">Your HQ Build</td><td class="r">{usd(build)}</td></tr>
-          <tr class="credit"><td colspan="2">Blueprint Day credit, if we kick off by {goodUntil}</td><td class="r">-{usd(credit)}</td></tr>
+          <tr class="credit"><td colspan="2">AI Blueprint Day credit, if we kick off by {goodUntil}</td><td class="r">-{usd(credit)}</td></tr>
           <tr class="due"><td colspan="2">You'd pay</td><td class="r">{usd(build - credit)}</td></tr>
         </tfoot>
       </table>
@@ -260,8 +260,8 @@ const thisWeek = [
   <section class="outro no-print">
     <div class="wrap col">
       <h2>Yours would be built from your business.</h2>
-      <p class="lead">One day, at your office or over video. You leave with all four, and if you start the HQ Build within {pricing.blueprintDay.creditDays} days, the {usd(credit)} comes off it.</p>
-      <a class="btn" href="/blueprint-day#book">Book a Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
+      <p class="lead">One day, at your office or over video. You leave with your team using AI and all four pages, and if you start the HQ Build within {pricing.blueprintDay.creditDays} days, the {usd(credit)} comes off it.</p>
+      <a class="btn" href="/ai-blueprint-day#book">Book an AI Blueprint Day <svg class="arrow"><use href="#arrow" /></svg></a>
     </div>
   </section>
 

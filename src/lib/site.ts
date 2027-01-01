@@ -17,6 +17,7 @@ export const site = {
   turnstileSiteKey: "0x4AAAAAACXtS2UMq_9S9YOw",
   nav: [
     { label: "How it works", href: "/hq-build" },
+    { label: "AI Blueprint Day", href: "/ai-blueprint-day" },
     { label: "Case studies", href: "/case-studies" },
     { label: "About", href: "/about" },
   ],

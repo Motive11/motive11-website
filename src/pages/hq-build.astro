@@ -1,6 +1,6 @@
 ---
 // The HQ Build's landing page (December 9, 2026, replacing /process, which redirects here). Laid out like
-// /ai-onboarding-day and /blueprint-day: the homepage explains everything, and each offer gets a page that
+// /ai-onboarding-day and /ai-blueprint-day: the homepage explains everything, and each offer gets a page that
 // sells it. The steps mirror AIOS entities/motive11/context/process/aios-build-runbook.md (the client's side).
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -73,7 +73,7 @@ const notForYou = [
 
 const faqs = [
   ["Why \"starting at\"?", `Because it's built around your business, and a crew of eight and a 40-person firm don't need the same thing. ${build} is the floor. Build your HQ on this site to see your price, and after our call I write down exactly what I'll build and what it costs. That's the number, and it only changes if you add to it.`],
-  ["What if I'm not ready to commit to the whole thing?", `Start with a <a href="/blueprint-day">Blueprint Day</a>. I spend one day inside your business and show your team how to use AI on their own work, and at the end of it you see your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost. It's ${day}, and if you start the HQ Build within ${credit} days, all ${day} comes off it.`],
+  ["Can I start smaller?", `Yes, with an <a href="/ai-blueprint-day">AI Blueprint Day</a>. I spend a day in your business, learn how it runs, and get your team using AI on their own work. Before I leave, you see what your HQ could look like and what it would cost. It's ${day}, and if you start the HQ Build within ${credit} days, all ${day} comes off it.`],
   ["Do I really own it?", "Yes. Every account is in your company's name and on your card, and every login is in your password manager. If you ever stop working with me, I remove myself and you keep everything."],
   ["Can't I just do this myself with AI?", "You could try. AI writes code in minutes now. The hard part is knowing what to build: how your business prices, decides, and hands work off, and what your team will actually use. I build with AI too, and I've done this for businesses like yours. Me with AI gets you further than you with AI, and you get to keep running your business. If you'd still rather build it yourself, <a href=\"/consulting\">book a consulting call</a> and I'll help you get it right."],
   ["Why not just use ChatGPT or Claude?", "Keep using them if you like. Just don't make a chat the single source of truth for your business. A chat is one person's, in their account. Five people means five chats and five versions of how the business runs, and your customers can't log in to any of them. This is the business's system, and the AI works from it."],
@@ -126,7 +126,6 @@ const schema = [
         <a class="btn" href="/build-your-hq">Build Your HQ <svg class="arrow"><use href="#arrow" /></svg></a>
         <a class="btn ghost" href="#steps" data-scroll-to="steps">See how it works</a>
       </div>
-      <p class="gate">Not ready to go all in? <a href="/blueprint-day">Start with a Blueprint Day</a>.</p>
     </div>
   </section>
 
@@ -257,12 +256,12 @@ const schema = [
 
   <section class="longer">
     <div class="wrap col reveal">
-      <h2>Not ready to go all in?</h2>
-      <p class="longer-lead">Spend a day with me first, and see what I'd build before you commit to it.</p>
-      <a class="pcard" href="/blueprint-day">
-        <span class="pcard-name">Blueprint Day</span>
-        <span class="pcard-price">{day}, credited toward your HQ Build</span>
-        <span class="pcard-body">One day inside your business. You leave with your business laid out, the opportunities I see, a look at your HQ, and what your HQ Build would cost.</span>
+      <h2>Want to start with one day?</h2>
+      <p class="longer-lead">Get your team using AI first, and see what I'd build before you commit to it.</p>
+      <a class="pcard" href="/ai-blueprint-day">
+        <span class="pcard-name">AI Blueprint Day</span>
+        <span class="pcard-price">{day}, and it comes off your HQ Build</span>
+        <span class="pcard-body">I learn how your business runs, get your team set up on AI, and have them using it on their real work before I leave.</span>
       </a>
     </div>
   </section>
@@ -297,8 +296,6 @@ const schema = [
   .price-for { color: var(--muted); }
   .cap { color: var(--faint); font-size: 15px; margin-top: 10px; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-top: 34px; }
-  .gate { margin-top: 18px; color: var(--muted); font-size: 15px; }
-  .gate a { color: var(--accent-text); }
 
   .logos-wrap { padding-block: clamp(24px, 4vw, 40px) clamp(64px, 8vw, 96px); }
   .quote { background: var(--surface); border-block: 1px solid var(--line); text-align: center; padding-block: clamp(80px, 10vw, 120px); }

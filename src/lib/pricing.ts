@@ -9,11 +9,12 @@ export const pricing = {
   build: {
     rate: 10000,
   },
-  // Blueprint Day, the way in for a business owner not ready to commit ($3,500, Mark, December 8, 2026). Credited in full against the HQ Build within creditDays,
-  // the window Mark holds a start date for (the reason has to be his calendar, never "your business changes").
+  // AI Blueprint Day, the other way to start ($3,500, Mark, December 8, 2026; renamed and the credit window moved
+  // from 14 to 30 days January 1, 2027). Credited in full against the HQ Build within creditDays, the window Mark
+  // holds a start date for (the reason has to be his calendar, never "your business changes").
   blueprintDay: {
     rate: 3500,
-    creditDays: 14,
+    creditDays: 30,
   },
   // The Consulting Call, the last stop for a DIY operator (Mark, December 9, 2026). Kept equal to Szymanski
   // Media's builder hour on purpose: same hour, different audience. The booking type `consulting` holds the charge.
